@@ -56,7 +56,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   }
 
   const contentType = res.headers.get('content-type') || '';
-  if (!contentType.includes('application/json') && (res.status === 404 || res.status === 405)) {
+  if (!contentType.includes('application/json')) {
     staticMode = true;
     return handleStaticFallback<T>(method, path, body);
   }
@@ -65,11 +65,8 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   try {
     data = await res.json();
   } catch {
-    if (!res.ok) {
-      staticMode = true;
-      return handleStaticFallback<T>(method, path, body);
-    }
-    data = {};
+    staticMode = true;
+    return handleStaticFallback<T>(method, path, body);
   }
 
   if (!res.ok) {
