@@ -14,6 +14,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { useTheme } from '../context/ThemeContext';
 import { PinReelAPI } from '../lib/api';
+import { ASSETS } from '../lib/assets';
 import { SafeImage } from '../components/SafeImage';
 
 const GLASS_PRESETS = [
@@ -48,9 +49,7 @@ export function SettingsPrivacyScreen() {
       <section className="nearby-card rounded-2xl p-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <SafeImage
-            src={
-              session?.profile.avatar_url || '/src/assets/images/nearby_app_logo_1796976884792.jpg'
-            }
+            src={session?.profile.avatar_url || ASSETS.logo}
             alt="User avatar"
             className="w-12 h-12 rounded-full object-cover shrink-0"
           />

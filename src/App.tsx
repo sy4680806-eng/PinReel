@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import React from 'react';
 import { AppShell } from './components/AppShell';
 import { AppProvider, useApp } from './context/AppContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -22,6 +23,41 @@ import { ShopChatScreen } from './screens/ShopChatScreen';
 import { ShopLiveManagerScreen } from './screens/ShopLiveManagerScreen';
 import { StoryViewerScreen } from './screens/StoryViewerScreen';
 import { TopRatedScreen } from './screens/TopRatedScreen';
+
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error?.message || 'Unexpected error' };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center p-6 text-white">
+          <div className="nearby-card rounded-2xl p-6 max-w-md w-full text-center flex flex-col gap-3 shadow-xl">
+            <h1 className="font-headline text-lg font-bold">Nearby encountered an issue</h1>
+            <p className="text-xs opacity-80">{this.state.message}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="nearby-gradient py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer"
+            >
+              Reload App
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function ScreenRouter() {
   const { screen } = useApp();
@@ -66,12 +102,14 @@ function ScreenRouter() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AppProvider>
-        <AppShell>
-          <ScreenRouter />
-        </AppShell>
-      </AppProvider>
-    </ThemeProvider>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <AppProvider>
+          <AppShell>
+            <ScreenRouter />
+          </AppShell>
+        </AppProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }

@@ -2,14 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Calendar, Clock, Film, ImagePlus, MapPin, Sparkles, Tag, Video } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PinReelAPI } from '../lib/api';
+import { ASSETS } from '../lib/assets';
 import type { Product } from '../types';
 import { SafeImage } from '../components/SafeImage';
 
 const MEDIA_PRESETS = [
-  { label: 'Electronics', url: '/src/assets/images/shop_verma_electronics_1796976885208.jpg' },
-  { label: 'Chai Pour', url: '/src/assets/images/reel_chai_video_1796976886119.jpg' },
-  { label: 'Fresh Mart', url: '/src/assets/images/shop_fresh_mart_1796976886018.jpg' },
-  { label: 'Mixer Demo', url: '/src/assets/images/product_mixer_grinder_1796976886335.jpg' },
+  { label: 'Electronics', url: ASSETS.verma },
+  { label: 'Chai Pour', url: ASSETS.chai },
+  { label: 'Fresh Mart', url: ASSETS.freshMart },
+  { label: 'Mixer Demo', url: ASSETS.mixer },
 ];
 
 export function CreateReelStoryScreen() {

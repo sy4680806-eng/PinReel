@@ -22,12 +22,13 @@ import {
 import { useApp } from '../context/AppContext';
 import { useTheme } from '../context/ThemeContext';
 import { PinReelAPI } from '../lib/api';
+import { ASSETS } from '../lib/assets';
 import { SafeImage } from '../components/SafeImage';
 
 const BANNER_PRESETS = [
-  { label: 'Photo', url: '/src/assets/images/shop_verma_electronics_1796976885208.jpg' },
-  { label: 'Video', url: '/src/assets/images/reel_chai_video_1796976886119.jpg' },
-  { label: 'Map', url: '/src/assets/images/map_neighborhood_bg_1796976885150.jpg' },
+  { label: 'Photo', url: ASSETS.verma },
+  { label: 'Video', url: ASSETS.chai },
+  { label: 'Map', url: ASSETS.mapBg },
 ];
 
 export function PersonalProfileScreen() {

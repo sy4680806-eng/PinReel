@@ -20,10 +20,11 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PinReelAPI } from '../lib/api';
+import { ASSETS } from '../lib/assets';
 import type { Shop, StoryGroup } from '../types';
 import { SafeImage } from '../components/SafeImage';
 
-const MAP_BG_SRC = '/src/assets/images/map_neighborhood_bg_1796976885150.jpg';
+const MAP_BG_SRC = ASSETS.mapBg;
 const AREA_CHIPS = ['Nearby', 'Market / Village', 'City', 'State', 'Country'];
 const LOCATIONS = [
   { name: 'Lajpat Nagar, Delhi', sub: 'Central Market & Amar Colony' },

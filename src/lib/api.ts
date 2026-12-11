@@ -14,7 +14,10 @@ import type {
   StoryGroup,
 } from '../types';
 
+import { handleStaticFallback } from './staticFallback';
+
 let memoryToken = '';
+let staticMode = false;
 
 export function setMemoryToken(token: string) {
   memoryToken = token;
@@ -25,6 +28,10 @@ export function getMemoryToken(): string {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (staticMode) {
+    return handleStaticFallback<T>(method, path, body);
+  }
+
   const headers: Record<string, string> = {
     'X-Requested-With': 'Nearby-SPA',
   };
@@ -35,17 +42,33 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     headers['Authorization'] = `Bearer ${memoryToken}`;
   }
 
-  const res = await fetch(path, {
-    method,
-    headers,
-    credentials: 'include',
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      method,
+      headers,
+      credentials: 'include',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    staticMode = true;
+    return handleStaticFallback<T>(method, path, body);
+  }
+
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json') && (res.status === 404 || res.status === 405)) {
+    staticMode = true;
+    return handleStaticFallback<T>(method, path, body);
+  }
 
   let data: unknown = {};
   try {
     data = await res.json();
   } catch {
+    if (!res.ok) {
+      staticMode = true;
+      return handleStaticFallback<T>(method, path, body);
+    }
     data = {};
   }
 

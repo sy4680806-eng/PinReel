@@ -1,8 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { PinReelAPI } from '../lib/api';
+import { ASSETS } from '../lib/assets';
 import type { AuthSessionResponse, ScreenId } from '../types';
 
-export const APP_LOGO_SRC = '/src/assets/images/nearby_app_logo_1796976884792.jpg';
+export const APP_LOGO_SRC = ASSETS.logo;
 
 interface NavParams {
   shopId?: string;
