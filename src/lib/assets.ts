@@ -1,4 +1,4 @@
-import logoImg from '../assets/images/nearby_app_logo_1796976884792.jpg';
+import logoImg from '../assets/images/nearby_app_icon.png';
 import vermaImg from '../assets/images/shop_verma_electronics_1796976885208.jpg';
 import chaiImg from '../assets/images/reel_chai_video_1796976886119.jpg';
 import freshMartImg from '../assets/images/shop_fresh_mart_1796976886018.jpg';
