@@ -1,0 +1,8 @@
+{
+  "name": "Nearby",
+  "description": "Hyperlocal neighborhood shop discovery, short-video reels, 24h offer stories, quick reserve ordering, loyalty passes, and merchant insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

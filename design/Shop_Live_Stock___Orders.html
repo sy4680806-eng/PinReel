@@ -1,0 +1,1135 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby — Business Live Stock &amp; Orders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7858e42bce459a0b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#08341F',
+        'brand-orange': '#4f9d5e',
+        'offer-surface': '#E6F4EA',
+        'on-offer-surface': '#08341F',
+        'verified-teal': '#1F6E3D',
+        'on-verified-teal': '#FFFFFF',
+        'light-primary': '#145A32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0C3823',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F5132',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4f9d5e',
+        'light-on-secondary-container': '#08341F',
+        'light-tertiary': '#2E8B57',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4f9d5e',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#0F4D2E',
+        'light-on-background': '#FFFFFF',
+        'light-surface': '#145A32',
+        'light-surface-dim': '#09321E',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#F2F5F2',
+        'light-surface-container-low': '#E5EBE5',
+        'light-surface-container': '#D8E2D8',
+        'light-surface-container-high': '#CEDAD7',
+        'light-surface-container-highest': '#BEC9C6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#E5EBE5',
+        'light-on-surface-variant': '#4A554E',
+        'light-outline': '#8A8A88',
+        'light-outline-variant': '#D4DDD4',
+        'light-inverse-surface': '#161616',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#8BD159',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#8BD159',
+        'dark-on-primary': '#072112',
+        'dark-primary-container': '#2D7A3E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#8BD159',
+        'dark-on-secondary': '#072112',
+        'dark-secondary-container': '#2E8B57',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-surface': '#0d0d0d',
+        'story-surface': '#111111',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-container-lowest': '#1C1C1C',
+        'dark-surface-container-low': '#242424',
+        'dark-surface-container': '#2A2A2A',
+        'dark-on-surface-variant': '#A1A1A1',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+
+  <style data-nearby-themes="true">
+    /* Green Theme (Light / Default) */
+    body, #app-shell, .bg-light-surface, .bg-light-background {
+      background: linear-gradient(180deg, #09321E 0%, #145A32 58%, #24723F 100%) !important;
+      background-attachment: fixed !important;
+    }
+    html:not(.dark) body > div > header,
+    html.nearby-liquid-glass:not(.dark) body > div > header {
+      background: rgba(9, 50, 30, 0.94) !important;
+      background-color: rgba(9, 50, 30, 0.94) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header *:not(.bg-offer-surface):not(.bg-light-surface-container):not(.bg-light-surface-container-low) {
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header button.bg-light-surface-container-lowest,
+    html:not(.dark) body > div > header button.bg-light-surface-container-low,
+    html:not(.dark) body > div > header a.bg-light-surface-container-low {
+      background-color: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header .bg-light-surface-container,
+    html:not(.dark) body > div > header .bg-offer-surface {
+      background-color: #E3EAE3 !important;
+      color: #0B3B21 !important;
+    }
+    /* Text directly on Green background (outside cards) stays crisp white */
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > p,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > button:not([class*="bg-light-surface"]):not([class*="bg-white"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > p {
+      color: #FFFFFF !important;
+    }
+    /* Cards & Light Surfaces stay crisp off-white with high-contrast dark text */
+    .bg-light-surface-container-lowest:not(header), .glass-card {
+      background-color: #F2F5F2 !important;
+      color: #141414 !important;
+    }
+    .bg-light-surface-container-low, .bg-light-surface-container {
+      background-color: #E3EAE3 !important;
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface,
+    html:not(.dark) .glass-card .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface {
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface-variant,
+    html:not(.dark) .glass-card .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface-variant,
+    html:not(.dark) .liquid-glass-subtle .text-light-on-surface-variant {
+      color: #1E2B22 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary-container,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-verified-teal,
+    html:not(.dark) .glass-card .text-light-primary,
+    html:not(.dark) .glass-card .text-verified-teal,
+    html:not(.dark) .bg-light-surface-container-low .text-light-primary,
+    html:not(.dark) .bg-light-surface-container .text-light-primary {
+      color: #0B3B21 !important;
+    }
+    .nearby-gradient, .bg-light-primary-container {
+      background: linear-gradient(135deg, #08341F 0%, #10492B 100%) !important;
+      color: #FFFFFF !important;
+    }
+    .nearby-gradient *, .bg-light-primary-container * { color: #FFFFFF !important; }
+    nav[aria-label="Primary navigation"] {
+      background-color: rgba(242, 245, 242, 0.95) !important;
+      border-color: rgba(9, 50, 30, 0.12) !important;
+    }
+
+    /* Liquid Glass Transparent Mode */
+    html.nearby-liquid-glass .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass .glass-card {
+      background-color: rgba(242, 245, 242, var(--glass-alpha, 0.80)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    html.nearby-liquid-glass.dark .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass.dark .glass-card {
+      background-color: rgba(28, 28, 28, var(--glass-alpha, 0.72)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    html.nearby-liquid-glass nav[aria-label="Primary navigation"] {
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+    }
+
+    /* Black Theme (Dark) */
+    .dark body, html.dark body, html.dark #app-shell, html.dark .bg-light-surface, html.dark .bg-light-background {
+      background: #0D0D0D !important;
+      color: #FFFFFF !important;
+    }
+    html.dark body > div > header {
+      background: rgba(15, 15, 15, 0.92) !important;
+      background-color: rgba(15, 15, 15, 0.92) !important;
+      border-color: #2A2A2A !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-lowest:not(header), html.dark .glass-card {
+      background-color: #1C1C1C !important;
+      border-color: #2E2E2E !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-low, html.dark .bg-light-surface-container {
+      background-color: #242424 !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .nearby-gradient, html.dark .bg-light-primary-container {
+      background: linear-gradient(90deg, #2D7A3E 0%, #68B84E 50%, #A3DC62 100%) !important;
+      color: #072112 !important;
+    }
+    html.dark .nearby-gradient *, html.dark .bg-light-primary-container * {
+      color: #072112 !important;
+    }
+    html.dark nav[aria-label="Primary navigation"] {
+      background-color: rgba(18, 18, 18, 0.95) !important;
+      border-color: #2A2A2A !important;
+    }
+    html.dark .text-light-on-surface { color: #FFFFFF !important; }
+    html.dark .text-light-on-surface-variant { color: rgba(255, 255, 255, 0.72) !important; }
+    html.dark .border-light-outline-variant, html.dark .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]) { border-color: #2E2E2E !important; }
+    html.dark .text-light-primary, html.dark .text-light-primary-container, html.dark .text-verified-teal { color: #8BD159 !important; }
+  </style>
+</head>
+<body class="bg-light-surface-dim/30 text-light-on-surface font-body">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-gutter-xl">
+
+    <!-- Contextual Task Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to shop" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-low text-light-on-surface rounded-full">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtmja5_2otxYmZ7JZDyeB2S6H1SCUsA9So9ZhOUEC8lahwcuEzD_1lhpq5iMFjOUvNDlA7em7StIwBmmBXXEHhPMc6ht01FXAZ6fQgzsvNctobtdqrs1h1OeZ6GMVwLroHN8H1hlVSApSoJlWHk5adn04MqUkA5xaXOfC4Ttz-tAA2KGSqZI0WzVtaBnCbv1AzFN6FzW5LSWu6YWBqW7upA5vc0KlA9zedAPaiV6DSY14sbCn6DD10xQ" alt="Nearby Logo" class="w-8 h-8 rounded-lg object-cover shadow-sm shrink-0" data-stitch-original-src="a86adc2131df6c6a===../../images/nearby_app_logo.jpg">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Shop Live Manager</h1>
+          <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Verma Electronics</p>
+        </div>
+      </div>
+      <span id="live-status-pill" class="inline-flex items-center gap-1 bg-verified-teal text-on-verified-teal px-gutter-md py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+        <span id="live-status-label">OPEN</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg p-gutter-lg">
+
+      <!-- 1-Tap Live Shop Status Control (Updates Map & Shop Profile Logo Instantly) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Shop Open / Close Status</h2>
+          <span class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Syncs to map &amp; profile</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-status="OPEN" class="status-btn bg-light-primary-container text-light-on-primary py-gutter-sm rounded-md font-label text-label-sm">
+            <span data-design-text-token="label-sm">Open Now</span>
+          </button>
+          <button type="button" data-status="BUSY" class="status-btn bg-light-surface-container-low text-light-on-surface border border-light-outline-variant py-gutter-sm rounded-md font-label text-label-sm">
+            <span data-design-text-token="label-sm">Rush / Busy</span>
+          </button>
+          <button type="button" data-status="CLOSED" class="status-btn bg-light-surface-container-low text-light-on-surface border border-light-outline-variant py-gutter-sm rounded-md font-label text-label-sm">
+            <span data-design-text-token="label-sm">Closed</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Owner Toggle: Home Delivery & Buy Now Option -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-9 h-9 rounded-lg bg-light-primary-container/15 text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Home Delivery &amp; Buy Now</p>
+            <p id="delivery-toggle-hint" class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Enabled on Shop Profile</p>
+          </div>
+        </div>
+        <button type="button" id="delivery-buy-toggle" role="switch" aria-checked="true" aria-label="Toggle Home Delivery and Buy Now" class="w-12 h-7 rounded-full bg-light-primary-container p-1 flex items-center justify-end transition-colors duration-state-change shrink-0">
+          <span class="w-5 h-5 rounded-full bg-light-on-primary"></span>
+        </button>
+      </section>
+
+      <!-- Pending Customer Reservations & Orders -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Pickup &amp; Orders (2)</h2>
+          <span class="text-label-sm text-light-secondary" data-design-text-token="label-sm">Action needed</span>
+        </div>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="bg-offer-surface text-on-offer-surface px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">PICKUP HOLD</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hold till 2:00 PM</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Rohan · TurboMix</p>
+              <p class="font-mono text-mono-sm text-light-primary-container tabular-nums" data-design-text-token="mono-sm">Qty 1 · ₹1,899</p>
+            </div>
+            <button type="button" class="confirm-order-btn bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xs rounded-md font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">Mark Ready</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Product List / Unlist & Price List / Unlist Control -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Product List &amp; Price</h2>
+          <button type="button" id="toggle-add-product" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-light-primary-container text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
+            <span>Add Item</span>
+          </button>
+        </div>
+
+        <!-- Inline Add Product Form (Hidden by default) -->
+        <form id="add-product-form" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <input id="new-prod-name" type="text" placeholder="Product name (e.g. Steam Iron)" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-body-md text-light-on-surface">
+          <div class="flex items-center gap-gutter-sm">
+            <input id="new-prod-price" type="number" placeholder="Price (₹)" required class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-body-md text-light-on-surface">
+            <button type="submit" class="px-4 py-2 rounded-md bg-light-primary-container text-light-on-primary font-label text-label-sm">Save</button>
+          </div>
+        </form>
+
+        <div id="owner-product-list" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+          <div class="p-gutter-md flex flex-col gap-gutter-sm" data-prod-id="fan">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJj1qw-9gtvFVcu37Hb8wbDQhmWnGRv1Uh5qevTygwVnvubSgZ-zBUFgsdzxADITDkBBPt8_N-ydsi1NyjNdtIq5P8_0gObkSSPabi4P8cPfUfTR1JGqrMVHfIx1BzCZNm3sHEzRTuQX5sXSLe0S4DeLPiz_Czmx3uwu7c3142XDqdbIUA4NYbBf15xUZJ9yeT9NiqUDJ5eqF6F0bHbv2VMzttlKsRBcShRm2Sn0sLUcY-CNP2tDblJPYXxR4" alt="BLDC Ceiling Fan" class="w-11 h-11 rounded-md object-cover shrink-0" data-stitch-original-src="5c8d138310e7e9b3===../../images/product_ceiling_fan.jpg">
+                <div class="min-w-0">
+                  <p class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">BLDC Ceiling Fan</p>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹2,499 · 7 left</p>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="List BLDC Ceiling Fan" class="stock-toggle w-12 h-7 rounded-full bg-light-primary-container p-1 flex items-center justify-end transition-colors duration-state-change shrink-0">
+                <span class="w-5 h-5 rounded-full bg-light-on-primary"></span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between pl-14">
+              <span class="prod-list-status text-label-sm text-verified-teal font-label">Listed on Shop</span>
+              <button type="button" class="price-toggle-btn px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm font-label text-light-on-surface" data-show-price="true">Price: Listed</button>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-sm" data-prod-id="mixer">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiLP3VjBcKpfffkMU6Aq8brmoi71q4ay6JCcPg5WUUqM2q7F02NOLP1vcpE4e-k0_ZnEz7msPh3V1QzSCUcjJ5gByhChYGrXJP7-hvVUdo0is73ws2EsiZdaaVYor-G9-KFFfVI03occrwVGF-Y_VmnC1DSj5NsgnWhcB4yvzcOUPGA97lScwyI_cGum_4uTlcBU3evNZ1qLchFaHoJS1UUFmMBJvdF2uvQ-X1VbYDfceEOw9RkawgfGakJTsPrQ" alt="750W Mixer Grinder" class="w-11 h-11 rounded-md object-cover shrink-0" data-stitch-original-src="e6a595bf51c05cd3===../../images/product_mixer_grinder.jpg">
+                <div class="min-w-0">
+                  <p class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">750W Mixer Grinder</p>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹3,150 · 4 left</p>
+                </div>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="List 750W Mixer Grinder" class="stock-toggle w-12 h-7 rounded-full bg-light-primary-container p-1 flex items-center justify-end transition-colors duration-state-change shrink-0">
+                <span class="w-5 h-5 rounded-full bg-light-on-primary"></span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between pl-14">
+              <span class="prod-list-status text-label-sm text-verified-teal font-label">Listed on Shop</span>
+              <button type="button" class="price-toggle-btn px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm font-label text-light-on-surface" data-show-price="true">Price: Listed</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script data-stitch-original-src="8c3d6ebefd3bd6e6===../../assets/pinreel-api.js">(function (global) {
+  'use strict';
+
+  var TOKEN_KEY = 'pinreel_auth_token';
+  var USER_KEY = 'pinreel_user';
+  var ACTIVE_SHOP_KEY = 'pinreel_active_shop_id';
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+  }
+
+  function setToken(token) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
+  function getCachedSession() {
+    try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
+  }
+
+  function setCachedSession(payload) {
+    try {
+      if (payload) localStorage.setItem(USER_KEY, JSON.stringify(payload));
+      else localStorage.removeItem(USER_KEY);
+    } catch {}
+  }
+
+  function getActiveShopId() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('shopId') || localStorage.getItem(ACTIVE_SHOP_KEY) || 'biz_verma_electronics';
+    } catch {
+      return 'biz_verma_electronics';
+    }
+  }
+
+  function setActiveShopId(shopId) {
+    try {
+      if (shopId) localStorage.setItem(ACTIVE_SHOP_KEY, shopId);
+    } catch {}
+  }
+
+  async function request(method, path, body) {
+    var headers = { 'Content-Type': 'application/json' };
+    var token = getToken();
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+
+    var res = await fetch(path, {
+      method: method,
+      headers: headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    var data = null;
+    try { data = await res.json(); } catch { data = {}; }
+    if (!res.ok) {
+      var err = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function clearSession() {
+    setToken('');
+    setCachedSession(null);
+  }
+
+  async function refreshMe() {
+    if (!getToken()) return null;
+    try {
+      var data = await request('GET', '/api/auth/me');
+      setCachedSession(data);
+      return data;
+    } catch (e) {
+      if (e.status === 401) clearSession();
+      return null;
+    }
+  }
+
+  global.PinReelAPI = {
+    escHtml: escHtml,
+    getToken: getToken,
+    setToken: setToken,
+    getCachedSession: getCachedSession,
+    setCachedSession: setCachedSession,
+    getActiveShopId: getActiveShopId,
+    setActiveShopId: setActiveShopId,
+    clearSession: clearSession,
+    request: request,
+    refreshMe: refreshMe,
+
+    register: async function (payload) {
+      var res = await request('POST', '/api/auth/register', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    login: async function (payload) {
+      var res = await request('POST', '/api/auth/login', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    requestOtp: function (identifier) {
+      return request('POST', '/api/auth/otp/request', { identifier: identifier });
+    },
+    verifyOtp: async function (payload) {
+      var res = await request('POST', '/api/auth/otp/verify', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    deleteAccount: async function () {
+      var res = await request('DELETE', '/api/auth/me');
+      clearSession();
+      return res;
+    },
+    updateProfile: async function (payload) {
+      var res = await request('PUT', '/api/profiles/me', payload);
+      setCachedSession(res);
+      return res;
+    },
+    listShops: function (params) {
+      var qs = new URLSearchParams(params || {}).toString();
+      return request('GET', '/api/shops' + (qs ? '?' + qs : ''));
+    },
+    getShop: function (id) {
+      return request('GET', '/api/shops/' + encodeURIComponent(id));
+    },
+    createShop: function (payload) {
+      return request('POST', '/api/shops', payload);
+    },
+    updateShop: function (id, payload) {
+      return request('PATCH', '/api/shops/' + encodeURIComponent(id), payload);
+    },
+    addProduct: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/products', payload);
+    },
+    updateProduct: function (productId, payload) {
+      return request('PATCH', '/api/products/' + encodeURIComponent(productId), payload);
+    },
+    deleteProduct: function (productId) {
+      return request('DELETE', '/api/products/' + encodeURIComponent(productId));
+    },
+    createOffer: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/offers', payload);
+    },
+    followShop: function (shopId) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/follow');
+    },
+    getReviews: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/reviews');
+    },
+    addReview: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/reviews', payload);
+    },
+    getAnalytics: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/analytics');
+    },
+    listReels: function (category) {
+      var qs = category && category !== 'All' ? '?category=' + encodeURIComponent(category) : '';
+      return request('GET', '/api/reels' + qs);
+    },
+    createReel: function (payload) {
+      return request('POST', '/api/reels', payload);
+    },
+    toggleLike: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/like');
+    },
+    toggleSave: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/save');
+    },
+    getComments: function (reelId) {
+      return request('GET', '/api/reels/' + encodeURIComponent(reelId) + '/comments');
+    },
+    addComment: function (reelId, body) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/comments', { body: body });
+    },
+    listStories: function () {
+      return request('GET', '/api/stories');
+    },
+    createStory: function (payload) {
+      return request('POST', '/api/stories', payload);
+    },
+    uploadDataUrl: function (dataUrl) {
+      return request('POST', '/api/uploads', { dataUrl: dataUrl });
+    },
+    listOrders: function (scope) {
+      return request('GET', '/api/orders?scope=' + encodeURIComponent(scope || 'customer'));
+    },
+    createOrder: function (payload) {
+      return request('POST', '/api/orders', payload);
+    },
+    updateOrderStatus: function (orderId, status) {
+      return request('PATCH', '/api/orders/' + encodeURIComponent(orderId) + '/status', { status: status });
+    },
+    getLoyalty: function () {
+      return request('GET', '/api/loyalty');
+    },
+    listConversations: function () {
+      return request('GET', '/api/conversations');
+    },
+    startConversation: function (businessId) {
+      return request('POST', '/api/conversations', { business_id: businessId });
+    },
+    getMessages: function (convId) {
+      return request('GET', '/api/conversations/' + encodeURIComponent(convId) + '/messages');
+    },
+    sendMessage: function (convId, body) {
+      return request('POST', '/api/conversations/' + encodeURIComponent(convId) + '/messages', { body: body });
+    },
+    listNotifications: function () {
+      return request('GET', '/api/notifications');
+    },
+    trackEvent: function (businessId, eventType) {
+      return request('POST', '/api/analytics/event', { business_id: businessId, event_type: eventType }).catch(function () {});
+    },
+  };
+})(window);
+</script>
+  <script data-stitch-original-script="5c8d138310e7e9b3===../../images/product_ceiling_fan.jpg|||e6a595bf51c05cd3===../../images/product_mixer_grinder.jpg|||5c8d138310e7e9b3===../../images/product_ceiling_fan.jpg|||e6a595bf51c05cd3===../../images/product_mixer_grinder.jpg|||e6a595bf51c05cd3===../../images/product_mixer_grinder.jpg">
+    (function () {
+      var DEFAULT_CATALOG = [
+        { id: 'fan', name: 'BLDC Ceiling Fan', price: '₹2,499', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBJj1qw-9gtvFVcu37Hb8wbDQhmWnGRv1Uh5qevTygwVnvubSgZ-zBUFgsdzxADITDkBBPt8_N-ydsi1NyjNdtIq5P8_0gObkSSPabi4P8cPfUfTR1JGqrMVHfIx1BzCZNm3sHEzRTuQX5sXSLe0S4DeLPiz_Czmx3uwu7c3142XDqdbIUA4NYbBf15xUZJ9yeT9NiqUDJ5eqF6F0bHbv2VMzttlKsRBcShRm2Sn0sLUcY-CNP2tDblJPYXxR4', listed: true, showPrice: true },
+        { id: 'mixer', name: '750W Mixer Grinder', price: '₹3,150', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBiLP3VjBcKpfffkMU6Aq8brmoi71q4ay6JCcPg5WUUqM2q7F02NOLP1vcpE4e-k0_ZnEz7msPh3V1QzSCUcjJ5gByhChYGrXJP7-hvVUdo0is73ws2EsiZdaaVYor-G9-KFFfVI03occrwVGF-Y_VmnC1DSj5NsgnWhcB4yvzcOUPGA97lScwyI_cGum_4uTlcBU3evNZ1qLchFaHoJS1UUFmMBJvdF2uvQ-X1VbYDfceEOw9RkawgfGakJTsPrQ', listed: true, showPrice: true }
+      ];
+
+      function loadCatalog() {
+        try {
+          var saved = JSON.parse(localStorage.getItem('nearby_shop_catalog') || 'null');
+          return Array.isArray(saved) && saved.length ? saved : DEFAULT_CATALOG;
+        } catch (e) { return DEFAULT_CATALOG; }
+      }
+      function saveCatalog(items) {
+        try { localStorage.setItem('nearby_shop_catalog', JSON.stringify(items)); } catch (e) {}
+      }
+
+      var catalog = loadCatalog();
+      var statusPill = document.getElementById('live-status-pill');
+      var statusLabel = document.getElementById('live-status-label');
+      var statusBtns = document.querySelectorAll('.status-btn');
+
+      function applyStatus(st) {
+        statusLabel.textContent = st;
+        if (st === 'CLOSED') {
+          statusPill.className = 'inline-flex items-center gap-1 bg-error-container text-on-error-container px-gutter-md py-gutter-xs rounded-full font-label text-label-sm';
+        } else if (st === 'BUSY') {
+          statusPill.className = 'inline-flex items-center gap-1 bg-offer-surface text-on-offer-surface px-gutter-md py-gutter-xs rounded-full font-label text-label-sm';
+        } else {
+          statusPill.className = 'inline-flex items-center gap-1 bg-verified-teal text-on-verified-teal px-gutter-md py-gutter-xs rounded-full font-label text-label-sm';
+        }
+        statusBtns.forEach(function (b) {
+          var active = b.getAttribute('data-status') === st;
+          b.className = active
+            ? 'status-btn bg-light-primary-container text-light-on-primary py-gutter-sm rounded-md font-label text-label-sm'
+            : 'status-btn bg-light-surface-container-low text-light-on-surface border border-light-outline-variant py-gutter-sm rounded-md font-label text-label-sm';
+        });
+        try { localStorage.setItem('nearby_shop_status', st); } catch (e) {}
+      }
+
+      var savedStatus = localStorage.getItem('nearby_shop_status') || 'OPEN';
+      applyStatus(savedStatus);
+
+      statusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyStatus(btn.getAttribute('data-status'));
+        });
+      });
+
+      var deliveryBtn = document.getElementById('delivery-buy-toggle');
+      var deliveryHint = document.getElementById('delivery-toggle-hint');
+      function applyDelivery(enabled) {
+        deliveryBtn.setAttribute('aria-checked', enabled ? 'true' : 'false');
+        deliveryBtn.classList.toggle('justify-end', enabled);
+        deliveryBtn.classList.toggle('bg-light-primary-container', enabled);
+        deliveryBtn.classList.toggle('bg-light-surface-container', !enabled);
+        deliveryHint.textContent = enabled ? 'Enabled on Shop Profile' : 'Hidden on Shop Profile (Inquiry only)';
+        try { localStorage.setItem('nearby_shop_delivery_buy', enabled ? 'true' : 'false'); } catch (e) {}
+      }
+      var savedDelivery = localStorage.getItem('nearby_shop_delivery_buy');
+      applyDelivery(savedDelivery !== 'false');
+      deliveryBtn.addEventListener('click', function () {
+        applyDelivery(deliveryBtn.getAttribute('aria-checked') !== 'true');
+      });
+
+      function escHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      var ownedShop = null;
+      var listEl = document.getElementById('owner-product-list');
+      function renderCatalog() {
+        listEl.innerHTML = catalog.map(function (item, idx) {
+          var safeImg = escHtml(item.img || item.image_url || 'https://lh3.googleusercontent.com/aida/ALJJyrBJj1qw-9gtvFVcu37Hb8wbDQhmWnGRv1Uh5qevTygwVnvubSgZ-zBUFgsdzxADITDkBBPt8_N-ydsi1NyjNdtIq5P8_0gObkSSPabi4P8cPfUfTR1JGqrMVHfIx1BzCZNm3sHEzRTuQX5sXSLe0S4DeLPiz_Czmx3uwu7c3142XDqdbIUA4NYbBf15xUZJ9yeT9NiqUDJ5eqF6F0bHbv2VMzttlKsRBcShRm2Sn0sLUcY-CNP2tDblJPYXxR4');
+          var safeName = escHtml(item.name || item.title);
+          var safePrice = escHtml(item.price || ('₹' + Math.round((item.price_paise || 0) / 100)));
+          var isListed = item.listed !== undefined ? item.listed : item.is_listed === 1;
+          var showPrice = item.showPrice !== undefined ? item.showPrice : item.show_price === 1;
+          return '<div class="p-gutter-md flex flex-col gap-gutter-sm" data-idx="' + idx + '">' +
+            '<div class="flex items-center justify-between gap-gutter-md">' +
+              '<div class="flex items-center gap-gutter-md min-w-0">' +
+                '<img src="' + safeImg + '" alt="' + safeName + '" class="w-11 h-11 rounded-md object-cover shrink-0">' +
+                '<div class="min-w-0">' +
+                  '<p class="font-headline text-title-md text-light-on-surface truncate">' + safeName + '</p>' +
+                  '<p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + (showPrice ? safePrice : 'Price Unlisted') + (item.stock_qty !== undefined ? ' · Stock: ' + item.stock_qty : '') + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" role="switch" aria-checked="' + (isListed ? 'true' : 'false') + '" aria-label="List ' + safeName + '" class="stock-toggle w-12 h-7 rounded-full ' + (isListed ? 'bg-light-primary-container justify-end' : 'bg-light-surface-container') + ' p-1 flex items-center transition-colors duration-state-change shrink-0">' +
+                '<span class="w-5 h-5 rounded-full bg-light-on-primary"></span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pl-14">' +
+              '<span class="text-label-sm ' + (isListed ? 'text-verified-teal' : 'text-light-on-surface-variant') + ' font-label">' + (isListed ? 'Listed on Shop' : 'Unlisted') + '</span>' +
+              '<button type="button" class="price-toggle-btn px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm font-label text-light-on-surface">' + (showPrice ? 'Price: Listed' : 'Price: Unlisted') + '</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        listEl.querySelectorAll('.stock-toggle').forEach(function (sw) {
+          sw.addEventListener('click', async function () {
+            var idx = parseInt(sw.closest('[data-idx]').getAttribute('data-idx'), 10);
+            var item = catalog[idx];
+            var nextListed = !(item.listed !== undefined ? item.listed : item.is_listed === 1);
+            item.listed = nextListed;
+            item.is_listed = nextListed ? 1 : 0;
+            if (window.PinReelAPI && PinReelAPI.getToken() && item.id && item.id.indexOf('prd_') === 0) {
+              await PinReelAPI.updateProduct(item.id, { is_listed: nextListed }).catch(function () {});
+            }
+            renderCatalog();
+          });
+        });
+        listEl.querySelectorAll('.price-toggle-btn').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            var idx = parseInt(btn.closest('[data-idx]').getAttribute('data-idx'), 10);
+            var item = catalog[idx];
+            var nextShow = !(item.showPrice !== undefined ? item.showPrice : item.show_price === 1);
+            item.showPrice = nextShow;
+            item.show_price = nextShow ? 1 : 0;
+            if (window.PinReelAPI && PinReelAPI.getToken() && item.id && item.id.indexOf('prd_') === 0) {
+              await PinReelAPI.updateProduct(item.id, { show_price: nextShow }).catch(function () {});
+            }
+            renderCatalog();
+          });
+        });
+      }
+      renderCatalog();
+
+      var toggleAddBtn = document.getElementById('toggle-add-product');
+      var addForm = document.getElementById('add-product-form');
+      toggleAddBtn.addEventListener('click', function () {
+        addForm.classList.toggle('hidden');
+      });
+      addForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var nameVal = document.getElementById('new-prod-name').value.trim();
+        var priceVal = document.getElementById('new-prod-price').value.trim();
+        if (!nameVal || !priceVal) return;
+        var numericPrice = parseFloat(priceVal.replace(/[^0-9.]/g, '')) || 0;
+        if (window.PinReelAPI && PinReelAPI.getToken() && ownedShop) {
+          try {
+            var created = await PinReelAPI.addProduct(ownedShop.id, {
+              title: nameVal,
+              price_paise: Math.round(numericPrice * 100),
+              stock_qty: 10,
+              image_url: 'https://lh3.googleusercontent.com/aida/ALJJyrBiLP3VjBcKpfffkMU6Aq8brmoi71q4ay6JCcPg5WUUqM2q7F02NOLP1vcpE4e-k0_ZnEz7msPh3V1QzSCUcjJ5gByhChYGrXJP7-hvVUdo0is73ws2EsiZdaaVYor-G9-KFFfVI03occrwVGF-Y_VmnC1DSj5NsgnWhcB4yvzcOUPGA97lScwyI_cGum_4uTlcBU3evNZ1qLchFaHoJS1UUFmMBJvdF2uvQ-X1VbYDfceEOw9RkawgfGakJTsPrQ'
+            });
+            catalog.unshift(created.product);
+          } catch (err) {}
+        } else {
+          catalog.push({
+            id: 'prod_' + Date.now(),
+            name: nameVal,
+            price: '₹' + priceVal,
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrBiLP3VjBcKpfffkMU6Aq8brmoi71q4ay6JCcPg5WUUqM2q7F02NOLP1vcpE4e-k0_ZnEz7msPh3V1QzSCUcjJ5gByhChYGrXJP7-hvVUdo0is73ws2EsiZdaaVYor-G9-KFFfVI03occrwVGF-Y_VmnC1DSj5NsgnWhcB4yvzcOUPGA97lScwyI_cGum_4uTlcBU3evNZ1qLchFaHoJS1UUFmMBJvdF2uvQ-X1VbYDfceEOw9RkawgfGakJTsPrQ',
+            listed: true,
+            showPrice: true
+          });
+        }
+        renderCatalog();
+        addForm.reset();
+        addForm.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.confirm-order-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.querySelector('span').textContent = 'Ready ✓';
+          btn.className = 'confirm-order-btn bg-light-surface-container text-verified-teal px-gutter-md py-gutter-xs rounded-md font-label text-label-sm shrink-0';
+        });
+      });
+
+      if (window.PinReelAPI && PinReelAPI.getToken()) {
+        PinReelAPI.refreshMe().then(function (me) {
+          if (me && me.shops && me.shops.length) {
+            ownedShop = me.shops[0];
+            PinReelAPI.setActiveShopId(ownedShop.id);
+            applyStatus(ownedShop.is_open_now ? 'OPEN' : 'CLOSED');
+            applyDelivery(Boolean(ownedShop.delivery_enabled));
+            statusBtns.forEach(function (b) {
+              b.addEventListener('click', function () {
+                var isOpen = b.getAttribute('data-status') !== 'CLOSED';
+                PinReelAPI.updateShop(ownedShop.id, { is_open_now: isOpen }).catch(function () {});
+              });
+            });
+            deliveryBtn.addEventListener('click', function () {
+              var nextDel = deliveryBtn.getAttribute('aria-checked') === 'true';
+              PinReelAPI.updateShop(ownedShop.id, { delivery_enabled: nextDel }).catch(function () {});
+            });
+            PinReelAPI.getShop(ownedShop.id).then(function (data) {
+              if (data && Array.isArray(data.products)) {
+                catalog = data.products;
+                renderCatalog();
+              }
+            }).catch(function () {});
+          }
+        }).catch(function () {});
+      }
+    })();
+  </script>
+  <script data-stitch-original-src="8c3d6ebefd3bd6e6===../../assets/pinreel-api.js">(function (global) {
+  'use strict';
+
+  var TOKEN_KEY = 'pinreel_auth_token';
+  var USER_KEY = 'pinreel_user';
+  var ACTIVE_SHOP_KEY = 'pinreel_active_shop_id';
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+  }
+
+  function setToken(token) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
+  function getCachedSession() {
+    try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
+  }
+
+  function setCachedSession(payload) {
+    try {
+      if (payload) localStorage.setItem(USER_KEY, JSON.stringify(payload));
+      else localStorage.removeItem(USER_KEY);
+    } catch {}
+  }
+
+  function getActiveShopId() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('shopId') || localStorage.getItem(ACTIVE_SHOP_KEY) || 'biz_verma_electronics';
+    } catch {
+      return 'biz_verma_electronics';
+    }
+  }
+
+  function setActiveShopId(shopId) {
+    try {
+      if (shopId) localStorage.setItem(ACTIVE_SHOP_KEY, shopId);
+    } catch {}
+  }
+
+  async function request(method, path, body) {
+    var headers = { 'Content-Type': 'application/json' };
+    var token = getToken();
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+
+    var res = await fetch(path, {
+      method: method,
+      headers: headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    var data = null;
+    try { data = await res.json(); } catch { data = {}; }
+    if (!res.ok) {
+      var err = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function clearSession() {
+    setToken('');
+    setCachedSession(null);
+  }
+
+  async function refreshMe() {
+    if (!getToken()) return null;
+    try {
+      var data = await request('GET', '/api/auth/me');
+      setCachedSession(data);
+      return data;
+    } catch (e) {
+      if (e.status === 401) clearSession();
+      return null;
+    }
+  }
+
+  global.PinReelAPI = {
+    escHtml: escHtml,
+    getToken: getToken,
+    setToken: setToken,
+    getCachedSession: getCachedSession,
+    setCachedSession: setCachedSession,
+    getActiveShopId: getActiveShopId,
+    setActiveShopId: setActiveShopId,
+    clearSession: clearSession,
+    request: request,
+    refreshMe: refreshMe,
+
+    register: async function (payload) {
+      var res = await request('POST', '/api/auth/register', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    login: async function (payload) {
+      var res = await request('POST', '/api/auth/login', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    requestOtp: function (identifier) {
+      return request('POST', '/api/auth/otp/request', { identifier: identifier });
+    },
+    verifyOtp: async function (payload) {
+      var res = await request('POST', '/api/auth/otp/verify', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    deleteAccount: async function () {
+      var res = await request('DELETE', '/api/auth/me');
+      clearSession();
+      return res;
+    },
+    updateProfile: async function (payload) {
+      var res = await request('PUT', '/api/profiles/me', payload);
+      setCachedSession(res);
+      return res;
+    },
+    listShops: function (params) {
+      var qs = new URLSearchParams(params || {}).toString();
+      return request('GET', '/api/shops' + (qs ? '?' + qs : ''));
+    },
+    getShop: function (id) {
+      return request('GET', '/api/shops/' + encodeURIComponent(id));
+    },
+    createShop: function (payload) {
+      return request('POST', '/api/shops', payload);
+    },
+    updateShop: function (id, payload) {
+      return request('PATCH', '/api/shops/' + encodeURIComponent(id), payload);
+    },
+    addProduct: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/products', payload);
+    },
+    updateProduct: function (productId, payload) {
+      return request('PATCH', '/api/products/' + encodeURIComponent(productId), payload);
+    },
+    deleteProduct: function (productId) {
+      return request('DELETE', '/api/products/' + encodeURIComponent(productId));
+    },
+    createOffer: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/offers', payload);
+    },
+    followShop: function (shopId) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/follow');
+    },
+    getReviews: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/reviews');
+    },
+    addReview: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/reviews', payload);
+    },
+    getAnalytics: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/analytics');
+    },
+    listReels: function (category) {
+      var qs = category && category !== 'All' ? '?category=' + encodeURIComponent(category) : '';
+      return request('GET', '/api/reels' + qs);
+    },
+    createReel: function (payload) {
+      return request('POST', '/api/reels', payload);
+    },
+    toggleLike: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/like');
+    },
+    toggleSave: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/save');
+    },
+    getComments: function (reelId) {
+      return request('GET', '/api/reels/' + encodeURIComponent(reelId) + '/comments');
+    },
+    addComment: function (reelId, body) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/comments', { body: body });
+    },
+    listStories: function () {
+      return request('GET', '/api/stories');
+    },
+    createStory: function (payload) {
+      return request('POST', '/api/stories', payload);
+    },
+    uploadDataUrl: function (dataUrl) {
+      return request('POST', '/api/uploads', { dataUrl: dataUrl });
+    },
+    listOrders: function (scope) {
+      return request('GET', '/api/orders?scope=' + encodeURIComponent(scope || 'customer'));
+    },
+    createOrder: function (payload) {
+      return request('POST', '/api/orders', payload);
+    },
+    updateOrderStatus: function (orderId, status) {
+      return request('PATCH', '/api/orders/' + encodeURIComponent(orderId) + '/status', { status: status });
+    },
+    getLoyalty: function () {
+      return request('GET', '/api/loyalty');
+    },
+    listConversations: function () {
+      return request('GET', '/api/conversations');
+    },
+    startConversation: function (businessId) {
+      return request('POST', '/api/conversations', { business_id: businessId });
+    },
+    getMessages: function (convId) {
+      return request('GET', '/api/conversations/' + encodeURIComponent(convId) + '/messages');
+    },
+    sendMessage: function (convId, body) {
+      return request('POST', '/api/conversations/' + encodeURIComponent(convId) + '/messages', { body: body });
+    },
+    listNotifications: function () {
+      return request('GET', '/api/notifications');
+    },
+    trackEvent: function (businessId, eventType) {
+      return request('POST', '/api/analytics/event', { business_id: businessId, event_type: eventType }).catch(function () {});
+    },
+  };
+})(window);
+</script>
+
+  <script data-pinreel-nav="true">
+    (function () {
+      function go(url) { window.location.href = url; }
+      document.querySelectorAll("button").forEach(function (btn) {
+        var txt = (btn.textContent || "").replace(/\s+/g, " ").trim();
+        var aria = (btn.getAttribute("aria-label") || "").toLowerCase();
+        if (aria === "notifications") {
+          btn.addEventListener("click", function () { go("../shop-chat-dm/ShopChatDM.html"); });
+        } else if (txt === "chevron_left" || txt === "arrow_back" || txt === "close" || txt.indexOf("End Route") !== -1) {
+          btn.addEventListener("click", function () {
+            if (window.history.length > 1) window.history.back();
+            else go("../nearby-map-discovery/NearbyMapDiscovery.html");
+          });
+        } else if (txt.indexOf("Route") !== -1 && txt.indexOf("End Route") === -1) {
+          btn.addEventListener("click", function () { go("../realtime-navigation/RealtimeNavigation.html"); });
+        } else if (txt.indexOf("Visit Business") !== -1) {
+          btn.addEventListener("click", function () { go("../business-shop-profile/BusinessShopProfile.html"); });
+        } else if (txt.indexOf("Send OTP") !== -1 || txt.indexOf("Continue with Email") !== -1) {
+          btn.addEventListener("click", function () { go("../nearby-map-discovery/NearbyMapDiscovery.html"); });
+        } else if (txt.indexOf("Boost Business") !== -1) {
+          btn.addEventListener("click", function () { go("../shop-analytics-dashboard/ShopAnalyticsDashboard.html"); });
+        } else if (txt === "edit" || txt === "Edit") {
+          btn.addEventListener("click", function () { go("../personal-profile-switcher/PersonalProfileSwitcher.html"); });
+        }
+      });
+    })();
+  </script>
+
+
+  <script data-nearby-theme-loader="true">
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem("nearby_theme") || "null");
+        if (t && t.mode === "dark") {
+          document.documentElement.classList.add("dark");
+        } else if (t && t.mode === "custom") {
+          if (t.bg) document.body.style.backgroundColor = t.bg;
+          var shell = document.getElementById("app-shell") || document.querySelector("body > div");
+          if (shell && t.bg) shell.style.backgroundColor = t.bg;
+          if (t.accent) {
+            document.querySelectorAll(".nearby-gradient").forEach(function (el) { el.style.background = t.accent; });
+          }
+        }
+        var g = JSON.parse(localStorage.getItem("nearby_glass") || "null");
+        if (!g || g.enabled !== false) {
+          document.documentElement.classList.add("nearby-liquid-glass");
+          if (g && g.alpha) document.documentElement.style.setProperty("--glass-alpha", String(g.alpha));
+          if (g && g.blur) document.documentElement.style.setProperty("--glass-blur", String(g.blur));
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+
+</body></html>

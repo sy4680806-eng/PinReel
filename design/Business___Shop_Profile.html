@@ -1,0 +1,870 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby — Business Profile &amp; Reviews</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7858e42bce459a0b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#08341F',
+        'brand-orange': '#4f9d5e',
+        'offer-surface': '#E6F4EA',
+        'on-offer-surface': '#08341F',
+        'verified-teal': '#1F6E3D',
+        'on-verified-teal': '#FFFFFF',
+        'light-primary': '#145A32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0C3823',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F5132',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4f9d5e',
+        'light-on-secondary-container': '#08341F',
+        'light-tertiary': '#2E8B57',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4f9d5e',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#0F4D2E',
+        'light-on-background': '#FFFFFF',
+        'light-surface': '#145A32',
+        'light-surface-dim': '#09321E',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#F2F5F2',
+        'light-surface-container-low': '#E5EBE5',
+        'light-surface-container': '#D8E2D8',
+        'light-surface-container-high': '#CEDAD7',
+        'light-surface-container-highest': '#BEC9C6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#E5EBE5',
+        'light-on-surface-variant': '#4A554E',
+        'light-outline': '#8A8A88',
+        'light-outline-variant': '#D4DDD4',
+        'light-inverse-surface': '#161616',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#8BD159',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#8BD159',
+        'dark-on-primary': '#072112',
+        'dark-primary-container': '#2D7A3E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#8BD159',
+        'dark-on-secondary': '#072112',
+        'dark-secondary-container': '#2E8B57',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-surface': '#0d0d0d',
+        'story-surface': '#111111',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-container-lowest': '#1C1C1C',
+        'dark-surface-container-low': '#242424',
+        'dark-surface-container': '#2A2A2A',
+        'dark-on-surface-variant': '#A1A1A1',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .nearby-gradient { background: linear-gradient(135deg, #08341F 0%, #145A32 60%, #1B633A 100%); }
+
+    /* Liquid Glass Transparent Mode */
+    html.nearby-liquid-glass .glass-card .text-light-on-surface-variant, html.nearby-liquid-glass .bg-light-surface-container-lowest .text-light-on-surface-variant { color: #26332B !important; }
+    html.nearby-liquid-glass .bg-light-surface-container-lowest,
+    html.nearby-liquid-glass .glass-card {
+      background-color: rgba(242, 245, 242, var(--glass-alpha, 0.72)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    html.nearby-liquid-glass.dark .bg-light-surface-container-lowest,
+    html.nearby-liquid-glass.dark .glass-card {
+      background-color: rgba(28, 28, 28, var(--glass-alpha, 0.68)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    html.nearby-liquid-glass nav[aria-label="Primary navigation"] {
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+    }
+  </style>
+
+  <style data-nearby-themes="true">
+    /* Green Theme (Light / Default) */
+    body, #app-shell, .bg-light-surface, .bg-light-background {
+      background: linear-gradient(180deg, #09321E 0%, #145A32 58%, #24723F 100%) !important;
+      background-attachment: fixed !important;
+    }
+    html:not(.dark) body > div > header,
+    html.nearby-liquid-glass:not(.dark) body > div > header {
+      background: rgba(9, 50, 30, 0.94) !important;
+      background-color: rgba(9, 50, 30, 0.94) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header *:not(.bg-offer-surface):not(.bg-light-surface-container):not(.bg-light-surface-container-low) {
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header button.bg-light-surface-container-lowest,
+    html:not(.dark) body > div > header button.bg-light-surface-container-low,
+    html:not(.dark) body > div > header a.bg-light-surface-container-low {
+      background-color: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header .bg-light-surface-container,
+    html:not(.dark) body > div > header .bg-offer-surface {
+      background-color: #E3EAE3 !important;
+      color: #0B3B21 !important;
+    }
+    /* Text directly on Green background (outside cards) stays crisp white */
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > p,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > button:not([class*="bg-light-surface"]):not([class*="bg-white"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > p {
+      color: #FFFFFF !important;
+    }
+    /* Cards & Light Surfaces stay crisp off-white with high-contrast dark text */
+    .bg-light-surface-container-lowest:not(header), .glass-card {
+      background-color: #F2F5F2 !important;
+      color: #141414 !important;
+    }
+    .bg-light-surface-container-low, .bg-light-surface-container {
+      background-color: #E3EAE3 !important;
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface,
+    html:not(.dark) .glass-card .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface {
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface-variant,
+    html:not(.dark) .glass-card .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface-variant,
+    html:not(.dark) .liquid-glass-subtle .text-light-on-surface-variant {
+      color: #1E2B22 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary-container,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-verified-teal,
+    html:not(.dark) .glass-card .text-light-primary,
+    html:not(.dark) .glass-card .text-verified-teal,
+    html:not(.dark) .bg-light-surface-container-low .text-light-primary,
+    html:not(.dark) .bg-light-surface-container .text-light-primary {
+      color: #0B3B21 !important;
+    }
+    .nearby-gradient, .bg-light-primary-container {
+      background: linear-gradient(135deg, #08341F 0%, #10492B 100%) !important;
+      color: #FFFFFF !important;
+    }
+    .nearby-gradient *, .bg-light-primary-container * { color: #FFFFFF !important; }
+    nav[aria-label="Primary navigation"] {
+      background-color: rgba(242, 245, 242, 0.95) !important;
+      border-color: rgba(9, 50, 30, 0.12) !important;
+    }
+
+    /* Liquid Glass Transparent Mode */
+    html.nearby-liquid-glass .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass .glass-card {
+      background-color: rgba(242, 245, 242, var(--glass-alpha, 0.80)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    html.nearby-liquid-glass.dark .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass.dark .glass-card {
+      background-color: rgba(28, 28, 28, var(--glass-alpha, 0.72)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    html.nearby-liquid-glass nav[aria-label="Primary navigation"] {
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+    }
+
+    /* Black Theme (Dark) */
+    .dark body, html.dark body, html.dark #app-shell, html.dark .bg-light-surface, html.dark .bg-light-background {
+      background: #0D0D0D !important;
+      color: #FFFFFF !important;
+    }
+    html.dark body > div > header {
+      background: rgba(15, 15, 15, 0.92) !important;
+      background-color: rgba(15, 15, 15, 0.92) !important;
+      border-color: #2A2A2A !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-lowest:not(header), html.dark .glass-card {
+      background-color: #1C1C1C !important;
+      border-color: #2E2E2E !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-low, html.dark .bg-light-surface-container {
+      background-color: #242424 !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .nearby-gradient, html.dark .bg-light-primary-container {
+      background: linear-gradient(90deg, #2D7A3E 0%, #68B84E 50%, #A3DC62 100%) !important;
+      color: #072112 !important;
+    }
+    html.dark .nearby-gradient *, html.dark .bg-light-primary-container * {
+      color: #072112 !important;
+    }
+    html.dark nav[aria-label="Primary navigation"] {
+      background-color: rgba(18, 18, 18, 0.95) !important;
+      border-color: #2A2A2A !important;
+    }
+    html.dark .text-light-on-surface { color: #FFFFFF !important; }
+    html.dark .text-light-on-surface-variant { color: rgba(255, 255, 255, 0.72) !important; }
+    html.dark .border-light-outline-variant, html.dark .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]) { border-color: #2E2E2E !important; }
+    html.dark .text-light-primary, html.dark .text-light-primary-container, html.dark .text-verified-teal { color: #8BD159 !important; }
+  </style>
+</head>
+<body class="bg-light-surface-dim/30 dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body">
+  <div id="app-shell" class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24">
+
+    <!-- Nearby Header: Logo LEFT, "Nearby" CENTER -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-lowest/85 backdrop-blur-xl border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-lg py-gutter-md grid grid-cols-3 items-center">
+      <div class="flex items-center justify-start">
+        <a href="../short-video-feed/ShortVideoFeed.html" aria-label="Home">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtmja5_2otxYmZ7JZDyeB2S6H1SCUsA9So9ZhOUEC8lahwcuEzD_1lhpq5iMFjOUvNDlA7em7StIwBmmBXXEHhPMc6ht01FXAZ6fQgzsvNctobtdqrs1h1OeZ6GMVwLroHN8H1hlVSApSoJlWHk5adn04MqUkA5xaXOfC4Ttz-tAA2KGSqZI0WzVtaBnCbv1AzFN6FzW5LSWu6YWBqW7upA5vc0KlA9zedAPaiV6DSY14sbCn6DD10xQ" alt="Nearby Logo" class="w-9 h-9 rounded-lg object-cover shadow-sm" data-stitch-original-src="a86adc2131df6c6a===../../images/nearby_app_logo.jpg">
+        </a>
+      </div>
+      <div class="flex items-center justify-center">
+        <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">Nearby</span>
+      </div>
+      <div class="flex items-center justify-end" aria-hidden="true"></div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Cover Banner + Business Avatar with Briefcase Badge -->
+      <section class="relative">
+        <div class="h-36 w-full overflow-hidden bg-light-surface-container relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSxsXM5RxKNYPMqPmTsRdXCrpy5duTRWkn052Y0rFaDrNsw231Z6947ni-1TWkLDuJqd2gCG86G5lZaI1r3T7oKN0DaLqs4spErxm64ym3bXr667GFx-TdCTpNBBKVye91AKBvuBjsJHSOcHrtdqfGcb39hz_WkIjggK3pQCmeaqabAnIf1sgTlVl2qGDhPh2M9GojDAj7Hd7FHuFEbJ-xiJL94EVFLjZvQsBoDMTx0JosHGd9ruAQC6eQs-LRtK8" alt="Verma Studio &amp; Electronics" class="w-full h-full object-cover" data-stitch-original-src="1814dbfec00075ce===../../images/shop_verma_electronics.jpg">
+          <!-- Shop Open / Closed Logo Badge -->
+          <div id="shop-status-badge" class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-verified-teal text-on-verified-teal shadow-md border border-white/30">
+            <span id="shop-status-dot" class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+            <span id="shop-status-text" class="font-label text-label-sm font-semibold tracking-wide" data-design-text-token="label-sm">OPEN</span>
+          </div>
+        </div>
+        <div class="px-gutter-lg pb-gutter-md -mt-8 relative z-10">
+          <div class="bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-xl border border-light-outline-variant/40 rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVrcvOPiLc4GEC0HT7QYhD8utR6t9w0VZfpCpXn9k45u8mUYXJPjCQUos59I60mBzxUBS6ZGu1gX_MlDSxrhUVhJ6P15RwI-YArHnLlexo9We1ynuUD7YJKvb5rEeGd5ihB9LDTzMW4jQSP0XE7colOQgYaSCxsyvEao35kS5Bba4X343qsQVSJOxhCJo4uDC6mAErhs5WY-r-yNo4CLNn-eOOa5biV1FOeoreQd4T6SpTqmXpykfelvQ" alt="Verma Studio" class="w-16 h-16 rounded-full object-cover border-2 border-light-primary-container" data-stitch-original-src="141d6b2f19689001===../../images/avatar_shopkeeper.jpg">
+                <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full nearby-gradient text-light-on-primary flex items-center justify-center border-2 border-light-surface-container-lowest">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">business_center</span>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1 min-w-0">
+                    <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="headline-md">Verma Electronics</h1>
+                    <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  </div>
+                  <a href="../shop-live-manager/ShopLiveManager.html" class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary text-label-sm font-label border border-light-outline-variant/50" title="Owner Controls">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">tune</span>
+                    <span>Manage</span>
+                  </a>
+                </div>
+                <p class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Appliances &amp; Repair · Lajpat Nagar</p>
+                <div class="flex items-center gap-gutter-sm mt-1">
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">4.7 ★ (128)</span>
+                  <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">450 m away</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timings & Weekly Off -->
+            <div class="flex items-center justify-between text-label-sm bg-light-surface-container-low/80 dark:bg-dark-surface-container rounded-lg px-gutter-md py-gutter-xs">
+              <span id="shop-timing-text" class="text-light-primary dark:text-dark-primary font-label" data-design-text-token="label-sm">Open · 10:00 AM – 9:30 PM</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-label" data-design-text-token="label-sm">Weekly Off: Sun</span>
+            </div>
+
+            <!-- Action Buttons: Get Directions with ETA, Call, Message, Share -->
+            <div class="flex items-center gap-gutter-xs">
+              <a href="../realtime-navigation/RealtimeNavigation.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs nearby-gradient text-light-on-primary px-gutter-md py-gutter-sm rounded-lg font-label text-label-sm shadow-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+                <span data-design-text-token="label-sm">Get directions · 4 min</span>
+              </a>
+              <a href="tel:+919876543210" aria-label="Call business" class="w-10 h-10 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              </a>
+              <a href="../shop-chat-dm/ShopChatDM.html" aria-label="Message business" class="w-10 h-10 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+              </a>
+              <button type="button" aria-label="Share business" class="w-10 h-10 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Offer Banner -->
+      <section class="px-gutter-lg">
+        <div class="nearby-gradient text-light-on-primary rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm shadow-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_offer</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">20% Off Diwali Sale on Fans &amp; Mixers</span>
+          </div>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2d left</span>
+        </div>
+      </section>
+
+      <!-- Catalog & Verified Reviews Tabs -->
+      <section class="px-gutter-lg flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Business sections" class="grid grid-cols-2 gap-1 bg-light-surface-container-low dark:bg-dark-surface-container p-1 rounded-lg">
+          <button role="tab" id="tab-catalog" aria-selected="true" class="py-gutter-sm rounded-lg nearby-gradient text-light-on-primary font-label text-label-sm shadow-sm">
+            <span id="tab-catalog-label" data-design-text-token="label-sm">Catalog (2)</span>
+          </button>
+          <button role="tab" id="tab-reviews" aria-selected="false" class="py-gutter-sm rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Reviews (128)</span>
+          </button>
+        </div>
+
+        <!-- Catalog Panel (Rendered dynamically from owner settings) -->
+        <div id="panel-catalog" class="flex flex-col gap-gutter-sm">
+          <!-- Home Delivery Banner (shown when owner enables Home Delivery & Buy Now) -->
+          <div id="delivery-banner" class="flex items-center justify-between bg-light-surface-container-low/90 dark:bg-dark-surface-container rounded-lg px-gutter-md py-gutter-xs border border-light-outline-variant/40">
+            <div class="flex items-center gap-1.5 text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>
+              <span class="font-label text-label-sm font-medium" data-design-text-token="label-sm">Home Delivery Available · 30 min</span>
+            </div>
+            <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label">Buy Now ON</span>
+          </div>
+
+          <div id="catalog-grid" class="grid grid-cols-2 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 rounded-lg overflow-hidden shadow-sm flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJj1qw-9gtvFVcu37Hb8wbDQhmWnGRv1Uh5qevTygwVnvubSgZ-zBUFgsdzxADITDkBBPt8_N-ydsi1NyjNdtIq5P8_0gObkSSPabi4P8cPfUfTR1JGqrMVHfIx1BzCZNm3sHEzRTuQX5sXSLe0S4DeLPiz_Czmx3uwu7c3142XDqdbIUA4NYbBf15xUZJ9yeT9NiqUDJ5eqF6F0bHbv2VMzttlKsRBcShRm2Sn0sLUcY-CNP2tDblJPYXxR4" alt="BLDC Ceiling Fan" class="w-full h-28 object-cover" data-stitch-original-src="5c8d138310e7e9b3===../../images/product_ceiling_fan.jpg">
+              <div class="p-gutter-sm flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">BLDC Ceiling Fan</p>
+                  <p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₹2,499</p>
+                </div>
+                <a href="../quick-reserve-order/QuickReserveOrder.html" class="w-full inline-flex items-center justify-center gap-1 nearby-gradient text-light-on-primary py-1.5 rounded-md font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shopping_bag</span>
+                  <span>Buy Now</span>
+                </a>
+              </div>
+            </article>
+            <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 rounded-lg overflow-hidden shadow-sm flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiLP3VjBcKpfffkMU6Aq8brmoi71q4ay6JCcPg5WUUqM2q7F02NOLP1vcpE4e-k0_ZnEz7msPh3V1QzSCUcjJ5gByhChYGrXJP7-hvVUdo0is73ws2EsiZdaaVYor-G9-KFFfVI03occrwVGF-Y_VmnC1DSj5NsgnWhcB4yvzcOUPGA97lScwyI_cGum_4uTlcBU3evNZ1qLchFaHoJS1UUFmMBJvdF2uvQ-X1VbYDfceEOw9RkawgfGakJTsPrQ" alt="Mixer Grinder" class="w-full h-28 object-cover" data-stitch-original-src="e6a595bf51c05cd3===../../images/product_mixer_grinder.jpg">
+              <div class="p-gutter-sm flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">750W Mixer Grinder</p>
+                  <p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₹3,150</p>
+                </div>
+                <a href="../quick-reserve-order/QuickReserveOrder.html" class="w-full inline-flex items-center justify-center gap-1 nearby-gradient text-light-on-primary py-1.5 rounded-md font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shopping_bag</span>
+                  <span>Buy Now</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Verified Visitor Reviews Panel (with Flag + Owner Reply) -->
+        <div id="panel-reviews" class="hidden flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between bg-light-surface-container-low/80 dark:bg-dark-surface-container rounded-lg px-gutter-md py-gutter-xs">
+            <span class="text-label-sm text-light-primary dark:text-dark-primary font-label" data-design-text-token="label-sm">Verified Visitors Only</span>
+            <button type="button" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label" data-design-text-token="label-sm">+ Add Review</button>
+          </div>
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 rounded-lg p-gutter-md flex flex-col gap-gutter-xs shadow-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Priya S.</span>
+                <span class="nearby-gradient text-light-on-primary px-1.5 rounded-full text-label-sm font-label" data-design-text-token="label-sm">Verified Visit</span>
+              </div>
+              <button type="button" aria-label="Report review" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+              </button>
+            </div>
+            <p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">5.0 ★</p>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="body-md">Same-day fan installation and genuine warranty bill.</p>
+            <div class="bg-light-surface-container-low/80 dark:bg-dark-surface-container rounded-lg p-gutter-sm mt-gutter-xs">
+              <p class="text-label-sm text-light-primary dark:text-dark-primary font-label" data-design-text-token="label-sm">Owner Reply · Verma Electronics</p>
+              <p class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Thank you Priya ji! Always happy to help.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Nav: Home, Explore, Add, Profile -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-xl border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 z-30 px-gutter-md pt-gutter-sm pb-gutter-xs flex flex-col items-center gap-gutter-xs">
+      <div class="w-full grid grid-cols-4 items-center">
+        <a href="../short-video-feed/ShortVideoFeed.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../nearby-map-discovery/NearbyMapDiscovery.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
+        </a>
+        <a href="../create-reel-story/CreateReelStory.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_box</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Add</span>
+        </a>
+        <a href="../personal-profile-switcher/PersonalProfileSwitcher.html" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+      <div class="w-32 h-1 rounded-full bg-light-on-surface/20 dark:bg-dark-on-surface/20"></div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabCatalog = document.getElementById('tab-catalog');
+      const tabReviews = document.getElementById('tab-reviews');
+      const panelCatalog = document.getElementById('panel-catalog');
+      const panelReviews = document.getElementById('panel-reviews');
+
+      tabCatalog.addEventListener('click', function () {
+        tabCatalog.className = 'py-gutter-sm rounded-lg nearby-gradient text-light-on-primary font-label text-label-sm shadow-sm';
+        tabReviews.className = 'py-gutter-sm rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+        panelCatalog.classList.remove('hidden');
+        panelCatalog.classList.add('flex');
+        panelReviews.classList.add('hidden');
+        panelReviews.classList.remove('flex');
+      });
+
+      tabReviews.addEventListener('click', function () {
+        tabReviews.className = 'py-gutter-sm rounded-lg nearby-gradient text-light-on-primary font-label text-label-sm shadow-sm';
+        tabCatalog.className = 'py-gutter-sm rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+        panelReviews.classList.remove('hidden');
+        panelReviews.classList.add('flex');
+        panelCatalog.classList.add('hidden');
+        panelCatalog.classList.remove('flex');
+      });
+
+    })();
+  </script>
+  <script data-stitch-original-src="8c3d6ebefd3bd6e6===../../assets/pinreel-api.js">(function (global) {
+  'use strict';
+
+  var TOKEN_KEY = 'pinreel_auth_token';
+  var USER_KEY = 'pinreel_user';
+  var ACTIVE_SHOP_KEY = 'pinreel_active_shop_id';
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+  }
+
+  function setToken(token) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
+  function getCachedSession() {
+    try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
+  }
+
+  function setCachedSession(payload) {
+    try {
+      if (payload) localStorage.setItem(USER_KEY, JSON.stringify(payload));
+      else localStorage.removeItem(USER_KEY);
+    } catch {}
+  }
+
+  function getActiveShopId() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('shopId') || localStorage.getItem(ACTIVE_SHOP_KEY) || 'biz_verma_electronics';
+    } catch {
+      return 'biz_verma_electronics';
+    }
+  }
+
+  function setActiveShopId(shopId) {
+    try {
+      if (shopId) localStorage.setItem(ACTIVE_SHOP_KEY, shopId);
+    } catch {}
+  }
+
+  async function request(method, path, body) {
+    var headers = { 'Content-Type': 'application/json' };
+    var token = getToken();
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+
+    var res = await fetch(path, {
+      method: method,
+      headers: headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    var data = null;
+    try { data = await res.json(); } catch { data = {}; }
+    if (!res.ok) {
+      var err = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function clearSession() {
+    setToken('');
+    setCachedSession(null);
+  }
+
+  async function refreshMe() {
+    if (!getToken()) return null;
+    try {
+      var data = await request('GET', '/api/auth/me');
+      setCachedSession(data);
+      return data;
+    } catch (e) {
+      if (e.status === 401) clearSession();
+      return null;
+    }
+  }
+
+  global.PinReelAPI = {
+    escHtml: escHtml,
+    getToken: getToken,
+    setToken: setToken,
+    getCachedSession: getCachedSession,
+    setCachedSession: setCachedSession,
+    getActiveShopId: getActiveShopId,
+    setActiveShopId: setActiveShopId,
+    clearSession: clearSession,
+    request: request,
+    refreshMe: refreshMe,
+
+    register: async function (payload) {
+      var res = await request('POST', '/api/auth/register', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    login: async function (payload) {
+      var res = await request('POST', '/api/auth/login', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    requestOtp: function (identifier) {
+      return request('POST', '/api/auth/otp/request', { identifier: identifier });
+    },
+    verifyOtp: async function (payload) {
+      var res = await request('POST', '/api/auth/otp/verify', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    deleteAccount: async function () {
+      var res = await request('DELETE', '/api/auth/me');
+      clearSession();
+      return res;
+    },
+    updateProfile: async function (payload) {
+      var res = await request('PUT', '/api/profiles/me', payload);
+      setCachedSession(res);
+      return res;
+    },
+    listShops: function (params) {
+      var qs = new URLSearchParams(params || {}).toString();
+      return request('GET', '/api/shops' + (qs ? '?' + qs : ''));
+    },
+    getShop: function (id) {
+      return request('GET', '/api/shops/' + encodeURIComponent(id));
+    },
+    createShop: function (payload) {
+      return request('POST', '/api/shops', payload);
+    },
+    updateShop: function (id, payload) {
+      return request('PATCH', '/api/shops/' + encodeURIComponent(id), payload);
+    },
+    addProduct: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/products', payload);
+    },
+    updateProduct: function (productId, payload) {
+      return request('PATCH', '/api/products/' + encodeURIComponent(productId), payload);
+    },
+    deleteProduct: function (productId) {
+      return request('DELETE', '/api/products/' + encodeURIComponent(productId));
+    },
+    createOffer: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/offers', payload);
+    },
+    followShop: function (shopId) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/follow');
+    },
+    getReviews: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/reviews');
+    },
+    addReview: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/reviews', payload);
+    },
+    getAnalytics: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/analytics');
+    },
+    listReels: function (category) {
+      var qs = category && category !== 'All' ? '?category=' + encodeURIComponent(category) : '';
+      return request('GET', '/api/reels' + qs);
+    },
+    createReel: function (payload) {
+      return request('POST', '/api/reels', payload);
+    },
+    toggleLike: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/like');
+    },
+    toggleSave: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/save');
+    },
+    getComments: function (reelId) {
+      return request('GET', '/api/reels/' + encodeURIComponent(reelId) + '/comments');
+    },
+    addComment: function (reelId, body) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/comments', { body: body });
+    },
+    listStories: function () {
+      return request('GET', '/api/stories');
+    },
+    createStory: function (payload) {
+      return request('POST', '/api/stories', payload);
+    },
+    uploadDataUrl: function (dataUrl) {
+      return request('POST', '/api/uploads', { dataUrl: dataUrl });
+    },
+    listOrders: function (scope) {
+      return request('GET', '/api/orders?scope=' + encodeURIComponent(scope || 'customer'));
+    },
+    createOrder: function (payload) {
+      return request('POST', '/api/orders', payload);
+    },
+    updateOrderStatus: function (orderId, status) {
+      return request('PATCH', '/api/orders/' + encodeURIComponent(orderId) + '/status', { status: status });
+    },
+    getLoyalty: function () {
+      return request('GET', '/api/loyalty');
+    },
+    listConversations: function () {
+      return request('GET', '/api/conversations');
+    },
+    startConversation: function (businessId) {
+      return request('POST', '/api/conversations', { business_id: businessId });
+    },
+    getMessages: function (convId) {
+      return request('GET', '/api/conversations/' + encodeURIComponent(convId) + '/messages');
+    },
+    sendMessage: function (convId, body) {
+      return request('POST', '/api/conversations/' + encodeURIComponent(convId) + '/messages', { body: body });
+    },
+    listNotifications: function () {
+      return request('GET', '/api/notifications');
+    },
+    trackEvent: function (businessId, eventType) {
+      return request('POST', '/api/analytics/event', { business_id: businessId, event_type: eventType }).catch(function () {});
+    },
+  };
+})(window);
+</script>
+  <script data-stitch-original-script="5c8d138310e7e9b3===../../images/product_ceiling_fan.jpg">
+    (function () {
+      var shopId = PinReelAPI.getActiveShopId();
+      var escHtml = PinReelAPI.escHtml;
+
+      PinReelAPI.trackEvent(shopId, 'profile_view');
+
+      PinReelAPI.getShop(shopId).then(function (data) {
+        if (!data || !data.shop) return;
+        var shop = data.shop;
+        PinReelAPI.setActiveShopId(shop.id);
+
+        var h1 = document.querySelector('h1');
+        if (h1) h1.textContent = shop.shop_name;
+
+        var badge = document.getElementById('shop-status-badge');
+        var dot = document.getElementById('shop-status-dot');
+        var statusText = document.getElementById('shop-status-text');
+        var timingText = document.getElementById('shop-timing-text');
+
+        if (badge && statusText) {
+          if (!shop.is_open_now) {
+            badge.className = 'absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container shadow-md border border-white/30';
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-on-error-container';
+            statusText.textContent = 'CLOSED';
+            if (timingText) timingText.textContent = 'Closed · ' + shop.opening_hours;
+          } else {
+            statusText.textContent = 'OPEN';
+            if (timingText) timingText.textContent = 'Open · ' + shop.opening_hours;
+          }
+        }
+
+        var deliveryEnabled = Boolean(shop.delivery_enabled);
+        var deliveryBanner = document.getElementById('delivery-banner');
+        if (!deliveryEnabled && deliveryBanner) {
+          deliveryBanner.style.display = 'none';
+        }
+
+        document.querySelectorAll('a[href*="ShopChatDM.html"]').forEach(function (a) {
+          a.href = '../shop-chat-dm/ShopChatDM.html?shopId=' + encodeURIComponent(shop.id);
+        });
+
+        document.querySelectorAll('button').forEach(function (btn) {
+          if ((btn.textContent || '').trim().indexOf('Follow') !== -1) {
+            btn.textContent = data.isFollowing ? 'Following ✓' : 'Follow';
+            btn.addEventListener('click', async function () {
+              if (!PinReelAPI.getToken()) {
+                window.location.href = '../onboarding-login/OnboardingLogin.html';
+                return;
+              }
+              try {
+                var f = await PinReelAPI.followShop(shop.id);
+                btn.textContent = f.following ? 'Following ✓' : 'Follow';
+              } catch (e) {}
+            });
+          }
+        });
+
+        var visibleItems = (data.products || []).filter(function (i) { return i.is_listed === 1 && i.stock_qty > 0; });
+        var tabLabel = document.getElementById('tab-catalog-label');
+        if (tabLabel) tabLabel.textContent = 'Catalog (' + visibleItems.length + ')';
+        var grid = document.getElementById('catalog-grid');
+        if (grid) {
+          if (visibleItems.length === 0) {
+            grid.innerHTML = '<div class="col-span-2 bg-light-surface-container-low rounded-lg p-gutter-md text-center text-label-sm text-light-on-surface-variant">No products currently listed.</div>';
+          } else {
+            grid.innerHTML = visibleItems.map(function (item) {
+              var safeImg = escHtml(item.image_url || 'https://lh3.googleusercontent.com/aida/ALJJyrBJj1qw-9gtvFVcu37Hb8wbDQhmWnGRv1Uh5qevTygwVnvubSgZ-zBUFgsdzxADITDkBBPt8_N-ydsi1NyjNdtIq5P8_0gObkSSPabi4P8cPfUfTR1JGqrMVHfIx1BzCZNm3sHEzRTuQX5sXSLe0S4DeLPiz_Czmx3uwu7c3142XDqdbIUA4NYbBf15xUZJ9yeT9NiqUDJ5eqF6F0bHbv2VMzttlKsRBcShRm2Sn0sLUcY-CNP2tDblJPYXxR4');
+              var safeName = escHtml(item.title);
+              var priceText = '₹' + Math.round(item.price_paise / 100).toLocaleString('en-IN');
+              var priceHtml = item.show_price
+                ? '<p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">' + escHtml(priceText) + ' · ' + item.stock_qty + ' left</p>'
+                : '<p class="font-label text-label-sm text-light-on-surface-variant">Price on Request</p>';
+              var buyBtnHtml = deliveryEnabled
+                ? '<a href="../quick-reserve-order/QuickReserveOrder.html?shopId=' + encodeURIComponent(shop.id) + '&productId=' + encodeURIComponent(item.id) + '" class="w-full inline-flex items-center justify-center gap-1 nearby-gradient text-light-on-primary py-1.5 rounded-md font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">shopping_bag</span><span>Buy Now</span></a>'
+                : '<a href="../shop-chat-dm/ShopChatDM.html?shopId=' + encodeURIComponent(shop.id) + '" class="w-full inline-flex items-center justify-center gap-1 bg-light-surface-container-low text-light-on-surface py-1.5 rounded-md font-label text-label-sm border border-light-outline-variant/50"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">chat</span><span>Inquire</span></a>';
+              return '<article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 rounded-lg overflow-hidden shadow-sm flex flex-col">' +
+                '<img src="' + safeImg + '" alt="' + safeName + '" class="w-full h-28 object-cover">' +
+                '<div class="p-gutter-sm flex-1 flex flex-col justify-between gap-2">' +
+                  '<div><p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">' + safeName + '</p>' + priceHtml + '</div>' +
+                  buyBtnHtml +
+                '</div></article>';
+            }).join('');
+          }
+        }
+      }).catch(function () {});
+    })();
+  </script>
+
+  <script data-nearby-theme-loader="true">
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem("nearby_theme") || "null");
+        if (t && t.mode === "dark") {
+          document.documentElement.classList.add("dark");
+        } else if (t && t.mode === "custom") {
+          if (t.bg) document.body.style.backgroundColor = t.bg;
+          var shell = document.getElementById("app-shell") || document.querySelector("body > div");
+          if (shell && t.bg) shell.style.backgroundColor = t.bg;
+          if (t.accent) {
+            document.querySelectorAll(".nearby-gradient").forEach(function (el) { el.style.background = t.accent; });
+          }
+        }
+        var g = JSON.parse(localStorage.getItem("nearby_glass") || "null");
+        if (!g || g.enabled !== false) {
+          document.documentElement.classList.add("nearby-liquid-glass");
+          if (g && g.alpha) document.documentElement.style.setProperty("--glass-alpha", String(g.alpha));
+          if (g && g.blur) document.documentElement.style.setProperty("--glass-blur", String(g.blur));
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+
+</body></html>

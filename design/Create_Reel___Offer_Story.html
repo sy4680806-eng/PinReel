@@ -1,0 +1,809 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby — Create Reel &amp; Offer Story</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7858e42bce459a0b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#08341F',
+        'brand-orange': '#4f9d5e',
+        'offer-surface': '#E6F4EA',
+        'on-offer-surface': '#08341F',
+        'verified-teal': '#1F6E3D',
+        'on-verified-teal': '#FFFFFF',
+        'light-primary': '#145A32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0C3823',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F5132',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4f9d5e',
+        'light-on-secondary-container': '#08341F',
+        'light-tertiary': '#2E8B57',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4f9d5e',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#0F4D2E',
+        'light-on-background': '#FFFFFF',
+        'light-surface': '#145A32',
+        'light-surface-dim': '#09321E',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#F2F5F2',
+        'light-surface-container-low': '#E5EBE5',
+        'light-surface-container': '#D8E2D8',
+        'light-surface-container-high': '#CEDAD7',
+        'light-surface-container-highest': '#BEC9C6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#E5EBE5',
+        'light-on-surface-variant': '#4A554E',
+        'light-outline': '#8A8A88',
+        'light-outline-variant': '#D4DDD4',
+        'light-inverse-surface': '#161616',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#8BD159',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#8BD159',
+        'dark-on-primary': '#072112',
+        'dark-primary-container': '#2D7A3E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#8BD159',
+        'dark-on-secondary': '#072112',
+        'dark-secondary-container': '#2E8B57',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-surface': '#0d0d0d',
+        'story-surface': '#111111',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-container-lowest': '#1C1C1C',
+        'dark-surface-container-low': '#242424',
+        'dark-surface-container': '#2A2A2A',
+        'dark-on-surface-variant': '#A1A1A1',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+
+  <style data-nearby-themes="true">
+    /* Green Theme (Light / Default) */
+    body, #app-shell, .bg-light-surface, .bg-light-background {
+      background: linear-gradient(180deg, #09321E 0%, #145A32 58%, #24723F 100%) !important;
+      background-attachment: fixed !important;
+    }
+    html:not(.dark) body > div > header,
+    html.nearby-liquid-glass:not(.dark) body > div > header {
+      background: rgba(9, 50, 30, 0.94) !important;
+      background-color: rgba(9, 50, 30, 0.94) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header *:not(.bg-offer-surface):not(.bg-light-surface-container):not(.bg-light-surface-container-low) {
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header button.bg-light-surface-container-lowest,
+    html:not(.dark) body > div > header button.bg-light-surface-container-low,
+    html:not(.dark) body > div > header a.bg-light-surface-container-low {
+      background-color: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header .bg-light-surface-container,
+    html:not(.dark) body > div > header .bg-offer-surface {
+      background-color: #E3EAE3 !important;
+      color: #0B3B21 !important;
+    }
+    /* Text directly on Green background (outside cards) stays crisp white */
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > p,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > button:not([class*="bg-light-surface"]):not([class*="bg-white"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > p {
+      color: #FFFFFF !important;
+    }
+    /* Cards & Light Surfaces stay crisp off-white with high-contrast dark text */
+    .bg-light-surface-container-lowest:not(header), .glass-card {
+      background-color: #F2F5F2 !important;
+      color: #141414 !important;
+    }
+    .bg-light-surface-container-low, .bg-light-surface-container {
+      background-color: #E3EAE3 !important;
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface,
+    html:not(.dark) .glass-card .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface {
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface-variant,
+    html:not(.dark) .glass-card .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface-variant,
+    html:not(.dark) .liquid-glass-subtle .text-light-on-surface-variant {
+      color: #1E2B22 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary-container,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-verified-teal,
+    html:not(.dark) .glass-card .text-light-primary,
+    html:not(.dark) .glass-card .text-verified-teal,
+    html:not(.dark) .bg-light-surface-container-low .text-light-primary,
+    html:not(.dark) .bg-light-surface-container .text-light-primary {
+      color: #0B3B21 !important;
+    }
+    .nearby-gradient, .bg-light-primary-container {
+      background: linear-gradient(135deg, #08341F 0%, #10492B 100%) !important;
+      color: #FFFFFF !important;
+    }
+    .nearby-gradient *, .bg-light-primary-container * { color: #FFFFFF !important; }
+    nav[aria-label="Primary navigation"] {
+      background-color: rgba(242, 245, 242, 0.95) !important;
+      border-color: rgba(9, 50, 30, 0.12) !important;
+    }
+
+    /* Liquid Glass Transparent Mode */
+    html.nearby-liquid-glass .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass .glass-card {
+      background-color: rgba(242, 245, 242, var(--glass-alpha, 0.80)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    html.nearby-liquid-glass.dark .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass.dark .glass-card {
+      background-color: rgba(28, 28, 28, var(--glass-alpha, 0.72)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    html.nearby-liquid-glass nav[aria-label="Primary navigation"] {
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+    }
+
+    /* Black Theme (Dark) */
+    .dark body, html.dark body, html.dark #app-shell, html.dark .bg-light-surface, html.dark .bg-light-background {
+      background: #0D0D0D !important;
+      color: #FFFFFF !important;
+    }
+    html.dark body > div > header {
+      background: rgba(15, 15, 15, 0.92) !important;
+      background-color: rgba(15, 15, 15, 0.92) !important;
+      border-color: #2A2A2A !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-lowest:not(header), html.dark .glass-card {
+      background-color: #1C1C1C !important;
+      border-color: #2E2E2E !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-low, html.dark .bg-light-surface-container {
+      background-color: #242424 !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .nearby-gradient, html.dark .bg-light-primary-container {
+      background: linear-gradient(90deg, #2D7A3E 0%, #68B84E 50%, #A3DC62 100%) !important;
+      color: #072112 !important;
+    }
+    html.dark .nearby-gradient *, html.dark .bg-light-primary-container * {
+      color: #072112 !important;
+    }
+    html.dark nav[aria-label="Primary navigation"] {
+      background-color: rgba(18, 18, 18, 0.95) !important;
+      border-color: #2A2A2A !important;
+    }
+    html.dark .text-light-on-surface { color: #FFFFFF !important; }
+    html.dark .text-light-on-surface-variant { color: rgba(255, 255, 255, 0.72) !important; }
+    html.dark .border-light-outline-variant, html.dark .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]) { border-color: #2E2E2E !important; }
+    html.dark .text-light-primary, html.dark .text-light-primary-container, html.dark .text-verified-teal { color: #8BD159 !important; }
+  </style>
+</head>
+<body class="bg-light-surface-dim/30 text-light-on-surface font-body">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-24">
+
+    <!-- Contextual Task Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close studio" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest/90 text-light-on-surface border border-light-outline-variant/40 rounded-full shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtmja5_2otxYmZ7JZDyeB2S6H1SCUsA9So9ZhOUEC8lahwcuEzD_1lhpq5iMFjOUvNDlA7em7StIwBmmBXXEHhPMc6ht01FXAZ6fQgzsvNctobtdqrs1h1OeZ6GMVwLroHN8H1hlVSApSoJlWHk5adn04MqUkA5xaXOfC4Ttz-tAA2KGSqZI0WzVtaBnCbv1AzFN6FzW5LSWu6YWBqW7upA5vc0KlA9zedAPaiV6DSY14sbCn6DD10xQ" alt="Nearby Logo" class="w-8 h-8 rounded-lg object-cover shadow-sm shrink-0" data-stitch-original-src="a86adc2131df6c6a===../../images/nearby_app_logo.jpg">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Create Post</h1>
+          <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Posting as Verma Electronics</p>
+        </div>
+      </div>
+      <span class="bg-light-surface-container text-light-primary-container px-gutter-md py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">Shop Mode</span>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 flex flex-col gap-gutter-lg p-gutter-lg">
+
+      <!-- Format Selector: Short Reel / Long Video / Offer Story -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Post Format</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-format="reel" class="format-btn bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-container" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Short Reel</span>
+          </button>
+          <button type="button" data-format="long" class="format-btn bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-container" aria-hidden="true">play_circle</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Long Video</span>
+          </button>
+          <button type="button" data-format="offer" class="format-btn bg-offer-surface border-2 border-brand-orange rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs text-on-offer-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_offer</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Offer Story</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Media Preview Card -->
+      <section class="relative w-full h-52 rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSxsXM5RxKNYPMqPmTsRdXCrpy5duTRWkn052Y0rFaDrNsw231Z6947ni-1TWkLDuJqd2gCG86G5lZaI1r3T7oKN0DaLqs4spErxm64ym3bXr667GFx-TdCTpNBBKVye91AKBvuBjsJHSOcHrtdqfGcb39hz_WkIjggK3pQCmeaqabAnIf1sgTlVl2qGDhPh2M9GojDAj7Hd7FHuFEbJ-xiJL94EVFLjZvQsBoDMTx0JosHGd9ruAQC6eQs-LRtK8" alt="Selected shop offer media" class="w-full h-full object-cover" data-stitch-original-src="1814dbfec00075ce===../../images/shop_verma_electronics.jpg">
+        <div class="absolute top-3 left-3 flex items-center gap-gutter-xs">
+          <span id="story-type-badge" class="bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">OFFER STORY</span>
+        </div>
+        <button type="button" class="absolute bottom-3 right-3 inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-sm">Change Media</span>
+        </button>
+      </section>
+
+      <!-- Title & Offer Text Fields -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <label for="offer-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Story Title</label>
+          <input id="offer-title" type="text" value="Diwali Flash Sale" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:ring-2 focus:ring-brand-orange focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="post-caption" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Offer / Closure Text</label>
+          <textarea id="post-caption" rows="2" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md text-body-md text-light-on-surface focus:ring-2 focus:ring-brand-orange focus:outline-none">Flat 20% Off on Ceiling Fans &amp; Mixers! Valid for walk-in customers.</textarea>
+        </div>
+      </section>
+
+      <!-- 2-Type Story Duration Picker ("Until offer ends" date or "Number of days") -->
+      <section id="duration-section" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Duration Picker</h2>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Offer / Closure</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="mode-date-btn" class="bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm">
+            Until offer ends
+          </button>
+          <button type="button" id="mode-days-btn" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm">
+            Number of days
+          </button>
+        </div>
+        <div id="date-picker-wrap" class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <label for="end-date-input" class="text-body-md text-light-on-surface-variant">End Date</label>
+          <input id="end-date-input" type="date" value="2026-12-14" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-sm py-1 text-body-md text-light-on-surface">
+        </div>
+        <div id="days-picker-wrap" class="hidden items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <label for="days-count-input" class="text-body-md text-light-on-surface-variant">Days</label>
+          <input id="days-count-input" type="number" min="1" max="30" value="5" class="w-24 bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-sm py-1 text-body-md text-light-on-surface">
+        </div>
+        <p id="auto-remove-note" class="text-label-sm text-light-primary font-medium">
+          Will be removed automatically on 14 Dec
+        </p>
+      </section>
+
+      <!-- Location Tag + Catalog Product Link -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+        <div class="p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary-container" aria-hidden="true">location_on</span>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Location Tag</p>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Central Market, Lajpat Nagar</p>
+            </div>
+          </div>
+          <span class="text-label-sm text-verified-teal" data-design-text-token="label-sm">Pinned</span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">shopping_bag</span>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Tag Catalog Product</p>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">TurboMix 750W · ₹1,899</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Publish Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface-container-lowest border-t border-light-outline-variant z-30 p-gutter-lg">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary-container text-light-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">publish</span>
+        <span data-design-text-token="label-lg">Publish to Map &amp; Feed</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const badge = document.getElementById('story-type-badge');
+      const durationSection = document.getElementById('duration-section');
+      const formatBtns = document.querySelectorAll('.format-btn');
+
+      formatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const fmt = btn.getAttribute('data-format');
+          formatBtns.forEach(function (b) {
+            b.className = 'format-btn bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs text-light-on-surface';
+          });
+          if (fmt === 'offer') {
+            btn.className = 'format-btn bg-offer-surface border-2 border-brand-orange rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs text-on-offer-surface';
+            badge.textContent = 'OFFER STORY';
+            durationSection.removeAttribute('hidden');
+          } else if (fmt === 'reel') {
+            btn.className = 'format-btn bg-light-surface-container border-2 border-light-primary-container rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs text-light-primary-container';
+            badge.textContent = 'SHORT REEL · 45s';
+            durationSection.setAttribute('hidden', '');
+          } else {
+            btn.className = 'format-btn bg-light-surface-container border-2 border-light-primary-container rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs text-light-primary-container';
+            badge.textContent = 'LONG VIDEO';
+            durationSection.setAttribute('hidden', '');
+          }
+        });
+      });
+
+      const modeDateBtn = document.getElementById('mode-date-btn');
+      const modeDaysBtn = document.getElementById('mode-days-btn');
+      const dateWrap = document.getElementById('date-picker-wrap');
+      const daysWrap = document.getElementById('days-picker-wrap');
+      const endDateInput = document.getElementById('end-date-input');
+      const daysCountInput = document.getElementById('days-count-input');
+      const removeNote = document.getElementById('auto-remove-note');
+
+      const activeBtnCls = 'bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm';
+      const inactiveBtnCls = 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm';
+
+      if (modeDateBtn && modeDaysBtn) {
+        modeDateBtn.addEventListener('click', function () {
+          modeDateBtn.className = activeBtnCls;
+          modeDaysBtn.className = inactiveBtnCls;
+          dateWrap.classList.remove('hidden');
+          dateWrap.classList.add('flex');
+          daysWrap.classList.add('hidden');
+          daysWrap.classList.remove('flex');
+          removeNote.textContent = 'Will be removed automatically on 14 Dec';
+        });
+        modeDaysBtn.addEventListener('click', function () {
+          modeDaysBtn.className = activeBtnCls;
+          modeDateBtn.className = inactiveBtnCls;
+          daysWrap.classList.remove('hidden');
+          daysWrap.classList.add('flex');
+          dateWrap.classList.add('hidden');
+          dateWrap.classList.remove('flex');
+          const d = parseInt(daysCountInput.value || '5', 10);
+          removeNote.textContent = 'Will be removed automatically after ' + d + ' days';
+        });
+        daysCountInput.addEventListener('input', function () {
+          const d = parseInt(daysCountInput.value || '1', 10);
+          removeNote.textContent = 'Will be removed automatically after ' + d + ' days';
+        });
+        endDateInput.addEventListener('change', function () {
+          if (endDateInput.value) {
+            const dt = new Date(endDateInput.value + 'T00:00:00');
+            const label = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+            removeNote.textContent = 'Will be removed automatically on ' + label;
+          }
+        });
+      }
+
+      // Wire real publish action to backend
+      var selectedFormat = 'reel';
+      formatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedFormat = btn.getAttribute('data-format') || 'reel';
+        });
+      });
+
+      document.querySelectorAll('button').forEach(function (btn) {
+        if ((btn.textContent || '').indexOf('Publish') !== -1) {
+          btn.addEventListener('click', async function () {
+            if (!PinReelAPI.getToken()) {
+              window.location.href = '../onboarding-login/OnboardingLogin.html';
+              return;
+            }
+            var me = await PinReelAPI.refreshMe();
+            if (!me || !me.shops || !me.shops.length) {
+              btn.textContent = 'Create a Shop Profile First';
+              return;
+            }
+            var captionEl = document.querySelector('textarea, input[type="text"]');
+            var caption = captionEl ? (captionEl.value || '').trim() : 'New local update';
+            if (!caption) caption = 'New local offer & showcase!';
+            btn.disabled = true;
+            try {
+              if (selectedFormat === 'offer') {
+                await PinReelAPI.createStory({
+                  business_id: me.shops[0].id,
+                  caption: caption,
+                  offer_tag: 'LIVE OFFER'
+                });
+              } else {
+                await PinReelAPI.createReel({
+                  business_id: me.shops[0].id,
+                  caption: caption,
+                  category: me.shops[0].category || 'All'
+                });
+              }
+              btn.textContent = 'Published to Nearby ✓';
+              setTimeout(function () { window.location.href = '../short-video-feed/ShortVideoFeed.html'; }, 600);
+            } catch (err) {
+              btn.textContent = err.message || 'Publish failed';
+              btn.disabled = false;
+            }
+          });
+        }
+      });
+    })();
+  </script>
+  <script data-stitch-original-src="8c3d6ebefd3bd6e6===../../assets/pinreel-api.js">(function (global) {
+  'use strict';
+
+  var TOKEN_KEY = 'pinreel_auth_token';
+  var USER_KEY = 'pinreel_user';
+  var ACTIVE_SHOP_KEY = 'pinreel_active_shop_id';
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+  }
+
+  function setToken(token) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {}
+  }
+
+  function getCachedSession() {
+    try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
+  }
+
+  function setCachedSession(payload) {
+    try {
+      if (payload) localStorage.setItem(USER_KEY, JSON.stringify(payload));
+      else localStorage.removeItem(USER_KEY);
+    } catch {}
+  }
+
+  function getActiveShopId() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('shopId') || localStorage.getItem(ACTIVE_SHOP_KEY) || 'biz_verma_electronics';
+    } catch {
+      return 'biz_verma_electronics';
+    }
+  }
+
+  function setActiveShopId(shopId) {
+    try {
+      if (shopId) localStorage.setItem(ACTIVE_SHOP_KEY, shopId);
+    } catch {}
+  }
+
+  async function request(method, path, body) {
+    var headers = { 'Content-Type': 'application/json' };
+    var token = getToken();
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+
+    var res = await fetch(path, {
+      method: method,
+      headers: headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    var data = null;
+    try { data = await res.json(); } catch { data = {}; }
+    if (!res.ok) {
+      var err = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function clearSession() {
+    setToken('');
+    setCachedSession(null);
+  }
+
+  async function refreshMe() {
+    if (!getToken()) return null;
+    try {
+      var data = await request('GET', '/api/auth/me');
+      setCachedSession(data);
+      return data;
+    } catch (e) {
+      if (e.status === 401) clearSession();
+      return null;
+    }
+  }
+
+  global.PinReelAPI = {
+    escHtml: escHtml,
+    getToken: getToken,
+    setToken: setToken,
+    getCachedSession: getCachedSession,
+    setCachedSession: setCachedSession,
+    getActiveShopId: getActiveShopId,
+    setActiveShopId: setActiveShopId,
+    clearSession: clearSession,
+    request: request,
+    refreshMe: refreshMe,
+
+    register: async function (payload) {
+      var res = await request('POST', '/api/auth/register', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    login: async function (payload) {
+      var res = await request('POST', '/api/auth/login', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    requestOtp: function (identifier) {
+      return request('POST', '/api/auth/otp/request', { identifier: identifier });
+    },
+    verifyOtp: async function (payload) {
+      var res = await request('POST', '/api/auth/otp/verify', payload);
+      setToken(res.token);
+      setCachedSession(res);
+      return res;
+    },
+    deleteAccount: async function () {
+      var res = await request('DELETE', '/api/auth/me');
+      clearSession();
+      return res;
+    },
+    updateProfile: async function (payload) {
+      var res = await request('PUT', '/api/profiles/me', payload);
+      setCachedSession(res);
+      return res;
+    },
+    listShops: function (params) {
+      var qs = new URLSearchParams(params || {}).toString();
+      return request('GET', '/api/shops' + (qs ? '?' + qs : ''));
+    },
+    getShop: function (id) {
+      return request('GET', '/api/shops/' + encodeURIComponent(id));
+    },
+    createShop: function (payload) {
+      return request('POST', '/api/shops', payload);
+    },
+    updateShop: function (id, payload) {
+      return request('PATCH', '/api/shops/' + encodeURIComponent(id), payload);
+    },
+    addProduct: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/products', payload);
+    },
+    updateProduct: function (productId, payload) {
+      return request('PATCH', '/api/products/' + encodeURIComponent(productId), payload);
+    },
+    deleteProduct: function (productId) {
+      return request('DELETE', '/api/products/' + encodeURIComponent(productId));
+    },
+    createOffer: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/offers', payload);
+    },
+    followShop: function (shopId) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/follow');
+    },
+    getReviews: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/reviews');
+    },
+    addReview: function (shopId, payload) {
+      return request('POST', '/api/shops/' + encodeURIComponent(shopId) + '/reviews', payload);
+    },
+    getAnalytics: function (shopId) {
+      return request('GET', '/api/shops/' + encodeURIComponent(shopId) + '/analytics');
+    },
+    listReels: function (category) {
+      var qs = category && category !== 'All' ? '?category=' + encodeURIComponent(category) : '';
+      return request('GET', '/api/reels' + qs);
+    },
+    createReel: function (payload) {
+      return request('POST', '/api/reels', payload);
+    },
+    toggleLike: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/like');
+    },
+    toggleSave: function (reelId) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/save');
+    },
+    getComments: function (reelId) {
+      return request('GET', '/api/reels/' + encodeURIComponent(reelId) + '/comments');
+    },
+    addComment: function (reelId, body) {
+      return request('POST', '/api/reels/' + encodeURIComponent(reelId) + '/comments', { body: body });
+    },
+    listStories: function () {
+      return request('GET', '/api/stories');
+    },
+    createStory: function (payload) {
+      return request('POST', '/api/stories', payload);
+    },
+    uploadDataUrl: function (dataUrl) {
+      return request('POST', '/api/uploads', { dataUrl: dataUrl });
+    },
+    listOrders: function (scope) {
+      return request('GET', '/api/orders?scope=' + encodeURIComponent(scope || 'customer'));
+    },
+    createOrder: function (payload) {
+      return request('POST', '/api/orders', payload);
+    },
+    updateOrderStatus: function (orderId, status) {
+      return request('PATCH', '/api/orders/' + encodeURIComponent(orderId) + '/status', { status: status });
+    },
+    getLoyalty: function () {
+      return request('GET', '/api/loyalty');
+    },
+    listConversations: function () {
+      return request('GET', '/api/conversations');
+    },
+    startConversation: function (businessId) {
+      return request('POST', '/api/conversations', { business_id: businessId });
+    },
+    getMessages: function (convId) {
+      return request('GET', '/api/conversations/' + encodeURIComponent(convId) + '/messages');
+    },
+    sendMessage: function (convId, body) {
+      return request('POST', '/api/conversations/' + encodeURIComponent(convId) + '/messages', { body: body });
+    },
+    listNotifications: function () {
+      return request('GET', '/api/notifications');
+    },
+    trackEvent: function (businessId, eventType) {
+      return request('POST', '/api/analytics/event', { business_id: businessId, event_type: eventType }).catch(function () {});
+    },
+  };
+})(window);
+</script>
+
+  <script data-pinreel-nav="true">
+    (function () {
+      function go(url) { window.location.href = url; }
+      document.querySelectorAll("button").forEach(function (btn) {
+        var txt = (btn.textContent || "").replace(/\s+/g, " ").trim();
+        var aria = (btn.getAttribute("aria-label") || "").toLowerCase();
+        if (aria === "notifications") {
+          btn.addEventListener("click", function () { go("../shop-chat-dm/ShopChatDM.html"); });
+        } else if (txt === "chevron_left" || txt === "arrow_back" || txt === "close" || txt.indexOf("End Route") !== -1) {
+          btn.addEventListener("click", function () {
+            if (window.history.length > 1) window.history.back();
+            else go("../nearby-map-discovery/NearbyMapDiscovery.html");
+          });
+        } else if (txt.indexOf("Route") !== -1 && txt.indexOf("End Route") === -1) {
+          btn.addEventListener("click", function () { go("../realtime-navigation/RealtimeNavigation.html"); });
+        } else if (txt.indexOf("Visit Business") !== -1) {
+          btn.addEventListener("click", function () { go("../business-shop-profile/BusinessShopProfile.html"); });
+        } else if (txt.indexOf("Send OTP") !== -1 || txt.indexOf("Continue with Email") !== -1) {
+          btn.addEventListener("click", function () { go("../nearby-map-discovery/NearbyMapDiscovery.html"); });
+        } else if (txt.indexOf("Boost Business") !== -1) {
+          btn.addEventListener("click", function () { go("../shop-analytics-dashboard/ShopAnalyticsDashboard.html"); });
+        } else if (txt === "edit" || txt === "Edit") {
+          btn.addEventListener("click", function () { go("../personal-profile-switcher/PersonalProfileSwitcher.html"); });
+        }
+      });
+    })();
+  </script>
+
+
+  <script data-nearby-theme-loader="true">
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem("nearby_theme") || "null");
+        if (t && t.mode === "dark") {
+          document.documentElement.classList.add("dark");
+        } else if (t && t.mode === "custom") {
+          if (t.bg) document.body.style.backgroundColor = t.bg;
+          var shell = document.getElementById("app-shell") || document.querySelector("body > div");
+          if (shell && t.bg) shell.style.backgroundColor = t.bg;
+          if (t.accent) {
+            document.querySelectorAll(".nearby-gradient").forEach(function (el) { el.style.background = t.accent; });
+          }
+        }
+        var g = JSON.parse(localStorage.getItem("nearby_glass") || "null");
+        if (!g || g.enabled !== false) {
+          document.documentElement.classList.add("nearby-liquid-glass");
+          if (g && g.alpha) document.documentElement.style.setProperty("--glass-alpha", String(g.alpha));
+          if (g && g.blur) document.documentElement.style.setProperty("--glass-blur", String(g.blur));
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+
+</body></html>

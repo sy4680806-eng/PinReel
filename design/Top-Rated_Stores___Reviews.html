@@ -1,0 +1,649 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby — Top-Rated Businesses &amp; Reviews</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7858e42bce459a0b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#08341F',
+        'brand-orange': '#4f9d5e',
+        'offer-surface': '#E6F4EA',
+        'on-offer-surface': '#08341F',
+        'verified-teal': '#1F6E3D',
+        'on-verified-teal': '#FFFFFF',
+        'light-primary': '#145A32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0C3823',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F5132',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4f9d5e',
+        'light-on-secondary-container': '#08341F',
+        'light-tertiary': '#2E8B57',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4f9d5e',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#0F4D2E',
+        'light-on-background': '#FFFFFF',
+        'light-surface': '#145A32',
+        'light-surface-dim': '#09321E',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#F2F5F2',
+        'light-surface-container-low': '#E5EBE5',
+        'light-surface-container': '#D8E2D8',
+        'light-surface-container-high': '#CEDAD7',
+        'light-surface-container-highest': '#BEC9C6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#E5EBE5',
+        'light-on-surface-variant': '#4A554E',
+        'light-outline': '#8A8A88',
+        'light-outline-variant': '#D4DDD4',
+        'light-inverse-surface': '#161616',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#8BD159',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#8BD159',
+        'dark-on-primary': '#072112',
+        'dark-primary-container': '#2D7A3E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#8BD159',
+        'dark-on-secondary': '#072112',
+        'dark-secondary-container': '#2E8B57',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-surface': '#0d0d0d',
+        'story-surface': '#111111',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-container-lowest': '#1C1C1C',
+        'dark-surface-container-low': '#242424',
+        'dark-surface-container': '#2A2A2A',
+        'dark-on-surface-variant': '#A1A1A1',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .liquid-glass { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 10px 30px rgba(0, 80, 74, 0.08); }
+    .liquid-glass-subtle { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 18px rgba(0, 80, 74, 0.05); }
+
+    /* Liquid Glass Transparent Mode */
+    html.nearby-liquid-glass .glass-card .text-light-on-surface-variant, html.nearby-liquid-glass .bg-light-surface-container-lowest .text-light-on-surface-variant { color: #26332B !important; }
+    html.nearby-liquid-glass .bg-light-surface-container-lowest,
+    html.nearby-liquid-glass .glass-card {
+      background-color: rgba(242, 245, 242, var(--glass-alpha, 0.72)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    html.nearby-liquid-glass.dark .bg-light-surface-container-lowest,
+    html.nearby-liquid-glass.dark .glass-card {
+      background-color: rgba(28, 28, 28, var(--glass-alpha, 0.68)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    html.nearby-liquid-glass nav[aria-label="Primary navigation"] {
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+    }
+  </style>
+
+  <style data-nearby-themes="true">
+    /* Green Theme (Light / Default) */
+    body, #app-shell, .bg-light-surface, .bg-light-background {
+      background: linear-gradient(180deg, #09321E 0%, #145A32 58%, #24723F 100%) !important;
+      background-attachment: fixed !important;
+    }
+    html:not(.dark) body > div > header,
+    html.nearby-liquid-glass:not(.dark) body > div > header {
+      background: rgba(9, 50, 30, 0.94) !important;
+      background-color: rgba(9, 50, 30, 0.94) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header *:not(.bg-offer-surface):not(.bg-light-surface-container):not(.bg-light-surface-container-low) {
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header button.bg-light-surface-container-lowest,
+    html:not(.dark) body > div > header button.bg-light-surface-container-low,
+    html:not(.dark) body > div > header a.bg-light-surface-container-low {
+      background-color: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > div > header .bg-light-surface-container,
+    html:not(.dark) body > div > header .bg-offer-surface {
+      background-color: #E3EAE3 !important;
+      color: #0B3B21 !important;
+    }
+    /* Text directly on Green background (outside cards) stays crisp white */
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > h2,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > label,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > p,
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > section:not([class*="bg-light-surface"]):not([class*="glass-card"]):not([class*="liquid-glass"]) > button:not([class*="bg-light-surface"]):not([class*="bg-white"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > div:not([class*="bg-"]):not([class*="liquid-glass"]) > span:not([class*="bg-"]),
+    html:not(.dark) main > p {
+      color: #FFFFFF !important;
+    }
+    /* Cards & Light Surfaces stay crisp off-white with high-contrast dark text */
+    .bg-light-surface-container-lowest:not(header), .glass-card {
+      background-color: #F2F5F2 !important;
+      color: #141414 !important;
+    }
+    .bg-light-surface-container-low, .bg-light-surface-container {
+      background-color: #E3EAE3 !important;
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface,
+    html:not(.dark) .glass-card .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface {
+      color: #141414 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-on-surface-variant,
+    html:not(.dark) .glass-card .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container-low .text-light-on-surface-variant,
+    html:not(.dark) .bg-light-surface-container .text-light-on-surface-variant,
+    html:not(.dark) .liquid-glass-subtle .text-light-on-surface-variant {
+      color: #1E2B22 !important;
+    }
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-light-primary-container,
+    html:not(.dark) .bg-light-surface-container-lowest:not(header) .text-verified-teal,
+    html:not(.dark) .glass-card .text-light-primary,
+    html:not(.dark) .glass-card .text-verified-teal,
+    html:not(.dark) .bg-light-surface-container-low .text-light-primary,
+    html:not(.dark) .bg-light-surface-container .text-light-primary {
+      color: #0B3B21 !important;
+    }
+    .nearby-gradient, .bg-light-primary-container {
+      background: linear-gradient(135deg, #08341F 0%, #10492B 100%) !important;
+      color: #FFFFFF !important;
+    }
+    .nearby-gradient *, .bg-light-primary-container * { color: #FFFFFF !important; }
+    nav[aria-label="Primary navigation"] {
+      background-color: rgba(242, 245, 242, 0.95) !important;
+      border-color: rgba(9, 50, 30, 0.12) !important;
+    }
+
+    /* Liquid Glass Transparent Mode */
+    html.nearby-liquid-glass .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass .glass-card {
+      background-color: rgba(242, 245, 242, var(--glass-alpha, 0.80)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    html.nearby-liquid-glass.dark .bg-light-surface-container-lowest:not(header),
+    html.nearby-liquid-glass.dark .glass-card {
+      background-color: rgba(28, 28, 28, var(--glass-alpha, 0.72)) !important;
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    html.nearby-liquid-glass nav[aria-label="Primary navigation"] {
+      backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%) !important;
+    }
+
+    /* Black Theme (Dark) */
+    .dark body, html.dark body, html.dark #app-shell, html.dark .bg-light-surface, html.dark .bg-light-background {
+      background: #0D0D0D !important;
+      color: #FFFFFF !important;
+    }
+    html.dark body > div > header {
+      background: rgba(15, 15, 15, 0.92) !important;
+      background-color: rgba(15, 15, 15, 0.92) !important;
+      border-color: #2A2A2A !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-lowest:not(header), html.dark .glass-card {
+      background-color: #1C1C1C !important;
+      border-color: #2E2E2E !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .bg-light-surface-container-low, html.dark .bg-light-surface-container {
+      background-color: #242424 !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .nearby-gradient, html.dark .bg-light-primary-container {
+      background: linear-gradient(90deg, #2D7A3E 0%, #68B84E 50%, #A3DC62 100%) !important;
+      color: #072112 !important;
+    }
+    html.dark .nearby-gradient *, html.dark .bg-light-primary-container * {
+      color: #072112 !important;
+    }
+    html.dark nav[aria-label="Primary navigation"] {
+      background-color: rgba(18, 18, 18, 0.95) !important;
+      border-color: #2A2A2A !important;
+    }
+    html.dark .text-light-on-surface { color: #FFFFFF !important; }
+    html.dark .text-light-on-surface-variant { color: rgba(255, 255, 255, 0.72) !important; }
+    html.dark .border-light-outline-variant, html.dark .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]) { border-color: #2E2E2E !important; }
+    html.dark .text-light-primary, html.dark .text-light-primary-container, html.dark .text-verified-teal { color: #8BD159 !important; }
+  </style>
+</head>
+<body class="bg-light-surface-dim/30 text-light-on-surface font-body">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-gutter-xl">
+
+    <!-- Liquid Glass Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/75 backdrop-blur-xl border-b border-light-outline-variant/30 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest/90 text-light-on-surface border border-light-outline-variant/40 rounded-full shadow-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtmja5_2otxYmZ7JZDyeB2S6H1SCUsA9So9ZhOUEC8lahwcuEzD_1lhpq5iMFjOUvNDlA7em7StIwBmmBXXEHhPMc6ht01FXAZ6fQgzsvNctobtdqrs1h1OeZ6GMVwLroHN8H1hlVSApSoJlWHk5adn04MqUkA5xaXOfC4Ttz-tAA2KGSqZI0WzVtaBnCbv1AzFN6FzW5LSWu6YWBqW7upA5vc0KlA9zedAPaiV6DSY14sbCn6DD10xQ" alt="Nearby Logo" class="w-8 h-8 rounded-lg object-cover shadow-sm shrink-0" data-stitch-original-src="a86adc2131df6c6a===../../images/nearby_app_logo.jpg">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Best Rated Stores</h1>
+          <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lajpat Nagar · Verified Visits</p>
+        </div>
+      </div>
+      <span class="bg-light-surface-container-low/90 text-verified-teal px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Verified</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg p-gutter-lg">
+
+      <!-- Location Scope Picker: City, State, Country, Global -->
+      <section aria-label="Best rated location scope" class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Best Rated In</span>
+          <span id="loc-scope-active" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">City · New Delhi</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-locscope="city" data-label="City · New Delhi" class="loc-scope-btn bg-light-primary-container text-light-on-primary py-1.5 rounded-full font-label text-[11px] shadow-sm">City</button>
+          <button type="button" data-locscope="state" data-label="State · Delhi NCR" class="loc-scope-btn bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/40 py-1.5 rounded-full font-label text-[11px]">State</button>
+          <button type="button" data-locscope="country" data-label="Country · India" class="loc-scope-btn bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/40 py-1.5 rounded-full font-label text-[11px]">Country</button>
+          <button type="button" data-locscope="global" data-label="Global · Top Picks" class="loc-scope-btn bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/40 py-1.5 rounded-full font-label text-[11px]">Global</button>
+        </div>
+      </section>
+
+      <!-- Category Filter Chips (including Food & Chai) -->
+      <section aria-label="Store category filters" class="flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" data-cat="all" class="cat-chip bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0 shadow-sm">
+          <span data-design-text-token="label-sm">All Businesses</span>
+        </button>
+        <button type="button" data-cat="offers" class="cat-chip inline-flex items-center gap-1 bg-dark-surface text-dark-on-surface border border-dark-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_offer</span>
+          <span data-design-text-token="label-sm">Live Offers Only</span>
+        </button>
+        <button type="button" data-cat="food" class="cat-chip bg-light-surface-container-lowest/85 backdrop-blur-md text-light-on-surface border border-light-outline-variant/40 px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Food &amp; Chai</span>
+        </button>
+        <button type="button" data-cat="electronics" class="cat-chip bg-light-surface-container-lowest/85 backdrop-blur-md text-light-on-surface border border-light-outline-variant/40 px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Electronics</span>
+        </button>
+        <button type="button" data-cat="kirana" class="cat-chip bg-light-surface-container-lowest/85 backdrop-blur-md text-light-on-surface border border-light-outline-variant/40 px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Kirana</span>
+        </button>
+        <button type="button" data-cat="clothes" class="cat-chip bg-light-surface-container-lowest/85 backdrop-blur-md text-light-on-surface border border-light-outline-variant/40 px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Clothes</span>
+        </button>
+        <button type="button" data-cat="medical" class="cat-chip bg-light-surface-container-lowest/85 backdrop-blur-md text-light-on-surface border border-light-outline-variant/40 px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Medical</span>
+        </button>
+        <button type="button" data-cat="salon" class="cat-chip bg-light-surface-container-lowest/85 backdrop-blur-md text-light-on-surface border border-light-outline-variant/40 px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Salon</span>
+        </button>
+      </section>
+
+      <!-- #1 Best Store Spotlight with Rating Breakdown -->
+      <section data-cat="food" class="store-card liquid-glass bg-light-surface-container-lowest/85 backdrop-blur-xl border-2 border-light-primary-container/70 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5KraBa9jluNXu1uxBgbMEITCMUwigFHBaqGf7o0DI9DuNvvkBsPi5vR0xK4ANFVuVVkOmyahDP9YJQEqHi1vicQkkqQvc5ex06QS0b5wIAvsAJeoT8Hu9ZiUM5BCSO4T9h5h2X28TWmlSPXptdGTTLZOEQ_KN_w4qlBrscGhXZuQiw9Wq_hZQYCWXR_htsnOr5ykKQGsExaDEyvyRXqxvc93sjB8dD-KW6DUopEd9Pokm_f6jhX_0Hg" alt="Sharma Chai &amp; Snacks" class="w-14 h-14 rounded-lg object-cover border border-light-outline-variant/40 shrink-0" data-stitch-original-src="2188329bf5216c0c===../../images/reel_chai_video.jpg">
+            <div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="bg-light-secondary text-light-on-secondary px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">#1 BEST</span>
+                <span class="material-symbols-outlined text-[16px] text-verified-teal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </div>
+              <h2 class="font-headline text-title-md text-light-on-surface mt-gutter-xs" data-design-text-token="title-md">Sharma Chai &amp; Snacks</h2>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">300 m · Open till 11:00 PM</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="font-headline text-headline-lg text-verified-teal tabular-nums" data-design-text-token="headline-lg">4.9 ★</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">312 visits</p>
+          </div>
+        </div>
+
+        <!-- Star Distribution Breakdown -->
+        <div class="bg-light-surface-container-low/75 rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface w-6 tabular-nums" data-design-text-token="mono-sm">5★</span>
+            <div class="flex-1 h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-11/12 bg-light-primary-container rounded-full"></div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">88%</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface w-6 tabular-nums" data-design-text-token="mono-sm">4★</span>
+            <div class="flex-1 h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-2/12 bg-light-primary-container rounded-full"></div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10%</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface w-6 tabular-nums" data-design-text-token="mono-sm">3★</span>
+            <div class="flex-1 h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-1/12 bg-light-secondary rounded-full"></div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- #2 and #3 Ranked Stores -->
+      <section class="flex flex-col gap-gutter-sm">
+        <article data-cat="electronics" class="store-card liquid-glass-subtle bg-light-surface-container-lowest/85 backdrop-blur-xl border border-light-outline-variant/40 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary-container tabular-nums" data-design-text-token="mono-sm">#2</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSxsXM5RxKNYPMqPmTsRdXCrpy5duTRWkn052Y0rFaDrNsw231Z6947ni-1TWkLDuJqd2gCG86G5lZaI1r3T7oKN0DaLqs4spErxm64ym3bXr667GFx-TdCTpNBBKVye91AKBvuBjsJHSOcHrtdqfGcb39hz_WkIjggK3pQCmeaqabAnIf1sgTlVl2qGDhPh2M9GojDAj7Hd7FHuFEbJ-xiJL94EVFLjZvQsBoDMTx0JosHGd9ruAQC6eQs-LRtK8" alt="Verma Electronics" class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant/40 shrink-0" data-stitch-original-src="1814dbfec00075ce===../../images/shop_verma_electronics.jpg">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Verma Electronics</p>
+              <p class="text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">450 m · 128 verified reviews</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-verified-teal tabular-nums shrink-0" data-design-text-token="mono-sm">4.7 ★</span>
+        </article>
+
+        <article data-cat="kirana" class="store-card liquid-glass-subtle bg-light-surface-container-lowest/85 backdrop-blur-xl border border-light-outline-variant/40 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary-container tabular-nums" data-design-text-token="mono-sm">#3</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANVW_A2HJDz5pXtW3bX4OerG8cLQB8E6UohERTi5TZT_BxPrX-5mzHnlEK9i072Vq_lDY1_IhDPiwb_HxtxW1cVO0_pNyJZfNJisELUpDavKfNFI3oGM0WeEoxjvlmYqZ6fjPr9yTaShtKgb00rW7duAVMRNW4_RqYabSApIxKFghPpYKSp-q4TqT5QASx5B9O3xcrMKcBlJmYU3AVDavdeYwgofAYY6Yw7i69X6qqx5wAQOfSp47AzA" alt="Fresh Mart Kirana" class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant/40 shrink-0" data-stitch-original-src="e274d26e7f523462===../../images/shop_fresh_mart.jpg">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Fresh Mart Kirana</p>
+              <p class="text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">620 m · 94 verified reviews</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-verified-teal tabular-nums shrink-0" data-design-text-token="mono-sm">4.6 ★</span>
+        </article>
+
+        <article data-cat="clothes" class="store-card liquid-glass-subtle bg-light-surface-container-lowest/85 backdrop-blur-xl border border-light-outline-variant/40 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary-container tabular-nums" data-design-text-token="mono-sm">#4</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAfd6SCMYI_lyXb-Wjvms_RXWTw3WnKpfd27NUBuIlBqWYLdxerdfG_OOLwdfrWbYCdULxaYCips2HUv0m7rHN39U09CAYs5jz0AheIC9EnD6166KneD0dpXbV1k2XEAlKZdEKRoTEvO4dNdz9xU__JDUa-kzQXxUbf679y_Ye9QRxZ3qPisdP1eI3s0V4keWEV5FJVF6WyiKMNzH2-ix_QWIiqTg1fZRPF0-bCh8MiC-hQ1OH" alt="Khanna Fashion House" class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant/40 shrink-0" data-stitch-original-src="22a98d6025cab79e===../../images/avatar_akash.jpg">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Khanna Fashion House</p>
+              <p class="text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">500 m · Ethnic &amp; Casual Wear</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-verified-teal tabular-nums shrink-0" data-design-text-token="mono-sm">4.8 ★</span>
+        </article>
+
+        <article data-cat="medical" class="store-card liquid-glass-subtle bg-light-surface-container-lowest/85 backdrop-blur-xl border border-light-outline-variant/40 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary-container tabular-nums" data-design-text-token="mono-sm">#5</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVrcvOPiLc4GEC0HT7QYhD8utR6t9w0VZfpCpXn9k45u8mUYXJPjCQUos59I60mBzxUBS6ZGu1gX_MlDSxrhUVhJ6P15RwI-YArHnLlexo9We1ynuUD7YJKvb5rEeGd5ihB9LDTzMW4jQSP0XE7colOQgYaSCxsyvEao35kS5Bba4X343qsQVSJOxhCJo4uDC6mAErhs5WY-r-yNo4CLNn-eOOa5biV1FOeoreQd4T6SpTqmXpykfelvQ" alt="Apollo Care Pharmacy" class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant/40 shrink-0" data-stitch-original-src="141d6b2f19689001===../../images/avatar_shopkeeper.jpg">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Apollo Care Pharmacy</p>
+              <p class="text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">240 m · Open 24x7 Medical</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-verified-teal tabular-nums shrink-0" data-design-text-token="mono-sm">4.9 ★</span>
+        </article>
+
+        <article data-cat="salon" class="store-card liquid-glass-subtle bg-light-surface-container-lowest/85 backdrop-blur-xl border border-light-outline-variant/40 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary-container tabular-nums" data-design-text-token="mono-sm">#6</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTyzokZROTFbh9xIw7wqciF4AGeCUgDW4pBy8H7EKKeMBUdnvTEktoz8bQxBTz6AeOdvRp7jObGyJKfzem28ole2mJOSNKTTyEETz-ui-shK5lzHy1QCVaN6NUYQhj1r20aDlvRced9cFje0YgfXYpRe21jk0f9UwIMIMXLZEZYBnB_lum7f-44PJPcGK_DX8dzI1clsUAWuA9r4WfjfZjShd3YOl_fK-KIZPXvopDzQtRQOfPZz4t4yDNGCE" alt="LookWell Unisex Salon" class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant/40 shrink-0" data-stitch-original-src="493fa61e143a82ff===../../images/map_neighborhood_bg.jpg">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">LookWell Unisex Salon</p>
+              <p class="text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">750 m · Hair &amp; Grooming</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-verified-teal tabular-nums shrink-0" data-design-text-token="mono-sm">4.7 ★</span>
+        </article>
+      </section>
+
+      <!-- Rate a Visited Store Card (Verified Check-In) -->
+      <section class="liquid-glass-subtle bg-light-surface-container-low/80 backdrop-blur-xl border border-light-outline-variant/40 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Rate Your Recent Visit</h2>
+          <span class="bg-light-surface-container-lowest/90 text-verified-teal px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Checked In</span>
+        </div>
+        <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Checked in at Verma Electronics today.</p>
+
+        <div class="flex items-center gap-gutter-sm" role="radiogroup" aria-label="Star rating">
+          <button type="button" data-star="1" class="star-btn text-brand-orange" aria-label="1 star">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-star="2" class="star-btn text-brand-orange" aria-label="2 stars">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-star="3" class="star-btn text-brand-orange" aria-label="3 stars">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-star="4" class="star-btn text-brand-orange" aria-label="4 stars">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-star="5" class="star-btn text-light-outline-variant" aria-label="5 stars">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">star</span>
+          </button>
+        </div>
+
+        <button type="button" id="submit-rating-btn" class="w-full bg-light-primary-container text-light-on-primary px-gutter-lg py-gutter-sm rounded-lg font-label text-label-lg shadow-sm">
+          <span id="submit-rating-text" data-design-text-token="label-lg">Submit 4★ Verified Review</span>
+        </button>
+      </section>
+
+      <div class="flex justify-center pt-gutter-xs">
+        <div class="w-32 h-1 rounded-full bg-light-on-surface/20"></div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const locScopeData = {
+        city: { name: 'Sharma Chai & Snacks', meta: '300 m · New Delhi · Open till 11 PM', rating: '4.9 ★', visits: '312 visits' },
+        state: { name: 'Haldiram\'s Chandni Chowk', meta: 'Delhi NCR · Famous Sweets & Food', rating: '4.9 ★', visits: '2.4K visits' },
+        country: { name: 'MTR 1924 Heritage Tiffin', meta: 'India #1 Food · Bengaluru', rating: '4.9 ★', visits: '8.9K visits' },
+        global: { name: 'Tsukiji Ramen House', meta: 'Global #1 Food · Tokyo, Japan', rating: '4.9 ★', visits: '14K visits' }
+      };
+
+      const locScopeActive = document.getElementById('loc-scope-active');
+      const topCardTitle = document.querySelector('section[data-cat="food"] h2');
+      const topCardMeta = document.querySelector('section[data-cat="food"] h2 + p');
+      const topCardRating = document.querySelector('section[data-cat="food"] .text-headline-lg');
+      const topCardVisits = document.querySelector('section[data-cat="food"] .text-headline-lg + p');
+
+      document.querySelectorAll('.loc-scope-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.loc-scope-btn').forEach(function (b) {
+            b.className = 'loc-scope-btn bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/40 py-1.5 rounded-full font-label text-[11px]';
+          });
+          btn.className = 'loc-scope-btn bg-light-primary-container text-light-on-primary py-1.5 rounded-full font-label text-[11px] shadow-sm';
+          locScopeActive.textContent = btn.getAttribute('data-label');
+          const d = locScopeData[btn.getAttribute('data-locscope')];
+          if (d && topCardTitle) {
+            topCardTitle.textContent = d.name;
+            topCardMeta.textContent = d.meta;
+            topCardRating.textContent = d.rating;
+            topCardVisits.textContent = d.visits;
+          }
+        });
+      });
+
+      const chips = document.querySelectorAll('.cat-chip');
+      const cards = document.querySelectorAll('.store-card');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const cat = chip.getAttribute('data-cat');
+          chips.forEach(function (c) {
+            if (c.getAttribute('data-cat') === 'offers') {
+              c.className = 'cat-chip inline-flex items-center gap-1 bg-dark-surface text-dark-on-surface border border-dark-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0 shadow-sm';
+            } else {
+              c.className = 'cat-chip bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0';
+            }
+          });
+          if (cat === 'offers') {
+            chip.className = 'cat-chip inline-flex items-center gap-1 bg-dark-surface text-dark-on-surface ring-2 ring-white border border-dark-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0 shadow-sm';
+          } else {
+            chip.className = 'cat-chip bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0';
+          }
+          cards.forEach(function (card) {
+            var cardCat = card.getAttribute('data-cat');
+            if (cat === 'all' || cardCat === cat || (cat === 'offers' && (cardCat === 'food' || cardCat === 'electronics' || cardCat === 'kirana'))) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const stars = document.querySelectorAll('.star-btn');
+      const submitText = document.getElementById('submit-rating-text');
+      stars.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = parseInt(btn.getAttribute('data-star'), 10);
+          stars.forEach(function (s, idx) {
+            const icon = s.querySelector('.material-symbols-outlined');
+            if (idx < val) {
+              s.className = 'star-btn text-brand-orange';
+              icon.style.fontVariationSettings = "'FILL' 1";
+            } else {
+              s.className = 'star-btn text-light-outline-variant';
+              icon.style.fontVariationSettings = "'FILL' 0";
+            }
+          });
+          submitText.textContent = 'Submit ' + val + '★ Verified Review';
+        });
+      });
+    })();
+  </script>
+
+  <script data-pinreel-nav="true">
+    (function () {
+      function go(url) { window.location.href = url; }
+      document.querySelectorAll("button").forEach(function (btn) {
+        var txt = (btn.textContent || "").replace(/\s+/g, " ").trim();
+        var aria = (btn.getAttribute("aria-label") || "").toLowerCase();
+        if (aria === "notifications") {
+          btn.addEventListener("click", function () { go("../shop-chat-dm/ShopChatDM.html"); });
+        } else if (txt === "chevron_left" || txt === "arrow_back" || txt === "close" || txt.indexOf("End Route") !== -1) {
+          btn.addEventListener("click", function () {
+            if (window.history.length > 1) window.history.back();
+            else go("../nearby-map-discovery/NearbyMapDiscovery.html");
+          });
+        } else if (txt.indexOf("Route") !== -1 && txt.indexOf("End Route") === -1) {
+          btn.addEventListener("click", function () { go("../realtime-navigation/RealtimeNavigation.html"); });
+        } else if (txt.indexOf("Visit Business") !== -1) {
+          btn.addEventListener("click", function () { go("../business-shop-profile/BusinessShopProfile.html"); });
+        } else if (txt.indexOf("Send OTP") !== -1 || txt.indexOf("Continue with Email") !== -1) {
+          btn.addEventListener("click", function () { go("../nearby-map-discovery/NearbyMapDiscovery.html"); });
+        } else if (txt.indexOf("Boost Business") !== -1) {
+          btn.addEventListener("click", function () { go("../shop-analytics-dashboard/ShopAnalyticsDashboard.html"); });
+        } else if (txt === "edit" || txt === "Edit") {
+          btn.addEventListener("click", function () { go("../personal-profile-switcher/PersonalProfileSwitcher.html"); });
+        }
+      });
+    })();
+  </script>
+
+
+  <script data-nearby-theme-loader="true">
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem("nearby_theme") || "null");
+        if (t && t.mode === "dark") {
+          document.documentElement.classList.add("dark");
+        } else if (t && t.mode === "custom") {
+          if (t.bg) document.body.style.backgroundColor = t.bg;
+          var shell = document.getElementById("app-shell") || document.querySelector("body > div");
+          if (shell && t.bg) shell.style.backgroundColor = t.bg;
+          if (t.accent) {
+            document.querySelectorAll(".nearby-gradient").forEach(function (el) { el.style.background = t.accent; });
+          }
+        }
+        var g = JSON.parse(localStorage.getItem("nearby_glass") || "null");
+        if (!g || g.enabled !== false) {
+          document.documentElement.classList.add("nearby-liquid-glass");
+          if (g && g.alpha) document.documentElement.style.setProperty("--glass-alpha", String(g.alpha));
+          if (g && g.blur) document.documentElement.style.setProperty("--glass-blur", String(g.blur));
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+
+</body></html>

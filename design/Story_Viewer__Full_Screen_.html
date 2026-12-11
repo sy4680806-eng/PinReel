@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby — Story Viewer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7858e42bce459a0b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#08341F',
+        'brand-orange': '#4f9d5e',
+        'offer-surface': '#E6F4EA',
+        'on-offer-surface': '#08341F',
+        'verified-teal': '#1F6E3D',
+        'on-verified-teal': '#FFFFFF',
+        'light-primary': '#145A32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0C3823',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F5132',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4f9d5e',
+        'light-on-secondary-container': '#08341F',
+        'light-tertiary': '#2E8B57',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4f9d5e',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#0F4D2E',
+        'light-on-background': '#FFFFFF',
+        'light-surface': '#145A32',
+        'light-surface-dim': '#09321E',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#F2F5F2',
+        'light-surface-container-low': '#E5EBE5',
+        'light-surface-container': '#D8E2D8',
+        'light-surface-container-high': '#CEDAD7',
+        'light-surface-container-highest': '#BEC9C6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#E5EBE5',
+        'light-on-surface-variant': '#4A554E',
+        'light-outline': '#8A8A88',
+        'light-outline-variant': '#D4DDD4',
+        'light-inverse-surface': '#161616',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#8BD159',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#8BD159',
+        'dark-on-primary': '#072112',
+        'dark-primary-container': '#2D7A3E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#8BD159',
+        'dark-on-secondary': '#072112',
+        'dark-secondary-container': '#2E8B57',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-surface': '#0d0d0d',
+        'story-surface': '#111111',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-container-lowest': '#1C1C1C',
+        'dark-surface-container-low': '#242424',
+        'dark-surface-container': '#2A2A2A',
+        'dark-on-surface-variant': '#A1A1A1',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .nearby-gradient { background: linear-gradient(135deg, #08341F 0%, #2E8B57 55%, #A8E063 100%); }
+    .nearby-ring { background: linear-gradient(135deg, #08341F 0%, #2E8B57 55%, #A8E063 100%); padding: 1.5px; }
+    .nearby-progress { background: linear-gradient(90deg, #08341F 0%, #2E8B57 55%, #A8E063 100%); }
+    @keyframes storySlideDown {
+      0% { transform: translateY(-22px); opacity: 0.35; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes storySlideUp {
+      0% { transform: translateY(22px); opacity: 0.35; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .anim-slide-down { animation: storySlideDown 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-slide-up { animation: storySlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="bg-story-surface text-dark-on-surface font-body">
+  <div id="story-stage" class="relative min-h-screen w-full max-w-[390px] mx-auto bg-story-surface overflow-hidden flex flex-col justify-between select-none">
+
+    <!-- Full-Screen Story Media -->
+    <img id="story-media" src="https://lh3.googleusercontent.com/aida/ALJJyrA5KraBa9jluNXu1uxBgbMEITCMUwigFHBaqGf7o0DI9DuNvvkBsPi5vR0xK4ANFVuVVkOmyahDP9YJQEqHi1vicQkkqQvc5ex06QS0b5wIAvsAJeoT8Hu9ZiUM5BCSO4T9h5h2X28TWmlSPXptdGTTLZOEQ_KN_w4qlBrscGhXZuQiw9Wq_hZQYCWXR_htsnOr5ykKQGsExaDEyvyRXqxvc93sjB8dD-KW6DUopEd9Pokm_f6jhX_0Hg" alt="Story" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="2188329bf5216c0c===../../images/reel_chai_video.jpg">
+    <div class="absolute inset-0 bg-gradient-to-b from-story-surface/75 via-transparent to-light-shadow/95 pointer-events-none"></div>
+
+    <!-- 1. Top Segmented Progress Bar + 2. Top-Left Offer/Closure Badge (when applicable) & Top-Right Controls ONLY (Mute, ..., Close X) -->
+    <header class="relative z-20 px-3 pt-3 flex flex-col gap-2.5">
+      <div id="progress-segments" class="grid grid-cols-4 gap-1.5">
+        <div class="h-0.5 rounded-full bg-dark-on-surface/25 overflow-hidden"><div id="seg-0" class="h-full nearby-progress w-full"></div></div>
+        <div class="h-0.5 rounded-full bg-dark-on-surface/25 overflow-hidden"><div id="seg-1" class="h-full nearby-progress w-[45%]"></div></div>
+        <div class="h-0.5 rounded-full bg-dark-on-surface/25 overflow-hidden"><div id="seg-2" class="h-full nearby-progress w-0"></div></div>
+        <div class="h-0.5 rounded-full bg-dark-on-surface/25 overflow-hidden"><div id="seg-3" class="h-full nearby-progress w-0"></div></div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <!-- Top-Left: Green OFFER / CLOSED Badge + Valid till 14 Dec (shown for Offer/Closure stories) -->
+        <div id="offer-badge-wrap" class="flex items-center gap-1.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtmja5_2otxYmZ7JZDyeB2S6H1SCUsA9So9ZhOUEC8lahwcuEzD_1lhpq5iMFjOUvNDlA7em7StIwBmmBXXEHhPMc6ht01FXAZ6fQgzsvNctobtdqrs1h1OeZ6GMVwLroHN8H1hlVSApSoJlWHk5adn04MqUkA5xaXOfC4Ttz-tAA2KGSqZI0WzVtaBnCbv1AzFN6FzW5LSWu6YWBqW7upA5vc0KlA9zedAPaiV6DSY14sbCn6DD10xQ" alt="Nearby Logo" class="w-7 h-7 rounded-md object-cover shadow-sm shrink-0" data-stitch-original-src="a86adc2131df6c6a===../../images/nearby_app_logo.jpg">
+          <button id="offer-type-badge" type="button" class="bg-light-primary-container text-dark-on-surface px-2.5 py-1 rounded-full font-label text-[10px] font-semibold tracking-wide shadow-sm">
+            OFFER
+          </button>
+          <span id="valid-till-label" class="bg-story-surface/80 backdrop-blur-md border border-dark-primary/40 text-dark-primary px-2 py-0.5 rounded-full text-[10px] font-medium">
+            Valid till 14 Dec
+          </span>
+        </div>
+
+        <!-- Top-Right ONLY: Mute, ..., Close X (NO play/pause) -->
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="mute-btn" type="button" aria-label="Toggle sound" class="w-8 h-8 rounded-full bg-story-surface/70 backdrop-blur-md text-dark-on-surface flex items-center justify-center">
+            <span id="mute-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+          </button>
+          <button id="more-btn" type="button" aria-label="More options" class="w-8 h-8 rounded-full bg-story-surface/70 backdrop-blur-md text-dark-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span>
+          </button>
+          <a href="../short-video-feed/ShortVideoFeed.html" aria-label="Close story" class="w-8 h-8 rounded-full bg-story-surface/70 backdrop-blur-md text-dark-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. Center Story Area + One-Time Ghost Hints (Left, Center, Right) -->
+    <div id="touch-layer" class="relative z-10 flex-1 flex items-center justify-between px-3">
+      <div id="zone-left" class="w-1/3 h-full flex items-center justify-start">
+        <div id="hint-left" class="flex items-center gap-1 bg-story-surface/75 backdrop-blur-sm border border-dark-on-surface/15 rounded-lg px-2 py-1.5">
+          <span class="material-symbols-outlined text-[16px] text-dark-on-surface/90" aria-hidden="true">chevron_left</span>
+          <span class="text-[10px] leading-tight text-dark-on-surface/90">tap or swipe for back story</span>
+        </div>
+      </div>
+
+      <div id="zone-center" class="w-1/3 h-full flex items-center justify-center">
+        <div id="hint-center" class="bg-story-surface/75 backdrop-blur-sm border border-dark-on-surface/15 rounded-lg px-2.5 py-1.5 text-center">
+          <span class="text-[10px] leading-tight text-dark-on-surface/90">press and hold to pause</span>
+        </div>
+      </div>
+
+      <div id="zone-right" class="w-1/3 h-full flex items-center justify-end">
+        <div id="hint-right" class="flex items-center gap-1 bg-story-surface/75 backdrop-blur-sm border border-dark-on-surface/15 rounded-lg px-2 py-1.5 text-right">
+          <span class="text-[10px] leading-tight text-dark-on-surface/90">tap or swipe for next story</span>
+          <span class="material-symbols-outlined text-[16px] text-dark-on-surface/90" aria-hidden="true">chevron_right</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Stack: 4. Upcoming Users -> 5. Current User Row -> 6. Watched Users -> 7. Reply/Heart/Share + Interaction Notes -->
+    <footer class="relative z-20 px-4 pb-4 pt-8 bg-gradient-to-t from-light-shadow via-light-shadow/90 to-transparent flex flex-col gap-2.5">
+
+      <!-- Interactive Scrollable User Wheel: 4. Upcoming -> 5. Current User -> 6. Watched -->
+      <div id="story-user-wheel" class="flex flex-col gap-2.5 overflow-hidden touch-none cursor-ns-resize">
+        <!-- 4. Stack of Upcoming Users (above current user row) -->
+        <div id="upcoming-list" aria-label="Upcoming stories" class="flex flex-col gap-1 pl-1">
+          <button type="button" data-jump="3" class="story-jump flex items-center gap-1.5 opacity-85 hover:opacity-100 transition-opacity w-fit">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAfd6SCMYI_lyXb-Wjvms_RXWTw3WnKpfd27NUBuIlBqWYLdxerdfG_OOLwdfrWbYCdULxaYCips2HUv0m7rHN39U09CAYs5jz0AheIC9EnD6166KneD0dpXbV1k2XEAlKZdEKRoTEvO4dNdz9xU__JDUa-kzQXxUbf679y_Ye9QRxZ3qPisdP1eI3s0V4keWEV5FJVF6WyiKMNzH2-ix_QWIiqTg1fZRPF0-bCh8MiC-hQ1OH" alt="akash.local" class="w-3.5 h-3.5 rounded-full object-cover" data-stitch-original-src="22a98d6025cab79e===../../images/avatar_akash.jpg">
+            <span class="text-[10px] text-dark-on-surface/90">akash.local</span>
+            <span class="text-[10px] font-mono text-dark-on-surface/85">+3</span>
+          </button>
+          <button type="button" data-jump="2" class="story-jump flex items-center gap-1.5 w-fit">
+            <span class="rounded-full nearby-ring flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVrcvOPiLc4GEC0HT7QYhD8utR6t9w0VZfpCpXn9k45u8mUYXJPjCQUos59I60mBzxUBS6ZGu1gX_MlDSxrhUVhJ6P15RwI-YArHnLlexo9We1ynuUD7YJKvb5rEeGd5ihB9LDTzMW4jQSP0XE7colOQgYaSCxsyvEao35kS5Bba4X343qsQVSJOxhCJo4uDC6mAErhs5WY-r-yNo4CLNn-eOOa5biV1FOeoreQd4T6SpTqmXpykfelvQ" alt="verma.studio" class="w-4 h-4 rounded-full object-cover border border-story-surface" data-stitch-original-src="141d6b2f19689001===../../images/avatar_shopkeeper.jpg">
+            </span>
+            <span class="text-[11px] font-medium text-dark-primary">verma.studio</span>
+          </button>
+        </div>
+
+        <!-- 5. Current User Row (32px avatar, username, green verified tick, 14h, Kishore Kumar song — tap opens profile) -->
+        <div id="current-user-row" class="flex items-center gap-2.5">
+          <a id="story-avatar-ring" href="../business-shop-profile/BusinessShopProfile.html" class="relative shrink-0 rounded-full border-2 border-dashed border-dark-primary p-0.5">
+            <img id="story-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrA5KraBa9jluNXu1uxBgbMEITCMUwigFHBaqGf7o0DI9DuNvvkBsPi5vR0xK4ANFVuVVkOmyahDP9YJQEqHi1vicQkkqQvc5ex06QS0b5wIAvsAJeoT8Hu9ZiUM5BCSO4T9h5h2X28TWmlSPXptdGTTLZOEQ_KN_w4qlBrscGhXZuQiw9Wq_hZQYCWXR_htsnOr5ykKQGsExaDEyvyRXqxvc93sjB8dD-KW6DUopEd9Pokm_f6jhX_0Hg" alt="sharma.chai" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="2188329bf5216c0c===../../images/reel_chai_video.jpg">
+            <span id="story-biz-badge" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full nearby-gradient text-dark-on-surface flex items-center justify-center border border-story-surface">
+              <span class="material-symbols-outlined text-[8px]" aria-hidden="true">business_center</span>
+            </span>
+          </a>
+          <a id="story-profile-link" href="../business-shop-profile/BusinessShopProfile.html" class="min-w-0 flex-1">
+            <div class="flex items-center gap-1">
+              <span id="story-username" class="font-headline text-[13px] font-semibold text-dark-on-surface truncate">sharma.chai</span>
+              <span class="material-symbols-outlined text-[14px] text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              <span id="story-time" class="text-[11px] text-dark-on-surface/80 ml-1">14h</span>
+            </div>
+            <div class="flex items-center gap-1 text-[11px] text-dark-on-surface/85">
+              <span class="material-symbols-outlined text-[13px] text-dark-primary" aria-hidden="true">music_note</span>
+              <span id="story-song" class="truncate">Kishore Kumar · Aate Jate Khoobsurat</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 6. Already-Watched Users (up to 2, small, faded, +N if more) -->
+        <div id="watched-list" aria-label="Watched stories" class="flex flex-col gap-1 pl-1">
+          <button type="button" data-jump="0" class="story-jump flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity w-fit">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANVW_A2HJDz5pXtW3bX4OerG8cLQB8E6UohERTi5TZT_BxPrX-5mzHnlEK9i072Vq_lDY1_IhDPiwb_HxtxW1cVO0_pNyJZfNJisELUpDavKfNFI3oGM0WeEoxjvlmYqZ6fjPr9yTaShtKgb00rW7duAVMRNW4_RqYabSApIxKFghPpYKSp-q4TqT5QASx5B9O3xcrMKcBlJmYU3AVDavdeYwgofAYY6Yw7i69X6qqx5wAQOfSp47AzA" alt="freshmart" class="w-3.5 h-3.5 rounded-full object-cover" data-stitch-original-src="e274d26e7f523462===../../images/shop_fresh_mart.jpg">
+            <span class="text-[10px] text-dark-on-surface/90">freshmart</span>
+            <span class="text-[10px] font-mono text-dark-on-surface/85">+2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 7. Bottom: Rounded Outlined Input, Heart, Share -->
+      <div class="flex items-center gap-2 pt-1">
+        <input id="story-reply" type="text" placeholder="Reply to sharma.chai..." aria-label="Reply to sharma.chai" class="flex-1 bg-transparent border border-dark-on-surface/30 rounded-full px-4 py-2 text-[13px] text-dark-on-surface placeholder:text-dark-on-surface/70 focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+        <button id="story-like-btn" type="button" aria-label="Like story" class="w-10 h-10 rounded-full border border-dark-on-surface/20 bg-story-surface/80 text-dark-on-surface flex items-center justify-center shrink-0">
+          <span id="story-like-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+        </button>
+        <button id="story-share-btn" type="button" aria-label="Share story" class="w-10 h-10 rounded-full border border-dark-on-surface/20 bg-story-surface/80 text-dark-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+        </button>
+      </div>
+
+      <!-- Interaction Notes Annotation -->
+      <p id="story-note" class="text-[9px] text-dark-on-surface/70 text-center leading-tight">
+        Scroll up/down on names · Tap name for profile · Tap/swipe LEFT/RIGHT = prev/next · Hold = pause
+      </p>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="e274d26e7f523462===../../images/shop_fresh_mart.jpg|||e274d26e7f523462===../../images/shop_fresh_mart.jpg|||2188329bf5216c0c===../../images/reel_chai_video.jpg|||2188329bf5216c0c===../../images/reel_chai_video.jpg|||141d6b2f19689001===../../images/avatar_shopkeeper.jpg|||1814dbfec00075ce===../../images/shop_verma_electronics.jpg|||22a98d6025cab79e===../../images/avatar_akash.jpg|||493fa61e143a82ff===../../images/map_neighborhood_bg.jpg">
+    (function () {
+      const stories = [
+        { user: 'freshmart', time: '16h', song: 'Kishore Kumar · Aate Jate Khoobsurat', type: 'normal', badge: '', valid: '', isBiz: true, avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrANVW_A2HJDz5pXtW3bX4OerG8cLQB8E6UohERTi5TZT_BxPrX-5mzHnlEK9i072Vq_lDY1_IhDPiwb_HxtxW1cVO0_pNyJZfNJisELUpDavKfNFI3oGM0WeEoxjvlmYqZ6fjPr9yTaShtKgb00rW7duAVMRNW4_RqYabSApIxKFghPpYKSp-q4TqT5QASx5B9O3xcrMKcBlJmYU3AVDavdeYwgofAYY6Yw7i69X6qqx5wAQOfSp47AzA', media: 'https://lh3.googleusercontent.com/aida/ALJJyrANVW_A2HJDz5pXtW3bX4OerG8cLQB8E6UohERTi5TZT_BxPrX-5mzHnlEK9i072Vq_lDY1_IhDPiwb_HxtxW1cVO0_pNyJZfNJisELUpDavKfNFI3oGM0WeEoxjvlmYqZ6fjPr9yTaShtKgb00rW7duAVMRNW4_RqYabSApIxKFghPpYKSp-q4TqT5QASx5B9O3xcrMKcBlJmYU3AVDavdeYwgofAYY6Yw7i69X6qqx5wAQOfSp47AzA' },
+        { user: 'sharma.chai', time: '14h', song: 'Kishore Kumar · Aate Jate Khoobsurat', type: 'offer', badge: 'OFFER', valid: 'Valid till 14 Dec', isBiz: true, avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrA5KraBa9jluNXu1uxBgbMEITCMUwigFHBaqGf7o0DI9DuNvvkBsPi5vR0xK4ANFVuVVkOmyahDP9YJQEqHi1vicQkkqQvc5ex06QS0b5wIAvsAJeoT8Hu9ZiUM5BCSO4T9h5h2X28TWmlSPXptdGTTLZOEQ_KN_w4qlBrscGhXZuQiw9Wq_hZQYCWXR_htsnOr5ykKQGsExaDEyvyRXqxvc93sjB8dD-KW6DUopEd9Pokm_f6jhX_0Hg', media: 'https://lh3.googleusercontent.com/aida/ALJJyrA5KraBa9jluNXu1uxBgbMEITCMUwigFHBaqGf7o0DI9DuNvvkBsPi5vR0xK4ANFVuVVkOmyahDP9YJQEqHi1vicQkkqQvc5ex06QS0b5wIAvsAJeoT8Hu9ZiUM5BCSO4T9h5h2X28TWmlSPXptdGTTLZOEQ_KN_w4qlBrscGhXZuQiw9Wq_hZQYCWXR_htsnOr5ykKQGsExaDEyvyRXqxvc93sjB8dD-KW6DUopEd9Pokm_f6jhX_0Hg' },
+        { user: 'verma.studio', time: '4h', song: 'Kishore Kumar · Aate Jate Khoobsurat', type: 'offer', badge: 'CLOSED', valid: 'Valid till 14 Dec', isBiz: true, avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCVrcvOPiLc4GEC0HT7QYhD8utR6t9w0VZfpCpXn9k45u8mUYXJPjCQUos59I60mBzxUBS6ZGu1gX_MlDSxrhUVhJ6P15RwI-YArHnLlexo9We1ynuUD7YJKvb5rEeGd5ihB9LDTzMW4jQSP0XE7colOQgYaSCxsyvEao35kS5Bba4X343qsQVSJOxhCJo4uDC6mAErhs5WY-r-yNo4CLNn-eOOa5biV1FOeoreQd4T6SpTqmXpykfelvQ', media: 'https://lh3.googleusercontent.com/aida/ALJJyrDSxsXM5RxKNYPMqPmTsRdXCrpy5duTRWkn052Y0rFaDrNsw231Z6947ni-1TWkLDuJqd2gCG86G5lZaI1r3T7oKN0DaLqs4spErxm64ym3bXr667GFx-TdCTpNBBKVye91AKBvuBjsJHSOcHrtdqfGcb39hz_WkIjggK3pQCmeaqabAnIf1sgTlVl2qGDhPh2M9GojDAj7Hd7FHuFEbJ-xiJL94EVFLjZvQsBoDMTx0JosHGd9ruAQC6eQs-LRtK8' },
+        { user: 'akash.local', time: '2h', song: 'Kishore Kumar · Aate Jate Khoobsurat', type: 'normal', badge: '', valid: '', isBiz: false, avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCAfd6SCMYI_lyXb-Wjvms_RXWTw3WnKpfd27NUBuIlBqWYLdxerdfG_OOLwdfrWbYCdULxaYCips2HUv0m7rHN39U09CAYs5jz0AheIC9EnD6166KneD0dpXbV1k2XEAlKZdEKRoTEvO4dNdz9xU__JDUa-kzQXxUbf679y_Ye9QRxZ3qPisdP1eI3s0V4keWEV5FJVF6WyiKMNzH2-ix_QWIiqTg1fZRPF0-bCh8MiC-hQ1OH', media: 'https://lh3.googleusercontent.com/aida/ALJJyrBTyzokZROTFbh9xIw7wqciF4AGeCUgDW4pBy8H7EKKeMBUdnvTEktoz8bQxBTz6AeOdvRp7jObGyJKfzem28ole2mJOSNKTTyEETz-ui-shK5lzHy1QCVaN6NUYQhj1r20aDlvRced9cFje0YgfXYpRe21jk0f9UwIMIMXLZEZYBnB_lum7f-44PJPcGK_DX8dzI1clsUAWuA9r4WfjfZjShd3YOl_fK-KIZPXvopDzQtRQOfPZz4t4yDNGCE' }
+      ];
+
+      let idx = 1;
+      let progress = 45;
+      let paused = false;
+      let muted = false;
+
+      const mediaEl = document.getElementById('story-media');
+      const avatarEl = document.getElementById('story-avatar');
+      const avatarRingEl = document.getElementById('story-avatar-ring');
+      const profileLinkEl = document.getElementById('story-profile-link');
+      const bizBadgeEl = document.getElementById('story-biz-badge');
+      const userEl = document.getElementById('story-username');
+      const timeEl = document.getElementById('story-time');
+      const songEl = document.getElementById('story-song');
+      const replyEl = document.getElementById('story-reply');
+      const offerWrapEl = document.getElementById('offer-badge-wrap');
+      const badgeEl = document.getElementById('offer-type-badge');
+      const validEl = document.getElementById('valid-till-label');
+      const userWheelEl = document.getElementById('story-user-wheel');
+      const upcomingListEl = document.getElementById('upcoming-list');
+      const watchedListEl = document.getElementById('watched-list');
+      const hintLeft = document.getElementById('hint-left');
+      const hintCenter = document.getElementById('hint-center');
+      const hintRight = document.getElementById('hint-right');
+
+      try {
+        if (localStorage.getItem('nearby_story_hints_seen') === '1') {
+          hintLeft.setAttribute('hidden', '');
+          hintCenter.setAttribute('hidden', '');
+          hintRight.setAttribute('hidden', '');
+        }
+      } catch (e) {}
+
+      function dismissHintsPermanently() {
+        hintLeft.setAttribute('hidden', '');
+        hintCenter.setAttribute('hidden', '');
+        hintRight.setAttribute('hidden', '');
+        try { localStorage.setItem('nearby_story_hints_seen', '1'); } catch (e) {}
+      }
+
+      function renderQueues() {
+        const next1 = (idx + 1) % stories.length;
+        const next2 = (idx + 2) % stories.length;
+        const prev1 = (idx - 1 + stories.length) % stories.length;
+
+        upcomingListEl.innerHTML =
+          '<button type="button" data-jump="' + next2 + '" class="story-jump flex items-center gap-1.5 opacity-85 hover:opacity-100 transition-opacity w-fit">' +
+            '<img src="' + stories[next2].avatar + '" alt="' + stories[next2].user + '" class="w-3.5 h-3.5 rounded-full object-cover">' +
+            '<span class="text-[10px] text-dark-on-surface/90">' + stories[next2].user + '</span>' +
+            '<span class="text-[10px] font-mono text-dark-on-surface/85">+3</span>' +
+          '</button>' +
+          '<button type="button" data-jump="' + next1 + '" class="story-jump flex items-center gap-1.5 w-fit">' +
+            '<span class="rounded-full nearby-ring flex items-center justify-center">' +
+              '<img src="' + stories[next1].avatar + '" alt="' + stories[next1].user + '" class="w-4 h-4 rounded-full object-cover border border-story-surface">' +
+            '</span>' +
+            '<span class="text-[11px] font-medium text-dark-primary">' + stories[next1].user + '</span>' +
+          '</button>';
+
+        watchedListEl.innerHTML =
+          '<button type="button" data-jump="' + prev1 + '" class="story-jump flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity w-fit">' +
+            '<img src="' + stories[prev1].avatar + '" alt="' + stories[prev1].user + '" class="w-3.5 h-3.5 rounded-full object-cover">' +
+            '<span class="text-[10px] text-dark-on-surface/90">' + stories[prev1].user + '</span>' +
+            '<span class="text-[10px] font-mono text-dark-on-surface/85">+2</span>' +
+          '</button>';
+
+        userWheelEl.querySelectorAll('.story-jump').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            dismissHintsPermanently();
+            const target = parseInt(btn.getAttribute('data-jump'), 10);
+            const dir = target === prev1 ? 'up' : 'down';
+            renderStory(target, dir);
+          });
+        });
+      }
+
+      function renderStory(newIdx, animDir) {
+        const prevIdx = idx;
+        idx = (newIdx + stories.length) % stories.length;
+        progress = 0;
+        const s = stories[idx];
+        mediaEl.src = s.media;
+        avatarEl.src = s.avatar;
+        userEl.textContent = s.user;
+        timeEl.textContent = s.time;
+        songEl.textContent = s.song;
+        replyEl.placeholder = 'Reply to ' + s.user + '...';
+
+        const profileHref = s.isBiz
+          ? '../business-shop-profile/BusinessShopProfile.html'
+          : '../personal-profile-switcher/PersonalProfileSwitcher.html';
+        avatarRingEl.href = profileHref;
+        profileLinkEl.href = profileHref;
+
+        if (s.type === 'offer') {
+          offerWrapEl.classList.remove('hidden');
+          offerWrapEl.classList.add('flex');
+          badgeEl.textContent = s.badge;
+          validEl.textContent = s.valid;
+          avatarRingEl.className = 'relative shrink-0 rounded-full border-2 border-dashed border-dark-primary p-0.5';
+        } else {
+          offerWrapEl.classList.add('hidden');
+          offerWrapEl.classList.remove('flex');
+          avatarRingEl.className = 'relative shrink-0 rounded-full nearby-ring p-0.5';
+        }
+
+        if (s.isBiz) bizBadgeEl.removeAttribute('hidden');
+        else bizBadgeEl.setAttribute('hidden', '');
+
+        for (let i = 0; i < 4; i++) {
+          const seg = document.getElementById('seg-' + i);
+          seg.style.width = i < idx ? '100%' : '0%';
+        }
+
+        renderQueues();
+
+        // Trigger slide animation: finished story drops down, upcoming story slides down from top
+        const dir = animDir || ((idx > prevIdx || (prevIdx === stories.length - 1 && idx === 0)) ? 'down' : 'up');
+        userWheelEl.classList.remove('anim-slide-down', 'anim-slide-up');
+        void userWheelEl.offsetWidth;
+        userWheelEl.classList.add(dir === 'down' ? 'anim-slide-down' : 'anim-slide-up');
+      }
+
+      setInterval(function () {
+        if (paused) return;
+        progress += 2;
+        const seg = document.getElementById('seg-' + idx);
+        if (seg) seg.style.width = Math.min(100, progress) + '%';
+        if (progress >= 100) renderStory(idx + 1, 'down');
+      }, 100);
+
+      badgeEl.addEventListener('click', function () {
+        badgeEl.textContent = badgeEl.textContent.trim() === 'OFFER' ? 'CLOSED' : 'OFFER';
+      });
+
+      // Vertical scroll / wheel & touch swipe up/down on the user names wheel
+      let wheelLock = false;
+      userWheelEl.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        if (wheelLock || Math.abs(e.deltaY) < 8) return;
+        wheelLock = true;
+        dismissHintsPermanently();
+        renderStory(e.deltaY > 0 ? idx + 1 : idx - 1, e.deltaY > 0 ? 'down' : 'up');
+        setTimeout(function () { wheelLock = false; }, 260);
+      }, { passive: false });
+
+      let wheelStartY = 0;
+      userWheelEl.addEventListener('pointerdown', function (e) {
+        wheelStartY = e.clientY;
+      });
+      userWheelEl.addEventListener('pointerup', function (e) {
+        const dy = e.clientY - wheelStartY;
+        if (Math.abs(dy) > 22) {
+          dismissHintsPermanently();
+          renderStory(dy > 0 ? idx + 1 : idx - 1, dy > 0 ? 'down' : 'up');
+        }
+      });
+
+      const touchLayer = document.getElementById('touch-layer');
+      let holdTimer = null;
+      let startX = 0;
+
+      touchLayer.addEventListener('pointerdown', function (e) {
+        startX = e.clientX;
+        holdTimer = setTimeout(function () { paused = true; }, 160);
+      });
+
+      touchLayer.addEventListener('pointerup', function (e) {
+        clearTimeout(holdTimer);
+        if (paused) {
+          paused = false;
+          return;
+        }
+        dismissHintsPermanently();
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 35) {
+          renderStory(dx < 0 ? idx + 1 : idx - 1, dx < 0 ? 'down' : 'up');
+        } else {
+          const rect = touchLayer.getBoundingClientRect();
+          const isPrev = (e.clientX - rect.left) < rect.width / 2;
+          renderStory(isPrev ? idx - 1 : idx + 1, isPrev ? 'up' : 'down');
+        }
+      });
+
+      document.getElementById('mute-btn').addEventListener('click', function () {
+        muted = !muted;
+        document.getElementById('mute-icon').textContent = muted ? 'volume_off' : 'volume_up';
+      });
+
+      document.getElementById('story-like-btn').addEventListener('click', function () {
+        const icon = document.getElementById('story-like-icon');
+        const liked = icon.style.fontVariationSettings === "'FILL' 1";
+        icon.style.fontVariationSettings = liked ? "'FILL' 0" : "'FILL' 1";
+        icon.classList.toggle('text-dark-primary', !liked);
+      });
+
+      renderQueues();
+    })();
+  </script>
+
+
+</body></html>
