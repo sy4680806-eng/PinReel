@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="nearbyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#093622" />
+      <stop offset="100%" stop-color="#1B7A4B" />
+    </linearGradient>
+    <linearGradient id="pinAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6FE89E" />
+      <stop offset="100%" stop-color="#22C55E" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#nearbyBg)" />
+  <path
+    d="M256 92c-77.3 0-140 61.4-140 137.2 0 94.8 115.6 184.4 132.4 196.9a12.8 12.8 0 0 0 15.2 0C280.4 413.6 396 324 396 229.2 396 153.4 333.3 92 256 92Z"
+    fill="url(#pinAccent)"
+  />
+  <circle cx="256" cy="226" r="64" fill="#093622" />
+  <path d="M238 198l48 28-48 28v-56Z" fill="#F2F5F2" />
+</svg>

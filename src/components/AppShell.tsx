@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { APP_LOGO_SRC, useApp } from '../context/AppContext';
 import type { ScreenId } from '../types';
+import { OfflineIndicator, PWAInstallButton } from './PWAInstallBanner';
 import { SafeImage } from './SafeImage';
 
 const SUB_SCREEN_TITLES: Partial<Record<ScreenId, string>> = {
@@ -122,6 +123,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="pt-4 border-t border-white/15 flex flex-col gap-2">
+          <PWAInstallButton variant="sidebar" />
           {session ? (
             <button
               type="button"
@@ -202,6 +204,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton variant="header" />
             <button
               type="button"
               onClick={() => navigate('top-rated')}
@@ -269,6 +272,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </div>
       </nav>
+
+      <OfflineIndicator />
 
       {/* Global Feedback Toast */}
       {toast && (

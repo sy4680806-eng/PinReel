@@ -15,6 +15,7 @@ import { useApp } from '../context/AppContext';
 import { useTheme } from '../context/ThemeContext';
 import { PinReelAPI } from '../lib/api';
 import { ASSETS } from '../lib/assets';
+import { PWAInstallSettingsCard } from '../components/PWAInstallBanner';
 import { SafeImage } from '../components/SafeImage';
 
 const GLASS_PRESETS = [
@@ -45,6 +46,8 @@ export function SettingsPrivacyScreen() {
 
   return (
     <div className="flex flex-col gap-4">
+      <PWAInstallSettingsCard />
+
       {/* User Identity Card */}
       <section className="nearby-card rounded-2xl p-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
