@@ -112,6 +112,40 @@ html.custom-theme .nearby-gradient {
   padding: 2.5px;
 }
 
+.nearby-progress {
+  background: linear-gradient(90deg, #145A32 0%, #2E8B57 50%, #8BD159 100%);
+}
+
+@keyframes storySlideDown {
+  0% {
+    transform: translateY(-18px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes storySlideUp {
+  0% {
+    transform: translateY(18px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.anim-slide-down {
+  animation: storySlideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-slide-up {
+  animation: storySlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .nearby-card {
   background-color: #F2F5F2;
   color: #141414;
