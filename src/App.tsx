@@ -23,6 +23,8 @@ import { ShopChatScreen } from './screens/ShopChatScreen';
 import { ShopLiveManagerScreen } from './screens/ShopLiveManagerScreen';
 import { StoryViewerScreen } from './screens/StoryViewerScreen';
 import { TopRatedScreen } from './screens/TopRatedScreen';
+import { EventsScreen } from './screens/EventsScreen';
+import { UserProfileScreen } from './screens/UserProfileScreen';
 
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -95,6 +97,10 @@ function ScreenRouter() {
       return <LoginOnboardingScreen />;
     case 'create-profile':
       return <CreateProfileScreen />;
+    case 'events':
+      return <EventsScreen />;
+    case 'user-profile':
+      return <UserProfileScreen />;
     default:
       return <HomeFeedScreen />;
   }

@@ -10,7 +10,10 @@ interface NavParams {
   productId?: string;
   storyId?: string;
   conversationId?: string;
-  createFormat?: 'short' | 'long' | 'story';
+  createFormat?: 'short' | 'long' | 'story' | 'post';
+  eventsTab?: 'discover' | 'deals' | 'my-tickets' | 'organizer';
+  userId?: string;
+  initialMessage?: string;
 }
 
 interface AppContextValue {

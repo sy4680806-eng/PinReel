@@ -36,6 +36,12 @@ export function ShopChatScreen() {
   }, [navParams.conversationId, navParams.shopId]);
 
   useEffect(() => {
+    if (navParams.initialMessage) {
+      setText(navParams.initialMessage);
+    }
+  }, [navParams.initialMessage]);
+
+  useEffect(() => {
     if (!activeConv) return;
     PinReelAPI.getMessages(activeConv.id)
       .then((res) => setMessages(res.messages || []))

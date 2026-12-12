@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import {
   BarChart3,
   Briefcase,
+  Calendar,
   Check,
   Edit3,
   Film,
+  Flame,
   MapPin,
   Moon,
   Package,
@@ -17,6 +19,7 @@ import {
   Sun,
   Ticket,
   User,
+  Users,
   Video,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -376,6 +379,33 @@ export function PersonalProfileScreen() {
         >
           <Settings className="w-4 h-4 text-verified-teal dark:text-dark-primary shrink-0" />
           <span className="text-xs font-bold">Settings &amp; Glass</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('events', { eventsTab: 'discover' })}
+          className="nearby-card p-3 rounded-2xl flex items-center gap-2.5 text-left cursor-pointer hover:opacity-95"
+        >
+          <Calendar className="w-4 h-4 text-verified-teal dark:text-dark-primary shrink-0" />
+          <span className="text-xs font-bold">Events &amp; Sales</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('events', { eventsTab: 'my-tickets' })}
+          className="nearby-card p-3 rounded-2xl flex items-center gap-2.5 text-left cursor-pointer hover:opacity-95"
+        >
+          <Flame className="w-4 h-4 text-verified-teal dark:text-dark-primary shrink-0" />
+          <span className="text-xs font-bold">My Tickets</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('user-profile')}
+          className="nearby-card p-3 rounded-2xl flex items-center gap-2.5 text-left cursor-pointer hover:opacity-95"
+        >
+          <Users className="w-4 h-4 text-verified-teal dark:text-dark-primary shrink-0" />
+          <span className="text-xs font-bold">Community People</span>
         </button>
       </section>
 

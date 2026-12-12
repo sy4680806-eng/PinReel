@@ -6,20 +6,35 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { createServer as createViteServer } from 'vite';
 import type {
   AnalyticsData,
+  Appointment,
   AuthUser,
+  BusyLevel,
   ChatMessage,
   Conversation,
   Coupon,
+  DetailedShopStatus,
+  EventBooking,
+  EventItem,
+  FlashDeal,
+  LocalPost,
   LoyaltyData,
   NotificationItem,
   Offer,
   Order,
+  PostComment,
   Product,
+  PublicProfile,
   Reel,
   ReelComment,
   Review,
+  SecuritySession,
   Shop,
+  ShopNote,
+  ShopService,
+  ShopSmartData,
+  ShopUpdate,
   StoryGroup,
+  UserPrivacySettings,
   UserProfile,
 } from './src/types.ts';
 
@@ -891,6 +906,603 @@ function seedUsers() {
 }
 
 seedUsers();
+
+// ---------- Events, Flash Deals, Posts, Public Profiles & Smart Shop Data ----------
+const nowMs = Date.now();
+const eventsStore: EventItem[] = [
+  {
+    id: 'evt_lajpat_fest',
+    title: 'Lajpat Night Food & Indie Music Fair',
+    category: 'Music & Food',
+    description:
+      'Live acoustic bands, 18 neighborhood street food stalls, handmade crafts, and midnight kulhad chai counters at Central Market Plaza.',
+    banner_url: IMG.chai,
+    organizer_id: 'usr_sharma',
+    organizer_name: 'Sharma Chai & Cultural Collective',
+    organizer_verified: true,
+    shop_id: 'biz_sharma_chai',
+    city: 'New Delhi',
+    district: 'South Delhi',
+    state: 'Delhi',
+    country: 'India',
+    locality: 'Lajpat Nagar',
+    venue_address: 'Central Market Fountain Lawn, Lajpat Nagar II',
+    distance_km: 0.4,
+    starts_at: new Date(nowMs + 1000 * 60 * 60 * 5).toISOString(),
+    ends_at: new Date(nowMs + 1000 * 60 * 60 * 11).toISOString(),
+    is_free: false,
+    status: 'upcoming',
+    interested_count: 284,
+    is_interested: false,
+    capacity: 300,
+    ticket_types: [
+      {
+        id: 'tt_lajpat_ga',
+        name: 'General Entry + ₹100 Chai Voucher',
+        price_paise: 14900,
+        total_qty: 200,
+        available_qty: 68,
+        description: 'Includes entry band & 1 kulhad chai + bun maska coupon',
+      },
+      {
+        id: 'tt_lajpat_vip',
+        name: 'VIP Lounge Tasting Pass',
+        price_paise: 49900,
+        total_qty: 60,
+        available_qty: 14,
+        description: 'Front stage seating & 4 tasting platters',
+      },
+    ],
+  },
+  {
+    id: 'evt_smart_home_expo',
+    title: 'BLDC Energy Saver Live Demo & Workshop',
+    category: 'Tech & Home',
+    description:
+      'Hands-on comparison of inverter appliances, smart plugs, and kitchen motor efficiency. Free doorstep installation booking for attendees.',
+    banner_url: IMG.verma,
+    organizer_id: 'usr_verma',
+    organizer_name: 'Verma Electronics',
+    organizer_verified: true,
+    shop_id: 'biz_verma_electronics',
+    city: 'New Delhi',
+    district: 'South Delhi',
+    state: 'Delhi',
+    country: 'India',
+    locality: 'Lajpat Nagar',
+    venue_address: 'Shop 14 Courtyard, Central Market',
+    distance_km: 0.45,
+    starts_at: new Date(nowMs + 1000 * 60 * 60 * 24).toISOString(),
+    ends_at: new Date(nowMs + 1000 * 60 * 60 * 30).toISOString(),
+    is_free: true,
+    status: 'upcoming',
+    interested_count: 146,
+    is_interested: true,
+    capacity: 120,
+    ticket_types: [
+      {
+        id: 'tt_tech_free',
+        name: 'Free RSVP Pass',
+        price_paise: 0,
+        total_qty: 120,
+        available_qty: 47,
+        description: 'Free demo access + ₹250 appliance coupon',
+      },
+    ],
+  },
+  {
+    id: 'evt_organic_farmers',
+    title: 'Sunday Morning Farmers & Craft Market',
+    category: 'Market & Pop-up',
+    description:
+      'Direct-from-farm seasonal greens, cold-pressed mustard oil tasting, and terrace gardening starter kits.',
+    banner_url: IMG.freshMart,
+    organizer_id: 'usr_fresh',
+    organizer_name: 'Fresh Mart Kirana',
+    organizer_verified: true,
+    shop_id: 'biz_fresh_mart',
+    city: 'New Delhi',
+    district: 'South Delhi',
+    state: 'Delhi',
+    country: 'India',
+    locality: 'Lajpat Nagar',
+    venue_address: 'Plot 22 Parking Square, Ring Road Side',
+    distance_km: 0.62,
+    starts_at: new Date(nowMs + 1000 * 60 * 60 * 48).toISOString(),
+    ends_at: new Date(nowMs + 1000 * 60 * 60 * 54).toISOString(),
+    is_free: true,
+    status: 'upcoming',
+    interested_count: 192,
+    is_interested: false,
+    capacity: 250,
+    ticket_types: [
+      {
+        id: 'tt_farm_free',
+        name: 'Free Entry Token',
+        price_paise: 0,
+        total_qty: 250,
+        available_qty: 112,
+        description: 'Includes complimentary cotton shopping tote while stocks last',
+      },
+    ],
+  },
+  {
+    id: 'evt_handloom_trunk',
+    title: 'Festive Handloom & Tailoring Trunk Show',
+    category: 'Fashion & Lifestyle',
+    description:
+      'Meet master weavers, explore summer linen kurtas, and get instant express measurements taken on-site.',
+    banner_url: IMG.mixer,
+    organizer_id: 'usr_khanna',
+    organizer_name: 'Khanna Fashion House',
+    organizer_verified: true,
+    shop_id: 'biz_khanna_fashion',
+    city: 'New Delhi',
+    district: 'South Delhi',
+    state: 'Delhi',
+    country: 'India',
+    locality: 'Lajpat Nagar',
+    venue_address: 'G-12 Main Market Arcade',
+    distance_km: 0.78,
+    starts_at: new Date(nowMs + 1000 * 60 * 90).toISOString(),
+    ends_at: new Date(nowMs + 1000 * 60 * 60 * 8).toISOString(),
+    is_free: false,
+    status: 'live',
+    interested_count: 118,
+    is_interested: false,
+    capacity: 80,
+    ticket_types: [
+      {
+        id: 'tt_trunk_entry',
+        name: 'Priority Styling Pass',
+        price_paise: 19900,
+        total_qty: 80,
+        available_qty: 22,
+        description: 'Redeemable against any tailored purchase',
+      },
+    ],
+  },
+];
+
+const eventBookingsStore: EventBooking[] = [
+  {
+    id: 'bkg_seed_1',
+    event_id: 'evt_lajpat_fest',
+    event_title: 'Lajpat Night Food & Indie Music Fair',
+    event_starts_at: eventsStore[0].starts_at,
+    event_venue: eventsStore[0].venue_address,
+    event_city: eventsStore[0].city,
+    banner_url: IMG.chai,
+    ticket_type_id: 'tt_lajpat_ga',
+    ticket_type_name: 'General Entry + ₹100 Chai Voucher',
+    quantity: 1,
+    unit_price_paise: 14900,
+    total_paise: 14900,
+    payment_method: 'upi',
+    status: 'confirmed',
+    created_at: '2 hours ago',
+    tickets: [
+      {
+        ticket_code: 'NBY-482910',
+        qr_token: 'qr_nby_482910_seed',
+        attendee_name: 'Akash Sharma',
+        checked_in: false,
+      },
+    ],
+  },
+];
+
+const flashDealsStore: FlashDeal[] = [
+  {
+    id: 'deal_verma_bldc',
+    shop_id: 'biz_verma_electronics',
+    shop_name: 'Verma Electronics',
+    shop_avatar: IMG.verma,
+    title: 'Flash Drop: 750W Copper Mixer Grinder',
+    category: 'Electronics',
+    description: '2-hour pickup & free same-day installation across South Delhi.',
+    discount_percent: 34,
+    original_price_paise: 499900,
+    deal_price_paise: 329900,
+    promo_code: 'VERMAFLASH34',
+    channel: 'all',
+    starts_at: new Date(nowMs - 1000 * 60 * 45).toISOString(),
+    ends_at: new Date(nowMs + 1000 * 60 * 60 * 4).toISOString(),
+    distance_km: 0.45,
+    saved: true,
+    banner_url: IMG.mixer,
+  },
+  {
+    id: 'deal_chai_evening',
+    shop_id: 'biz_sharma_chai',
+    shop_name: 'Sharma Chai & Snacks',
+    shop_avatar: IMG.chai,
+    title: '2 Kulhad Chai + 2 Bun Maska Happy Hour',
+    category: 'Food & Chai',
+    description: 'Fresh saffron cardamom batch served hot with buttered pav.',
+    discount_percent: 40,
+    original_price_paise: 12000,
+    deal_price_paise: 7200,
+    promo_code: 'CHAI40',
+    channel: 'in_store',
+    starts_at: new Date(nowMs - 1000 * 60 * 15).toISOString(),
+    ends_at: new Date(nowMs + 1000 * 60 * 95).toISOString(),
+    distance_km: 0.3,
+    saved: false,
+    banner_url: IMG.chai,
+  },
+  {
+    id: 'deal_fresh_basket',
+    shop_id: 'biz_fresh_mart',
+    shop_name: 'Fresh Mart Kirana',
+    shop_avatar: IMG.freshMart,
+    title: '5kg Organic Atta + Cold Pressed Oil Bundle',
+    category: 'Kirana',
+    description: '25-minute bicycle doorstep delivery within 3 km radius.',
+    discount_percent: 28,
+    original_price_paise: 68000,
+    deal_price_paise: 48900,
+    promo_code: 'FRESH28',
+    channel: 'delivery',
+    starts_at: new Date(nowMs + 1000 * 60 * 60 * 2).toISOString(),
+    ends_at: new Date(nowMs + 1000 * 60 * 60 * 14).toISOString(),
+    distance_km: 0.62,
+    saved: false,
+    banner_url: IMG.freshMart,
+  },
+];
+
+const localPostsStore: LocalPost[] = [
+  {
+    id: 'post_1',
+    author_id: 'usr_verma',
+    author_name: 'Rajesh Verma',
+    author_handle: 'verma_electronics',
+    author_avatar: IMG.verma,
+    author_verified: true,
+    shop_id: 'biz_verma_electronics',
+    locality: 'Lajpat Nagar',
+    post_type: 'shop_update',
+    category: 'Electronics',
+    title: 'Fresh BLDC Ceiling Fan Shipment Just Unloaded!',
+    body: 'We just restocked 40 matte-black and ivory silent BLDC fans with remote timers. Drop by Central Market or tap Reserve for 2-hour counter hold.',
+    media_url: IMG.verma,
+    tags: ['#LajpatNagar', '#BLDC', '#LocalStock'],
+    likes_count: 94,
+    comments_count: 2,
+    reposts_count: 11,
+    liked: false,
+    saved: false,
+    reposted: false,
+    created_at: '24 mins ago',
+  },
+  {
+    id: 'post_2',
+    author_id: 'usr_anita',
+    author_name: 'Anita Sharma',
+    author_handle: 'anita_lajpat',
+    author_avatar: IMG.chai,
+    author_verified: false,
+    locality: 'Lajpat Nagar II',
+    post_type: 'poll',
+    category: 'Community',
+    title: 'Best spot for late-evening snacks around Central Market?',
+    body: 'Friends are visiting from Gurgaon tonight around 8 PM. Where should we grab quick bites near Lane 4?',
+    tags: ['#Poll', '#StreetFood', '#SouthDelhi'],
+    likes_count: 68,
+    comments_count: 1,
+    reposts_count: 6,
+    liked: true,
+    saved: false,
+    reposted: false,
+    poll_options: [
+      { id: 'opt_1', label: 'Sharma Kulhad Chai & Bun Maska', votes: 42, percentage: 54 },
+      { id: 'opt_2', label: 'Central Market Chaat Corner', votes: 24, percentage: 31 },
+      { id: 'opt_3', label: 'Amar Colony Momos Lane', votes: 12, percentage: 15 },
+    ],
+    voted_option_id: null,
+    created_at: '1 hour ago',
+  },
+  {
+    id: 'post_3',
+    author_id: 'usr_akash',
+    author_name: 'Akash Sharma',
+    author_handle: 'akash_local',
+    author_avatar: IMG.freshMart,
+    author_verified: false,
+    locality: 'Amar Colony',
+    post_type: 'community',
+    category: 'Neighborhood',
+    title: 'Tip: Fresh Mart morning produce arrives before 7:30 AM',
+    body: 'Got crisp spinach, Alfonso mangoes, and wood-pressed mustard oil delivered in 18 minutes via their cycle runner.',
+    media_url: IMG.freshMart,
+    tags: ['#KiranaGem', '#FreshProduce'],
+    likes_count: 51,
+    comments_count: 0,
+    reposts_count: 4,
+    liked: false,
+    saved: true,
+    reposted: false,
+    created_at: '3 hours ago',
+  },
+];
+
+const postCommentsMap = new Map<string, PostComment[]>([
+  [
+    'post_1',
+    [
+      {
+        id: 'pcmt_1',
+        post_id: 'post_1',
+        author_name: 'Akash Sharma',
+        author_handle: 'akash_local',
+        body: 'Do you also provide same-day electrician installation for ₹199?',
+        created_at: '18 mins ago',
+      },
+      {
+        id: 'pcmt_2',
+        post_id: 'post_1',
+        author_name: 'Rajesh Verma',
+        author_handle: 'verma_electronics',
+        body: 'Yes! Same-day certified technician visit is available until 7:30 PM.',
+        created_at: '10 mins ago',
+      },
+    ],
+  ],
+  [
+    'post_2',
+    [
+      {
+        id: 'pcmt_3',
+        post_id: 'post_2',
+        author_name: 'Vikram Sethi',
+        author_handle: 'vikram_reads',
+        body: 'Definitely Sharma Chai after 8 PM — the freshly baked bun maska batch hits at 8:15!',
+        created_at: '45 mins ago',
+      },
+    ],
+  ],
+]);
+
+const publicProfilesStore: PublicProfile[] = [
+  {
+    id: 'usr_verma',
+    full_name: 'Rajesh Verma',
+    handle: 'verma_electronics',
+    bio: 'Second-generation appliance specialist in Central Market. Sharing live stock demos, wattage tests & honest repair tips.',
+    city: 'New Delhi',
+    locality: 'Lajpat Nagar II',
+    avatar_url: IMG.verma,
+    banner_url: IMG.verma,
+    is_verified: true,
+    is_online: true,
+    is_private: false,
+    badge_label: 'Verified Merchant',
+    posts_count: 42,
+    followers_count: 1840,
+    following_count: 112,
+    following: false,
+    muted: false,
+    restricted: false,
+    blocked: false,
+    favorited: false,
+    alerts_enabled: false,
+    reels: reels.filter((r) => r.business_id === 'biz_verma_electronics'),
+    reviews: reviews.filter((r) => r.business_id === 'biz_verma_electronics'),
+    collections: [
+      { id: 'col_v1', title: 'Top Kitchen Mixers', count: 8, cover_url: IMG.mixer },
+      { id: 'col_v2', title: 'BLDC Summer Picks', count: 5, cover_url: IMG.verma },
+    ],
+  },
+  {
+    id: 'usr_anita',
+    full_name: 'Anita Sharma',
+    handle: 'anita_lajpat',
+    bio: 'Neighborhood foodie, weekend organic market regular & trusted South Delhi shop reviewer.',
+    city: 'New Delhi',
+    locality: 'Lajpat Nagar II',
+    avatar_url: IMG.chai,
+    banner_url: IMG.freshMart,
+    is_verified: true,
+    is_online: true,
+    is_private: false,
+    badge_label: 'Top Local Guide',
+    posts_count: 64,
+    followers_count: 920,
+    following_count: 248,
+    following: true,
+    muted: false,
+    restricted: false,
+    blocked: false,
+    favorited: true,
+    alerts_enabled: true,
+    reels: reels.slice(0, 2),
+    reviews: reviews.slice(0, 2),
+    collections: [
+      { id: 'col_a1', title: 'Best Chai Stops', count: 11, cover_url: IMG.chai },
+      { id: 'col_a2', title: 'Zero-Wait Kiranas', count: 7, cover_url: IMG.freshMart },
+    ],
+  },
+  {
+    id: 'usr_kabir',
+    full_name: 'Kabir Malhotra',
+    handle: 'kabir_frames',
+    bio: 'Private neighborhood creator · Curating hidden tailors, vintage bookshops & quiet coffee corners.',
+    city: 'New Delhi',
+    locality: 'Amar Colony',
+    avatar_url: IMG.mapBg,
+    banner_url: IMG.chai,
+    is_verified: false,
+    is_online: false,
+    is_private: true,
+    badge_label: 'Neighbor',
+    posts_count: 19,
+    followers_count: 310,
+    following_count: 175,
+    following: false,
+    follow_requested: false,
+    muted: false,
+    restricted: false,
+    blocked: false,
+    favorited: false,
+    alerts_enabled: false,
+    reels: reels.slice(1, 3),
+    reviews: [],
+    collections: [{ id: 'col_k1', title: 'Tailors & Boutiques', count: 4, cover_url: IMG.verma }],
+  },
+];
+
+const shopSmartMap = new Map<string, ShopSmartData>();
+
+function getOrCreateShopSmart(shopId: string): ShopSmartData {
+  const existing = shopSmartMap.get(shopId);
+  if (existing) return existing;
+  const shop = shops.find((s) => s.id === shopId);
+  const created: ShopSmartData = {
+    shop_id: shopId,
+    manual_status: shop?.status === 'BUSY' ? 'busy_right_now' : shop?.is_open_now ? 'open_now' : 'closed',
+    reopen_at: '10:00 AM',
+    busy_level: shop?.status === 'BUSY' ? 'very_busy' : 'less_busy',
+    wait_mins: shop?.status === 'BUSY' ? 18 : 5,
+    saved: false,
+    notification_prefs: {
+      offers: true,
+      updates: true,
+      live_status: false,
+    },
+    daily_info: {
+      lunch_break: '2:00 PM – 2:45 PM',
+      delivery_area: 'Up to 3 km around Lajpat Nagar & Amar Colony',
+      pickup_eta: '15–20 mins counter hold',
+      payments: 'UPI, Cash, RuPay / Visa Cards',
+      parking: '2-wheeler bay & Central Market paid parking 50m away',
+      return_policy: '7-day unopened box exchange with bill',
+      appointments_note: 'Walk-ins welcome · Priority counter slots via booking',
+      holidays: shop?.weekly_off || 'Open All Days',
+    },
+    entrance_info: {
+      wheelchair_accessible: true,
+      building: 'Central Market Arcade',
+      shop_no: shopId === 'biz_verma_electronics' ? 'Shop 14, Ground Floor' : 'Ground Corner Unit',
+      floor_landmark: 'Ground Floor · Opposite HDFC ATM & Banyan Tree',
+      entrance_note: 'Step-free ramp on right side of main gate',
+      exchange_policy: 'Instant replacement within 7 days on manufacturing defects',
+      website: 'https://nearby.local/shop/' + (shop?.handle || shopId),
+      instagram: '@' + (shop?.handle || 'nearby_shop'),
+    },
+    notes: [
+      {
+        id: 'sn_' + shopId + '_1',
+        shop_id: shopId,
+        emoji: '⚡',
+        text:
+          shopId === 'biz_verma_electronics'
+            ? 'Today Note: 750W Mixers & BLDC Fans in fresh stock! Ask for free cord check at counter.'
+            : 'Fresh evening batch ready — zero queue right now!',
+        pinned: true,
+        expires_hours: 24,
+        created_at: 'Today, 10:15 AM',
+      },
+    ],
+    updates: [
+      {
+        id: 'su_' + shopId + '_1',
+        shop_id: shopId,
+        title: 'Afternoon Stock Restock Complete',
+        body: 'All popular items are freshly replenished and available for pickup or 25-min doorstep drop.',
+        badge: 'LIVE STOCK',
+        media_url: shop?.cover_url || IMG.verma,
+        likes_count: 24,
+        liked: false,
+        created_at: '1h ago',
+      },
+    ],
+    services: [
+      {
+        id: 'srv_' + shopId + '_1',
+        shop_id: shopId,
+        name:
+          shopId === 'biz_verma_electronics'
+            ? 'Home Appliance Checkup & Demo'
+            : shopId === 'biz_khanna_fashion'
+              ? 'Express Custom Alteration Fit'
+              : 'Priority Pickup & Counter Consult',
+        duration_label: '20 mins',
+        price_paise: shopId === 'biz_verma_electronics' ? 19900 : 0,
+        booking_available: true,
+      },
+      {
+        id: 'srv_' + shopId + '_2',
+        shop_id: shopId,
+        name:
+          shopId === 'biz_verma_electronics'
+            ? 'Same-Day Ceiling Fan Installation'
+            : 'Personal Shopping Slot',
+        duration_label: '45 mins',
+        price_paise: shopId === 'biz_verma_electronics' ? 34900 : 9900,
+        booking_available: true,
+      },
+    ],
+    photos: [shop?.cover_url || IMG.verma, IMG.mixer, IMG.freshMart, IMG.chai],
+  };
+  shopSmartMap.set(shopId, created);
+  return created;
+}
+
+const appointmentsStore: Appointment[] = [
+  {
+    id: 'apt_101',
+    shop_id: 'biz_verma_electronics',
+    shop_name: 'Verma Electronics',
+    service_id: 'srv_biz_verma_electronics_1',
+    service_name: 'Home Appliance Checkup & Demo',
+    customer_name: 'Priya Nair',
+    customer_phone: '+91 98112 34509',
+    date_label: 'Today',
+    time_slot: '5:30 PM',
+    notes: 'Want to compare 2 BLDC fan models',
+    status: 'pending',
+    created_at: '30 mins ago',
+  },
+];
+
+const privacySettingsByUser = new Map<string, UserPrivacySettings>();
+function getPrivacySettings(userId: string): UserPrivacySettings {
+  const existing = privacySettingsByUser.get(userId);
+  if (existing) return existing;
+  const defaults: UserPrivacySettings = {
+    show_phone: false,
+    show_email: false,
+    show_city: true,
+    show_online_status: true,
+    allow_profile_search: true,
+    show_saved_collections: true,
+    notif_orders: true,
+    notif_offers: true,
+    notif_events: true,
+    notif_chat: true,
+  };
+  privacySettingsByUser.set(userId, defaults);
+  return defaults;
+}
+
+const securitySessionsStore: SecuritySession[] = [
+  {
+    id: 'sess_current',
+    device: 'Chrome Mobile / Nearby PWA',
+    location: 'New Delhi, IN',
+    last_active: 'Active now',
+    current: true,
+  },
+  {
+    id: 'sess_laptop',
+    device: 'Desktop Browser · Windows',
+    location: 'South Delhi, IN',
+    last_active: 'Yesterday, 8:40 PM',
+    current: false,
+  },
+];
+
 
 // ---------- Cookie & Auth Helpers ----------
 function parseCookies(cookieHeader: string | undefined): Record<string, string> {
@@ -1876,6 +2488,962 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  // ---- Events, Bookings & QR Check-in ----
+  app.get('/api/events', (req, res) => {
+    const q = String(req.query.q || '').trim().toLowerCase();
+    const category = String(req.query.category || '').trim();
+    const city = String(req.query.city || '').trim().toLowerCase();
+    const district = String(req.query.district || '').trim().toLowerCase();
+    const state = String(req.query.state || '').trim().toLowerCase();
+    const radiusKm = Number(req.query.radius_km || 0);
+    const timeFilter = String(req.query.time_filter || '');
+    const priceFilter = String(req.query.price_filter || '');
+    const organizerOnly = req.query.organizer_only === '1' || req.query.organizer_only === 'true';
+    const currentUser = getAuthenticatedUser(req);
+
+    const now = Date.now();
+    const filtered = eventsStore.filter((ev) => {
+      if (organizerOnly && currentUser && ev.organizer_id !== currentUser.id && !shops.some((s) => s.id === ev.shop_id && s.owner_id === currentUser.id)) {
+        return false;
+      }
+      if (category && category !== 'All' && ev.category.toLowerCase() !== category.toLowerCase()) {
+        return false;
+      }
+      if (city && !ev.city.toLowerCase().includes(city) && !ev.locality.toLowerCase().includes(city)) {
+        return false;
+      }
+      if (district && !ev.district.toLowerCase().includes(district)) {
+        return false;
+      }
+      if (state && !ev.state.toLowerCase().includes(state)) {
+        return false;
+      }
+      if (radiusKm > 0 && ev.distance_km > radiusKm) {
+        return false;
+      }
+      if (priceFilter === 'free' && !ev.is_free) return false;
+      if (priceFilter === 'paid' && ev.is_free) return false;
+      const startMs = new Date(ev.starts_at).getTime();
+      if (timeFilter === 'today' && startMs - now > 1000 * 60 * 60 * 24) return false;
+      if (timeFilter === 'tomorrow' && (startMs - now < 1000 * 60 * 60 * 12 || startMs - now > 1000 * 60 * 60 * 48)) return false;
+      if (timeFilter === 'weekend' && startMs - now > 1000 * 60 * 60 * 72) return false;
+      if (timeFilter === 'closing_soon' && startMs - now > 1000 * 60 * 60 * 8) return false;
+      if (q) {
+        const hay = `${ev.title} ${ev.category} ${ev.locality} ${ev.city} ${ev.organizer_name} ${ev.description}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    res.json({ server_now_ms: Date.now(), events: filtered });
+  });
+
+  // Note: /api/events/my-tickets MUST stay before /api/events/:id
+  app.get('/api/events/my-tickets', requireAuth, (req, res) => {
+    const tab = String(req.query.tab || 'upcoming');
+    const now = Date.now();
+    const list = eventBookingsStore.filter((b) => {
+      if (tab === 'cancelled') return b.status === 'cancelled';
+      if (b.status === 'cancelled') return false;
+      const startMs = new Date(b.event_starts_at).getTime();
+      if (tab === 'past') return startMs < now - 1000 * 60 * 60 * 6;
+      return true;
+    });
+    res.json({ bookings: list });
+  });
+
+  app.get('/api/events/:id', (req, res) => {
+    const ev = eventsStore.find((e) => e.id === req.params.id);
+    if (!ev) {
+      res.status(404).json({ error: 'Event not found' });
+      return;
+    }
+    res.json({ server_now_ms: Date.now(), event: ev });
+  });
+
+  app.post('/api/events', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const profile = profiles.get(user.id);
+    const title = String(req.body?.title || '').trim();
+    const category = String(req.body?.category || 'Community').trim();
+    const venueAddress = String(req.body?.venue_address || 'Central Market, Lajpat Nagar').trim();
+    if (!title || title.length < 3) {
+      res.status(400).json({ error: 'Event title must be at least 3 characters.' });
+      return;
+    }
+    const priceRupees = Math.max(0, Math.min(50000, Number(req.body?.price_rupees || 0)));
+    const totalQty = Math.max(5, Math.min(5000, Number(req.body?.capacity || 100)));
+    const hoursFromNow = Math.max(1, Math.min(720, Number(req.body?.starts_in_hours || 6)));
+    const startsAt = new Date(Date.now() + hoursFromNow * 3600 * 1000).toISOString();
+    const endsAt = new Date(Date.now() + (hoursFromNow + 4) * 3600 * 1000).toISOString();
+    const ownedShop = shops.find((s) => s.owner_id === user.id);
+
+    const created: EventItem = {
+      id: 'evt_' + crypto.randomBytes(4).toString('hex'),
+      title: title.slice(0, 120),
+      category,
+      description: String(req.body?.description || 'Neighborhood hosted local experience.').slice(0, 500),
+      banner_url: safeImageUrl(req.body?.banner_url, ownedShop?.cover_url || IMG.chai),
+      organizer_id: user.id,
+      organizer_name: ownedShop?.shop_name || profile?.full_name || 'Local Host',
+      organizer_verified: Boolean(ownedShop?.is_verified),
+      shop_id: ownedShop?.id,
+      city: String(req.body?.city || 'New Delhi'),
+      district: String(req.body?.district || 'South Delhi'),
+      state: String(req.body?.state || 'Delhi'),
+      country: 'India',
+      locality: String(req.body?.locality || ownedShop?.locality || 'Lajpat Nagar'),
+      venue_address: venueAddress,
+      distance_km: 0.4,
+      starts_at: startsAt,
+      ends_at: endsAt,
+      is_free: priceRupees === 0,
+      status: 'upcoming',
+      interested_count: 1,
+      is_interested: true,
+      capacity: totalQty,
+      ticket_types: [
+        {
+          id: 'tt_' + crypto.randomBytes(3).toString('hex'),
+          name: priceRupees === 0 ? 'Free Community RSVP' : 'Standard Entry Pass',
+          price_paise: Math.round(priceRupees * 100),
+          total_qty: totalQty,
+          available_qty: totalQty,
+          description: priceRupees === 0 ? 'Complimentary QR pass' : 'Instant confirmed QR pass',
+        },
+      ],
+    };
+    eventsStore.unshift(created);
+    res.status(201).json({ event: created });
+  });
+
+  app.patch('/api/events/:id', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const ev = eventsStore.find((e) => e.id === req.params.id);
+    if (!ev) {
+      res.status(404).json({ error: 'Event not found' });
+      return;
+    }
+    const isOwner =
+      ev.organizer_id === user.id ||
+      shops.some((s) => s.id === ev.shop_id && s.owner_id === user.id);
+    if (!isOwner && user.role !== 'merchant') {
+      res.status(403).json({ error: 'Only the event organizer can manage this event.' });
+      return;
+    }
+    const allowedStatuses = ['upcoming', 'live', 'paused', 'sales_closed', 'cancelled', 'ended'] as const;
+    if (req.body?.status && allowedStatuses.includes(req.body.status)) {
+      ev.status = req.body.status;
+    }
+    res.json({ event: ev });
+  });
+
+  app.post('/api/events/:id/rsvp', requireAuth, (req, res) => {
+    const ev = eventsStore.find((e) => e.id === req.params.id);
+    if (!ev) {
+      res.status(404).json({ error: 'Event not found' });
+      return;
+    }
+    ev.is_interested = !ev.is_interested;
+    ev.interested_count += ev.is_interested ? 1 : -1;
+    res.json({ is_interested: ev.is_interested, interested_count: ev.interested_count });
+  });
+
+  app.post('/api/events/:id/remind', (req, res) => {
+    const ev = eventsStore.find((e) => e.id === req.params.id);
+    if (!ev) {
+      res.status(404).json({ error: 'Event not found' });
+      return;
+    }
+    notifications.unshift({
+      id: 'notif_' + crypto.randomBytes(4).toString('hex'),
+      business_id: ev.shop_id || 'biz_verma_electronics',
+      shop_name: ev.organizer_name,
+      title: `Reminder set: ${ev.title}`,
+      body: `We will ping you 30 mins before doors open at ${ev.venue_address}.`,
+      time_label: 'Just now',
+      badge: 'EVENT',
+    });
+    res.json({ ok: true, message: 'Event reminder saved.' });
+  });
+
+  app.post('/api/events/:id/report', (req, res) => {
+    res.json({ ok: true, message: 'Report submitted for safety review.' });
+  });
+
+  app.post('/api/events/:id/book', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const profile = profiles.get(user.id);
+    const ev = eventsStore.find((e) => e.id === req.params.id);
+    if (!ev) {
+      res.status(404).json({ error: 'Event not found' });
+      return;
+    }
+    if (ev.status === 'paused' || ev.status === 'sales_closed' || ev.status === 'cancelled') {
+      res.status(400).json({ error: `Ticket booking is unavailable (${ev.status}).` });
+      return;
+    }
+    const simulateFail = Boolean(req.body?.simulate_fail) || String(req.body?.attendee_name || '').trim().toUpperCase() === 'FAIL';
+    if (simulateFail) {
+      res.status(402).json({ error: 'Payment declined by bank simulator (402). Try UPI or another card.' });
+      return;
+    }
+    const ticketTypeId = String(req.body?.ticket_type_id || ev.ticket_types[0]?.id || '');
+    const tier = ev.ticket_types.find((t) => t.id === ticketTypeId) || ev.ticket_types[0];
+    if (!tier) {
+      res.status(400).json({ error: 'Invalid ticket tier.' });
+      return;
+    }
+    const qty = Math.max(1, Math.min(10, Math.floor(Number(req.body?.quantity || 1))));
+    if (tier.available_qty < qty) {
+      res.status(400).json({ error: `Only ${tier.available_qty} tickets left in this tier.` });
+      return;
+    }
+    tier.available_qty -= qty;
+    const attendee = String(req.body?.attendee_name || profile?.full_name || 'Guest').trim() || 'Guest';
+    const tickets = Array.from({ length: qty }, () => {
+      const code = 'NBY-' + Math.floor(100000 + Math.random() * 899999);
+      return {
+        ticket_code: code,
+        qr_token: 'qr_' + crypto.randomBytes(6).toString('hex'),
+        attendee_name: attendee,
+        checked_in: false,
+      };
+    });
+    const booking: EventBooking = {
+      id: 'bkg_' + crypto.randomBytes(4).toString('hex'),
+      event_id: ev.id,
+      event_title: ev.title,
+      event_starts_at: ev.starts_at,
+      event_venue: ev.venue_address,
+      event_city: ev.city,
+      banner_url: ev.banner_url,
+      ticket_type_id: tier.id,
+      ticket_type_name: tier.name,
+      quantity: qty,
+      unit_price_paise: tier.price_paise,
+      total_paise: tier.price_paise * qty,
+      payment_method: tier.price_paise === 0 ? 'free' : req.body?.payment_method === 'card' ? 'card' : 'upi',
+      status: 'confirmed',
+      created_at: 'Just now',
+      tickets,
+    };
+    eventBookingsStore.unshift(booking);
+    res.status(201).json({ booking, event: ev });
+  });
+
+  app.post('/api/bookings/:id/cancel', requireAuth, (req, res) => {
+    const bkg = eventBookingsStore.find((b) => b.id === req.params.id);
+    if (!bkg) {
+      res.status(404).json({ error: 'Booking not found' });
+      return;
+    }
+    if (bkg.status !== 'cancelled') {
+      bkg.status = 'cancelled';
+      const ev = eventsStore.find((e) => e.id === bkg.event_id);
+      const tier = ev?.ticket_types.find((t) => t.id === bkg.ticket_type_id);
+      if (tier) {
+        tier.available_qty = Math.min(tier.total_qty, tier.available_qty + bkg.quantity);
+      }
+    }
+    res.json({ booking: bkg });
+  });
+
+  app.post('/api/events/:id/scan-qr', requireAuth, (req, res) => {
+    const token = String(req.body?.qr_token || '').trim();
+    if (!token) {
+      res.status(400).json({ error: 'Enter a Ticket Code or QR Token.' });
+      return;
+    }
+    for (const bkg of eventBookingsStore) {
+      if (bkg.event_id !== req.params.id || bkg.status === 'cancelled') continue;
+      const ticket = bkg.tickets.find(
+        (t) =>
+          t.qr_token.toLowerCase() === token.toLowerCase() ||
+          t.ticket_code.toLowerCase() === token.toLowerCase(),
+      );
+      if (ticket) {
+        if (ticket.checked_in) {
+          res.status(409).json({ error: `${ticket.ticket_code} was already checked in (${ticket.checked_in_at || 'earlier'}).` });
+          return;
+        }
+        ticket.checked_in = true;
+        ticket.checked_in_at = new Date().toLocaleTimeString();
+        res.json({ ok: true, ticket, booking: bkg });
+        return;
+      }
+    }
+    res.status(404).json({ error: 'Invalid or cancelled ticket for this event.' });
+  });
+
+  // ---- Flash Deals / Big Sales ----
+  app.get('/api/deals', (req, res) => {
+    const category = String(req.query.category || '').trim();
+    const filter = String(req.query.filter || '');
+    const q = String(req.query.q || '').trim().toLowerCase();
+    const now = Date.now();
+    let list = [...flashDealsStore];
+    if (category && category !== 'All') {
+      list = list.filter((d) => d.category.toLowerCase() === category.toLowerCase());
+    }
+    if (q) {
+      list = list.filter((d) =>
+        `${d.title} ${d.shop_name} ${d.category} ${d.description}`.toLowerCase().includes(q),
+      );
+    }
+    if (filter === 'ending_soon') {
+      list = list
+        .filter((d) => new Date(d.starts_at).getTime() <= now && new Date(d.ends_at).getTime() > now)
+        .sort((a, b) => new Date(a.ends_at).getTime() - new Date(b.ends_at).getTime());
+    } else if (filter === 'starting_soon') {
+      list = list.filter((d) => new Date(d.starts_at).getTime() > now);
+    } else if (filter === 'biggest_discount') {
+      list = list.sort((a, b) => b.discount_percent - a.discount_percent);
+    } else if (filter === 'nearby') {
+      list = list.sort((a, b) => a.distance_km - b.distance_km);
+    } else if (filter === 'online' || filter === 'in_store' || filter === 'delivery') {
+      list = list.filter((d) => d.channel === filter || d.channel === 'all');
+    }
+    res.json({ server_now_ms: Date.now(), deals: list });
+  });
+
+  app.post('/api/deals', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const ownedShop = shops.find((s) => s.owner_id === user.id) || shops[0];
+    const title = String(req.body?.title || '').trim();
+    if (!title) {
+      res.status(400).json({ error: 'Deal title is required.' });
+      return;
+    }
+    const orig = Math.max(10, Number(req.body?.original_price_rupees || 500));
+    const deal = Math.max(1, Math.min(orig, Number(req.body?.deal_price_rupees || 350)));
+    const discountPct = Math.max(5, Math.min(95, Math.round(((orig - deal) / orig) * 100)));
+    const durationHrs = Math.max(1, Math.min(168, Number(req.body?.duration_hours || 6)));
+
+    const created: FlashDeal = {
+      id: 'deal_' + crypto.randomBytes(4).toString('hex'),
+      shop_id: ownedShop.id,
+      shop_name: ownedShop.shop_name,
+      shop_avatar: ownedShop.logo_url,
+      title: title.slice(0, 120),
+      category: String(req.body?.category || ownedShop.category || 'Offers'),
+      description: String(req.body?.description || 'Limited neighborhood flash offer.').slice(0, 300),
+      discount_percent: discountPct,
+      original_price_paise: Math.round(orig * 100),
+      deal_price_paise: Math.round(deal * 100),
+      promo_code: String(req.body?.promo_code || 'NEARBY' + discountPct).toUpperCase().slice(0, 18),
+      channel: req.body?.channel === 'delivery' || req.body?.channel === 'in_store' || req.body?.channel === 'online' ? req.body.channel : 'all',
+      starts_at: new Date().toISOString(),
+      ends_at: new Date(Date.now() + durationHrs * 3600 * 1000).toISOString(),
+      distance_km: ownedShop.distanceKm,
+      saved: false,
+      banner_url: ownedShop.cover_url,
+    };
+    flashDealsStore.unshift(created);
+    res.status(201).json({ deal: created });
+  });
+
+  app.post('/api/deals/:id/save', requireAuth, (req, res) => {
+    const deal = flashDealsStore.find((d) => d.id === req.params.id);
+    if (!deal) {
+      res.status(404).json({ error: 'Deal not found' });
+      return;
+    }
+    deal.saved = !deal.saved;
+    res.json({ saved: deal.saved });
+  });
+
+  app.post('/api/deals/:id/remind', (req, res) => {
+    const deal = flashDealsStore.find((d) => d.id === req.params.id);
+    if (!deal) {
+      res.status(404).json({ error: 'Deal not found' });
+      return;
+    }
+    notifications.unshift({
+      id: 'notif_' + crypto.randomBytes(4).toString('hex'),
+      business_id: deal.shop_id,
+      shop_name: deal.shop_name,
+      title: `Flash Deal Alert: ${deal.discount_percent}% Off`,
+      body: `${deal.title} at ${deal.shop_name}`,
+      time_label: 'Just now',
+      badge: 'SALE',
+    });
+    res.json({ ok: true });
+  });
+
+  // ---- Community Posts, Polls & Threaded Comments ----
+  app.get('/api/posts', (req, res) => {
+    const feedType = String(req.query.feedType || '').trim();
+    const category = String(req.query.category || '').trim();
+    let list = [...localPostsStore];
+    if (feedType === 'posts') {
+      list = list.filter((p) => p.post_type === 'shop_update');
+    } else if (feedType === 'community') {
+      list = list.filter((p) => p.post_type === 'community' || p.post_type === 'poll');
+    }
+    if (category && category !== 'All') {
+      list = list.filter((p) => p.category.toLowerCase() === category.toLowerCase());
+    }
+    res.json({ posts: list });
+  });
+
+  app.post('/api/posts', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const profile = profiles.get(user.id);
+    const ownedShop = shops.find((s) => s.owner_id === user.id);
+    const title = String(req.body?.title || '').trim();
+    const body = String(req.body?.body || '').trim();
+    if (!title && !body) {
+      res.status(400).json({ error: 'Write a post headline or update message.' });
+      return;
+    }
+    const postType: LocalPost['post_type'] =
+      req.body?.post_type === 'poll'
+        ? 'poll'
+        : req.body?.post_type === 'shop_update'
+          ? 'shop_update'
+          : 'community';
+    const rawOpts = Array.isArray(req.body?.poll_options) ? req.body.poll_options : [];
+    const pollOptions =
+      postType === 'poll'
+        ? rawOpts
+            .map((o: unknown) => String(o || '').trim())
+            .filter(Boolean)
+            .slice(0, 4)
+            .map((label: string, idx: number) => ({
+              id: 'opt_' + Date.now() + '_' + idx,
+              label,
+              votes: 0,
+              percentage: 0,
+            }))
+        : undefined;
+    if (postType === 'poll' && (!pollOptions || pollOptions.length < 2)) {
+      res.status(400).json({ error: 'Polls require at least 2 options.' });
+      return;
+    }
+
+    const rawTags = Array.isArray(req.body?.tags)
+      ? req.body.tags
+      : String(req.body?.tags || '')
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+    const created: LocalPost = {
+      id: 'post_' + crypto.randomBytes(4).toString('hex'),
+      author_id: user.id,
+      author_name: ownedShop?.shop_name || profile?.full_name || 'Nearby Member',
+      author_handle: ownedShop?.handle || profile?.handle || 'nearby_user',
+      author_avatar: ownedShop?.logo_url || profile?.avatar_url || IMG.logo,
+      author_verified: Boolean(ownedShop?.is_verified),
+      shop_id: ownedShop?.id,
+      locality: ownedShop?.locality || profile?.city || 'Lajpat Nagar',
+      post_type: postType,
+      category: String(req.body?.category || 'Community'),
+      title: (title || body.slice(0, 60)).slice(0, 140),
+      body: (body || title).slice(0, 800),
+      media_url: req.body?.media_url ? safeImageUrl(req.body.media_url, IMG.verma) : undefined,
+      tags: rawTags.slice(0, 5).map((t: string) => (t.startsWith('#') ? t : `#${t}`)),
+      likes_count: 0,
+      comments_count: 0,
+      reposts_count: 0,
+      liked: false,
+      saved: false,
+      reposted: false,
+      poll_options: pollOptions,
+      voted_option_id: null,
+      created_at: 'Just now',
+    };
+    localPostsStore.unshift(created);
+    res.status(201).json({ post: created });
+  });
+
+  app.post('/api/posts/:id/like', requireAuth, (req, res) => {
+    const post = localPostsStore.find((p) => p.id === req.params.id);
+    if (!post) {
+      res.status(404).json({ error: 'Post not found' });
+      return;
+    }
+    post.liked = !post.liked;
+    post.likes_count += post.liked ? 1 : -1;
+    res.json({ liked: post.liked, likes_count: post.likes_count });
+  });
+
+  app.post('/api/posts/:id/repost', requireAuth, (req, res) => {
+    const post = localPostsStore.find((p) => p.id === req.params.id);
+    if (!post) {
+      res.status(404).json({ error: 'Post not found' });
+      return;
+    }
+    post.reposted = !post.reposted;
+    post.reposts_count += post.reposted ? 1 : -1;
+    res.json({ reposted: post.reposted, reposts_count: post.reposts_count });
+  });
+
+  app.post('/api/posts/:id/save', requireAuth, (req, res) => {
+    const post = localPostsStore.find((p) => p.id === req.params.id);
+    if (!post) {
+      res.status(404).json({ error: 'Post not found' });
+      return;
+    }
+    post.saved = !post.saved;
+    res.json({ saved: post.saved });
+  });
+
+  app.post('/api/posts/:id/vote', requireAuth, (req, res) => {
+    const post = localPostsStore.find((p) => p.id === req.params.id);
+    if (!post || !post.poll_options) {
+      res.status(404).json({ error: 'Poll not found' });
+      return;
+    }
+    const optionId = String(req.body?.option_id || '');
+    const targetOpt = post.poll_options.find((o) => o.id === optionId);
+    if (!targetOpt) {
+      res.status(400).json({ error: 'Invalid poll option' });
+      return;
+    }
+    if (post.voted_option_id) {
+      const prev = post.poll_options.find((o) => o.id === post.voted_option_id);
+      if (prev && prev.votes > 0) prev.votes -= 1;
+    }
+    targetOpt.votes += 1;
+    post.voted_option_id = targetOpt.id;
+    const total = post.poll_options.reduce((sum, o) => sum + o.votes, 0) || 1;
+    post.poll_options.forEach((o) => {
+      o.percentage = Math.round((o.votes / total) * 100);
+    });
+    res.json({ post });
+  });
+
+  app.get('/api/posts/:id/comments', (req, res) => {
+    res.json({ comments: postCommentsMap.get(req.params.id) || [] });
+  });
+
+  app.post('/api/posts/:id/comments', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const profile = profiles.get(user.id);
+    const post = localPostsStore.find((p) => p.id === req.params.id);
+    if (!post) {
+      res.status(404).json({ error: 'Post not found' });
+      return;
+    }
+    const body = String(req.body?.body || '').trim();
+    if (!body) {
+      res.status(400).json({ error: 'Comment cannot be empty' });
+      return;
+    }
+    const c: PostComment = {
+      id: 'pcmt_' + crypto.randomBytes(4).toString('hex'),
+      post_id: post.id,
+      author_name: profile?.full_name || 'Neighbor',
+      author_handle: profile?.handle || 'nearby_user',
+      body: body.slice(0, 400),
+      created_at: 'Just now',
+    };
+    const arr = postCommentsMap.get(post.id) || [];
+    arr.unshift(c);
+    postCommentsMap.set(post.id, arr);
+    post.comments_count = arr.length;
+    res.status(201).json({ comment: c, comments_count: post.comments_count });
+  });
+
+  // ---- Discoverable Public Profiles & Safety Moderation ----
+  app.get('/api/profiles', (req, res) => {
+    const q = String(req.query.q || '').trim().toLowerCase();
+    const list = publicProfilesStore.filter((p) => {
+      if (!q) return true;
+      return `${p.full_name} ${p.handle} ${p.locality} ${p.badge_label}`.toLowerCase().includes(q);
+    });
+    res.json({ profiles: list });
+  });
+
+  app.get('/api/profiles/:id', (req, res) => {
+    const prof = publicProfilesStore.find((p) => p.id === req.params.id) || publicProfilesStore[0];
+    res.json({ profile: prof });
+  });
+
+  app.post('/api/profiles/:id/follow', requireAuth, (req, res) => {
+    const prof = publicProfilesStore.find((p) => p.id === req.params.id);
+    if (!prof) {
+      res.status(404).json({ error: 'Profile not found' });
+      return;
+    }
+    if (prof.blocked) {
+      res.status(400).json({ error: 'Unblock account before following.' });
+      return;
+    }
+    if (prof.is_private && !prof.following) {
+      prof.follow_requested = !prof.follow_requested;
+    } else {
+      prof.following = !prof.following;
+      prof.follow_requested = false;
+      prof.followers_count += prof.following ? 1 : -1;
+    }
+    res.json({ profile: prof });
+  });
+
+  app.post('/api/profiles/:id/safety', requireAuth, (req, res) => {
+    const prof = publicProfilesStore.find((p) => p.id === req.params.id);
+    if (!prof) {
+      res.status(404).json({ error: 'Profile not found' });
+      return;
+    }
+    const action = String(req.body?.action || '');
+    if (action === 'mute') prof.muted = !prof.muted;
+    else if (action === 'restrict') prof.restricted = !prof.restricted;
+    else if (action === 'block') {
+      prof.blocked = !prof.blocked;
+      if (prof.blocked) {
+        prof.following = false;
+        prof.follow_requested = false;
+      }
+    } else if (action === 'favorite') prof.favorited = !prof.favorited;
+    else if (action === 'alerts') prof.alerts_enabled = !prof.alerts_enabled;
+    res.json({ profile: prof, message: `Updated ${action} setting.` });
+  });
+
+  // ---- Smart Business Shop Details, Live Crowd, Notes, Services & Appointments ----
+  app.get('/api/shops/:id/smart', (req, res) => {
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop) {
+      res.status(404).json({ error: 'Shop not found' });
+      return;
+    }
+    const smart = getOrCreateShopSmart(shop.id);
+    const shopAppointments = appointmentsStore.filter((a) => a.shop_id === shop.id);
+    res.json({ smart, appointments: shopAppointments });
+  });
+
+  app.put('/api/shops/:id/status', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop || (shop.owner_id !== user.id && user.role !== 'merchant')) {
+      res.status(403).json({ error: 'Not authorized to update shop live status.' });
+      return;
+    }
+    const smart = getOrCreateShopSmart(shop.id);
+    const validStatuses: DetailedShopStatus[] = [
+      'auto',
+      'open_now',
+      'closed',
+      'closed_today',
+      'temporarily_closed',
+      'opening_late',
+      'closing_early',
+      'lunch_break',
+      'busy_right_now',
+      'less_busy',
+      'fully_booked',
+      'holiday',
+    ];
+    if (req.body?.manual_status && validStatuses.includes(req.body.manual_status)) {
+      smart.manual_status = req.body.manual_status;
+      if (['closed', 'closed_today', 'temporarily_closed', 'holiday'].includes(smart.manual_status)) {
+        shop.status = 'CLOSED';
+        shop.is_open_now = false;
+      } else if (['busy_right_now', 'fully_booked', 'lunch_break'].includes(smart.manual_status)) {
+        shop.status = 'BUSY';
+        shop.is_open_now = true;
+      } else {
+        shop.status = 'OPEN';
+        shop.is_open_now = true;
+      }
+    }
+    const validBusy: BusyLevel[] = ['not_busy', 'less_busy', 'moderate_rush', 'very_busy', 'fully_booked'];
+    if (req.body?.busy_level && validBusy.includes(req.body.busy_level)) {
+      smart.busy_level = req.body.busy_level;
+    }
+    if (req.body?.reopen_at !== undefined) {
+      smart.reopen_at = String(req.body.reopen_at).slice(0, 40);
+    }
+    if (req.body?.wait_mins !== undefined) {
+      smart.wait_mins = Math.max(0, Math.min(180, Number(req.body.wait_mins) || 0));
+    }
+    res.json({ shop, smart });
+  });
+
+  app.put('/api/shops/:id/daily-info', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop || (shop.owner_id !== user.id && user.role !== 'merchant')) {
+      res.status(403).json({ error: 'Not authorized to edit daily info.' });
+      return;
+    }
+    const smart = getOrCreateShopSmart(shop.id);
+    Object.assign(smart.daily_info, {
+      lunch_break: String(req.body?.lunch_break ?? smart.daily_info.lunch_break).slice(0, 80),
+      delivery_area: String(req.body?.delivery_area ?? smart.daily_info.delivery_area).slice(0, 120),
+      pickup_eta: String(req.body?.pickup_eta ?? smart.daily_info.pickup_eta).slice(0, 80),
+      payments: String(req.body?.payments ?? smart.daily_info.payments).slice(0, 120),
+      parking: String(req.body?.parking ?? smart.daily_info.parking).slice(0, 120),
+      return_policy: String(req.body?.return_policy ?? smart.daily_info.return_policy).slice(0, 120),
+      appointments_note: String(req.body?.appointments_note ?? smart.daily_info.appointments_note).slice(0, 120),
+      holidays: String(req.body?.holidays ?? smart.daily_info.holidays).slice(0, 80),
+    });
+    res.json({ smart });
+  });
+
+  app.put('/api/shops/:id/entrance', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop || (shop.owner_id !== user.id && user.role !== 'merchant')) {
+      res.status(403).json({ error: 'Not authorized to edit entrance details.' });
+      return;
+    }
+    const smart = getOrCreateShopSmart(shop.id);
+    Object.assign(smart.entrance_info, {
+      wheelchair_accessible:
+        req.body?.wheelchair_accessible !== undefined
+          ? Boolean(req.body.wheelchair_accessible)
+          : smart.entrance_info.wheelchair_accessible,
+      building: String(req.body?.building ?? smart.entrance_info.building).slice(0, 80),
+      shop_no: String(req.body?.shop_no ?? smart.entrance_info.shop_no).slice(0, 60),
+      floor_landmark: String(req.body?.floor_landmark ?? smart.entrance_info.floor_landmark).slice(0, 120),
+      entrance_note: String(req.body?.entrance_note ?? smart.entrance_info.entrance_note).slice(0, 160),
+      exchange_policy: String(req.body?.exchange_policy ?? smart.entrance_info.exchange_policy).slice(0, 160),
+      website: String(req.body?.website ?? smart.entrance_info.website).slice(0, 160),
+      instagram: String(req.body?.instagram ?? smart.entrance_info.instagram).slice(0, 60),
+    });
+    res.json({ smart });
+  });
+
+  app.post('/api/shops/:id/save', requireAuth, (req, res) => {
+    const smart = getOrCreateShopSmart(req.params.id);
+    smart.saved = !smart.saved;
+    res.json({ saved: smart.saved });
+  });
+
+  app.put('/api/shops/:id/notification-prefs', requireAuth, (req, res) => {
+    const smart = getOrCreateShopSmart(req.params.id);
+    smart.notification_prefs = {
+      offers: req.body?.offers !== undefined ? Boolean(req.body.offers) : smart.notification_prefs.offers,
+      updates: req.body?.updates !== undefined ? Boolean(req.body.updates) : smart.notification_prefs.updates,
+      live_status:
+        req.body?.live_status !== undefined ? Boolean(req.body.live_status) : smart.notification_prefs.live_status,
+    };
+    res.json({ notification_prefs: smart.notification_prefs });
+  });
+
+  app.post('/api/shops/:id/notes', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop || (shop.owner_id !== user.id && user.role !== 'merchant')) {
+      res.status(403).json({ error: 'Only the shop owner can publish shop notes.' });
+      return;
+    }
+    const text = String(req.body?.text || '').trim();
+    if (!text) {
+      res.status(400).json({ error: 'Shop note text is required.' });
+      return;
+    }
+    const smart = getOrCreateShopSmart(shop.id);
+    const note: ShopNote = {
+      id: 'sn_' + crypto.randomBytes(4).toString('hex'),
+      shop_id: shop.id,
+      emoji: String(req.body?.emoji || '📢').slice(0, 8),
+      text: text.slice(0, 240),
+      pinned: Boolean(req.body?.pinned ?? true),
+      expires_hours: Math.max(4, Math.min(72, Number(req.body?.expires_hours || 24))),
+      created_at: 'Just now',
+    };
+    smart.notes.unshift(note);
+    res.status(201).json({ note, notes: smart.notes });
+  });
+
+  app.delete('/api/shops/:id/notes/:noteId', requireAuth, (req, res) => {
+    const smart = getOrCreateShopSmart(req.params.id);
+    smart.notes = smart.notes.filter((n) => n.id !== req.params.noteId);
+    res.json({ notes: smart.notes });
+  });
+
+  app.post('/api/shops/:id/updates', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop || (shop.owner_id !== user.id && user.role !== 'merchant')) {
+      res.status(403).json({ error: 'Only the shop owner can post live updates.' });
+      return;
+    }
+    const title = String(req.body?.title || '').trim();
+    const body = String(req.body?.body || '').trim();
+    if (!title && !body) {
+      res.status(400).json({ error: 'Update headline or body is required.' });
+      return;
+    }
+    const smart = getOrCreateShopSmart(shop.id);
+    const upd: ShopUpdate = {
+      id: 'su_' + crypto.randomBytes(4).toString('hex'),
+      shop_id: shop.id,
+      title: (title || 'Shop Update').slice(0, 100),
+      body: (body || title).slice(0, 400),
+      badge: String(req.body?.badge || 'UPDATE').toUpperCase().slice(0, 16),
+      media_url: req.body?.media_url ? safeImageUrl(req.body.media_url, shop.cover_url) : undefined,
+      likes_count: 0,
+      liked: false,
+      created_at: 'Just now',
+    };
+    smart.updates.unshift(upd);
+    res.status(201).json({ update: upd, updates: smart.updates });
+  });
+
+  app.post('/api/shop-updates/:id/like', requireAuth, (req, res) => {
+    for (const smart of shopSmartMap.values()) {
+      const upd = smart.updates.find((u) => u.id === req.params.id);
+      if (upd) {
+        upd.liked = !upd.liked;
+        upd.likes_count += upd.liked ? 1 : -1;
+        res.json({ liked: upd.liked, likes_count: upd.likes_count });
+        return;
+      }
+    }
+    res.status(404).json({ error: 'Update not found' });
+  });
+
+  app.post('/api/shops/:id/services', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop || (shop.owner_id !== user.id && user.role !== 'merchant')) {
+      res.status(403).json({ error: 'Not authorized to add services.' });
+      return;
+    }
+    const name = String(req.body?.name || '').trim();
+    if (!name) {
+      res.status(400).json({ error: 'Service name is required.' });
+      return;
+    }
+    const smart = getOrCreateShopSmart(shop.id);
+    const srv: ShopService = {
+      id: 'srv_' + crypto.randomBytes(4).toString('hex'),
+      shop_id: shop.id,
+      name: name.slice(0, 100),
+      duration_label: String(req.body?.duration_label || '30 mins').slice(0, 30),
+      price_paise: Math.max(0, Math.round(Number(req.body?.price_rupees || 0) * 100)),
+      booking_available: true,
+    };
+    smart.services.push(srv);
+    res.status(201).json({ service: srv, services: smart.services });
+  });
+
+  app.get('/api/shops/:id/appointments', (req, res) => {
+    const list = appointmentsStore.filter((a) => a.shop_id === req.params.id);
+    res.json({ appointments: list });
+  });
+
+  app.post('/api/shops/:id/appointments', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const profile = profiles.get(user.id);
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!shop) {
+      res.status(404).json({ error: 'Shop not found' });
+      return;
+    }
+    const serviceName = String(req.body?.service_name || 'Shop Visit & Consultation').trim();
+    const dateLabel = String(req.body?.date_label || 'Today').trim();
+    const timeSlot = String(req.body?.time_slot || '5:00 PM').trim();
+    const apt: Appointment = {
+      id: 'apt_' + crypto.randomBytes(4).toString('hex'),
+      shop_id: shop.id,
+      shop_name: shop.shop_name,
+      service_id: req.body?.service_id ? String(req.body.service_id) : undefined,
+      service_name: serviceName,
+      customer_name: String(req.body?.customer_name || profile?.full_name || 'Customer').slice(0, 80),
+      customer_phone: String(req.body?.customer_phone || user.phone || '+91 98100 11223').slice(0, 24),
+      date_label: dateLabel,
+      time_slot: timeSlot,
+      notes: String(req.body?.notes || '').slice(0, 240),
+      status: 'pending',
+      created_at: 'Just now',
+    };
+    appointmentsStore.unshift(apt);
+    res.status(201).json({ appointment: apt });
+  });
+
+  app.patch('/api/appointments/:id', requireAuth, (req, res) => {
+    const apt = appointmentsStore.find((a) => a.id === req.params.id);
+    if (!apt) {
+      res.status(404).json({ error: 'Appointment not found' });
+      return;
+    }
+    const allowed: Appointment['status'][] = ['pending', 'approved', 'completed', 'cancelled'];
+    if (req.body?.status && allowed.includes(req.body.status)) {
+      apt.status = req.body.status;
+    }
+    res.json({ appointment: apt });
+  });
+
+  app.get('/api/shops/:id/delivery-check', (req, res) => {
+    const pincode = String(req.query.pincode || '').trim();
+    const shop = shops.find((s) => s.id === req.params.id);
+    if (!/^\d{6}$/.test(pincode)) {
+      res.status(400).json({ error: 'Enter a valid 6-digit PIN code.' });
+      return;
+    }
+    const serviceablePins = ['110024', '110048', '110001', '110003', '110014', '110017', '110049'];
+    const ok = serviceablePins.includes(pincode) || pincode.startsWith('1100');
+    res.json({
+      pincode,
+      serviceable: ok,
+      eta: ok ? shop?.delivery_eta || '30 min' : 'Pickup Only',
+      message: ok
+        ? `Express ${shop?.delivery_eta || '30 min'} delivery available to ${pincode}.`
+        : `PIN ${pincode} is outside local delivery zone — 2-hour counter pickup available!`,
+    });
+  });
+
+  // ---- Privacy Settings, Security Sessions & Data Export ----
+  app.get('/api/settings', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    res.json({ settings: getPrivacySettings(user.id) });
+  });
+
+  app.put('/api/settings', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const current = getPrivacySettings(user.id);
+    for (const key of Object.keys(current) as (keyof UserPrivacySettings)[]) {
+      if (typeof req.body?.[key] === 'boolean') {
+        current[key] = req.body[key];
+      }
+    }
+    res.json({ settings: current });
+  });
+
+  app.get('/api/security/sessions', requireAuth, (_req, res) => {
+    res.json({ sessions: securitySessionsStore });
+  });
+
+  app.post('/api/security/logout-all', requireAuth, (_req, res) => {
+    for (let i = securitySessionsStore.length - 1; i >= 0; i--) {
+      if (!securitySessionsStore[i].current) {
+        securitySessionsStore.splice(i, 1);
+      }
+    }
+    res.json({ ok: true, sessions: securitySessionsStore });
+  });
+
+  app.post('/api/security/change-password', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    const newPassword = String(req.body?.new_password || '');
+    if (newPassword.length < 6) {
+      res.status(400).json({ error: 'New password must be at least 6 characters.' });
+      return;
+    }
+    const { hash, salt } = hashPassword(newPassword);
+    user.passwordHash = hash;
+    user.passwordSalt = salt;
+    res.json({ ok: true, message: 'Password updated successfully.' });
+  });
+
+  app.get('/api/data/export', requireAuth, (req, res) => {
+    const user = (req as Request & { authUser: StoredUser }).authUser;
+    res.json({
+      exported_at: new Date().toISOString(),
+      account: sanitizeUserPayload(user),
+      privacy_settings: getPrivacySettings(user.id),
+      orders: orders.filter((o) => o.user_id === user.id),
+      event_bookings: eventBookingsStore,
+      loyalty: loyaltyState,
+    });
+  });
+
   const httpServer = http.createServer(app);
 
   // ---- Vite Dev Middleware / Static Prod ----
@@ -1883,9 +3451,28 @@ async function startServer() {
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
-        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+        hmr: false,
+        ws: false,
+        watch: null,
       },
       appType: 'spa',
+    });
+    app.get('/@vite/client', async (_req, res, next) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (result?.code) {
+          const cleanCode = result.code.replace(
+            /let\s+wsTransport\s*=\s*createWebSocketModuleRunnerTransport\s*\(\s*\{[\s\S]*?\}\s*\)\s*;/,
+            'let wsTransport = { async connect({ onMessage }) { onMessage({ type: "custom", event: "vite:ws:connect", data: {} }); }, disconnect() {}, send() {} };',
+          );
+          res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+          res.send(cleanCode);
+          return;
+        }
+      } catch {
+        // fallback to Vite middleware
+      }
+      next();
     });
     app.use(vite.middlewares);
   } else {

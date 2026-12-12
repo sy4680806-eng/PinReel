@@ -3,6 +3,7 @@ import {
   Award,
   BarChart3,
   Bell,
+  Calendar,
   ChevronLeft,
   Compass,
   Home,
@@ -15,6 +16,7 @@ import {
   Store,
   Ticket,
   User,
+  Users,
 } from 'lucide-react';
 import { APP_LOGO_SRC, useApp } from '../context/AppContext';
 import type { ScreenId } from '../types';
@@ -32,6 +34,8 @@ const SUB_SCREEN_TITLES: Partial<Record<ScreenId, string>> = {
   analytics: 'Shop Analytics & Boost',
   settings: 'Settings & Privacy',
   'create-profile': 'Complete Your Profile',
+  events: 'Events, Sales & Tickets',
+  'user-profile': 'Community Profiles',
 };
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -57,8 +61,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const desktopNavItems: { id: ScreenId; label: string; icon: React.ReactNode }[] = [
     { id: 'home', label: 'Home Feed', icon: <Home className="w-4 h-4" /> },
     { id: 'explore', label: 'Explore Map', icon: <Compass className="w-4 h-4" /> },
+    { id: 'events', label: 'Events & Sales', icon: <Calendar className="w-4 h-4" /> },
     { id: 'top-rated', label: 'Top Rated', icon: <Award className="w-4 h-4" /> },
-    { id: 'create', label: 'Create Reel / Offer', icon: <PlusSquare className="w-4 h-4" /> },
+    { id: 'user-profile', label: 'Community', icon: <Users className="w-4 h-4" /> },
+    { id: 'create', label: 'Create Post / Reel', icon: <PlusSquare className="w-4 h-4" /> },
     { id: 'chat', label: 'Shop Chat', icon: <MessageCircle className="w-4 h-4" /> },
     { id: 'loyalty', label: 'Loyalty Pass', icon: <Ticket className="w-4 h-4" /> },
     { id: 'shop-manager', label: 'Live Stock & Orders', icon: <Package className="w-4 h-4" /> },
@@ -205,6 +211,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton variant="header" />
+            <button
+              type="button"
+              onClick={() => navigate('events', { eventsTab: 'discover' })}
+              aria-label="Events and Big Sales"
+              className="w-10 h-10 sm:w-auto sm:px-3 sm:py-1.5 rounded-full sm:rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+            >
+              <Calendar className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">Events</span>
+            </button>
             <button
               type="button"
               onClick={() => navigate('top-rated')}

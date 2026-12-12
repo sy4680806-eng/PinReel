@@ -1,8 +1,51 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Package, Plus, Store, Truck } from 'lucide-react';
+import {
+  Calendar,
+  Check,
+  Clock,
+  Megaphone,
+  Package,
+  Plus,
+  StickyNote,
+  Store,
+  Trash2,
+  Truck,
+  Users,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PinReelAPI } from '../lib/api';
-import type { Order, Product, Shop, ShopStatus } from '../types';
+import type {
+  Appointment,
+  BusyLevel,
+  DetailedShopStatus,
+  Order,
+  Product,
+  Shop,
+  ShopSmartData,
+  ShopStatus,
+} from '../types';
+
+const DETAILED_STATUSES: { id: DetailedShopStatus; label: string }[] = [
+  { id: 'auto', label: 'Auto (Schedule)' },
+  { id: 'open_now', label: 'Open Now' },
+  { id: 'less_busy', label: 'Open · Less Busy' },
+  { id: 'busy_right_now', label: 'Busy Right Now' },
+  { id: 'lunch_break', label: 'Lunch Break' },
+  { id: 'opening_late', label: 'Opening Late Today' },
+  { id: 'closing_early', label: 'Closing Early Today' },
+  { id: 'fully_booked', label: 'Fully Booked' },
+  { id: 'temporarily_closed', label: 'Temporarily Closed' },
+  { id: 'closed_today', label: 'Closed Today' },
+  { id: 'holiday', label: 'Public Holiday' },
+];
+
+const BUSY_LEVELS: { id: BusyLevel; label: string; wait: number }[] = [
+  { id: 'not_busy', label: 'No Wait', wait: 0 },
+  { id: 'less_busy', label: 'Less Busy (~5m)', wait: 5 },
+  { id: 'moderate_rush', label: 'Moderate (~12m)', wait: 12 },
+  { id: 'very_busy', label: 'Very Busy (~20m)', wait: 20 },
+  { id: 'fully_booked', label: 'Full Queue (~35m)', wait: 35 },
+];
 
 export function ShopLiveManagerScreen() {
   const { session, activeShopId, switchDemoRole, showToast } = useApp();
@@ -11,16 +54,37 @@ export function ShopLiveManagerScreen() {
   const [shop, setShop] = useState<Shop | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [smart, setSmart] = useState<ShopSmartData | null>(null);
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
+
   const [showAdd, setShowAdd] = useState(false);
   const [itemTitle, setItemTitle] = useState('');
   const [itemPrice, setItemPrice] = useState('1499');
   const [itemStock, setItemStock] = useState('10');
+
+  // Smart Shop Note & Live Update states
+  const [noteEmoji, setNoteEmoji] = useState('⚡');
+  const [noteText, setNoteText] = useState('');
+  const [noteHours, setNoteHours] = useState(24);
+  const [updateTitle, setUpdateTitle] = useState('');
+  const [updateBody, setUpdateBody] = useState('');
+  const [srvName, setSrvName] = useState('');
+  const [srvPrice, setSrvPrice] = useState('199');
+  const [reopenTime, setReopenTime] = useState('10:00 AM');
 
   const loadData = () => {
     PinReelAPI.getShop(ownedShopId)
       .then((res) => {
         setShop(res.shop);
         setProducts(res.products || []);
+      })
+      .catch(() => {});
+
+    PinReelAPI.getShopSmart(ownedShopId)
+      .then((res) => {
+        setSmart(res.smart);
+        setAppointments(res.appointments || []);
+        setReopenTime(res.smart.reopen_at || '10:00 AM');
       })
       .catch(() => {});
 
@@ -51,6 +115,28 @@ export function ShopLiveManagerScreen() {
     }
   };
 
+  const handleSmartStatusUpdate = async (
+    manual_status: DetailedShopStatus,
+    busy_level?: BusyLevel,
+    wait_mins?: number,
+  ) => {
+    if (!shop) return;
+    await ensureMerchant();
+    try {
+      const res = await PinReelAPI.updateShopLiveStatus(shop.id, {
+        manual_status,
+        busy_level,
+        wait_mins,
+        reopen_at: reopenTime,
+      });
+      setShop(res.shop);
+      setSmart(res.smart);
+      showToast('Live store status & crowd gauge synced');
+    } catch (err) {
+      showToast((err as Error).message || 'Update failed');
+    }
+  };
+
   const handleToggleDelivery = async () => {
     if (!shop) return;
     await ensureMerchant();
@@ -64,6 +150,62 @@ export function ShopLiveManagerScreen() {
       );
     } catch (err) {
       showToast((err as Error).message || 'Could not toggle delivery');
+    }
+  };
+
+  const handlePublishNote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!shop || !noteText.trim()) return;
+    await ensureMerchant();
+    try {
+      const res = await PinReelAPI.addShopNote(shop.id, {
+        emoji: noteEmoji,
+        text: noteText.trim(),
+        pinned: true,
+        expires_hours: noteHours,
+      });
+      setSmart((s) => (s ? { ...s, notes: res.notes } : s));
+      setNoteText('');
+      showToast('Shop note pinned to storefront!');
+    } catch (err) {
+      showToast((err as Error).message || 'Could not save note');
+    }
+  };
+
+  const handlePostUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!shop || !updateTitle.trim()) return;
+    await ensureMerchant();
+    try {
+      const res = await PinReelAPI.addShopUpdate(shop.id, {
+        title: updateTitle.trim(),
+        body: updateBody.trim() || updateTitle.trim(),
+        badge: 'LIVE STOCK',
+      });
+      setSmart((s) => (s ? { ...s, updates: res.updates } : s));
+      setUpdateTitle('');
+      setUpdateBody('');
+      showToast('Store update published!');
+    } catch (err) {
+      showToast((err as Error).message || 'Could not post update');
+    }
+  };
+
+  const handleAddService = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!shop || !srvName.trim()) return;
+    await ensureMerchant();
+    try {
+      const res = await PinReelAPI.addShopService(shop.id, {
+        name: srvName.trim(),
+        duration_label: '30 mins',
+        price_rupees: Number(srvPrice || 0),
+      });
+      setSmart((s) => (s ? { ...s, services: res.services } : s));
+      setSrvName('');
+      showToast('Service added to booking catalog');
+    } catch (err) {
+      showToast((err as Error).message || 'Could not add service');
     }
   };
 
@@ -136,7 +278,7 @@ export function ShopLiveManagerScreen() {
         </div>
       )}
 
-      {/* 1-Tap Live Shop Status */}
+      {/* 1-Tap Live Shop Status + Detailed Crowd & Reopen Time */}
       <section className="nearby-card rounded-2xl p-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <div>
@@ -172,6 +314,67 @@ export function ShopLiveManagerScreen() {
           })}
         </div>
 
+        {smart && (
+          <div className="pt-2 border-t border-black/10 dark:border-white/10 flex flex-col gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label className="text-[11px] font-bold opacity-75 block mb-1">
+                  Detailed Storefront Notice
+                </label>
+                <select
+                  value={smart.manual_status}
+                  onChange={(e) => handleSmartStatusUpdate(e.target.value as DetailedShopStatus)}
+                  className="w-full min-h-[38px] rounded-xl bg-black/5 dark:bg-white/10 px-3 text-xs font-semibold outline-none"
+                >
+                  {DETAILED_STATUSES.map((ds) => (
+                    <option key={ds.id} value={ds.id}>
+                      {ds.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-bold opacity-75 block mb-1">
+                  Reopen / Resume Time
+                </label>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 opacity-60" />
+                  <input
+                    type="text"
+                    value={reopenTime}
+                    onChange={(e) => setReopenTime(e.target.value)}
+                    onBlur={() => handleSmartStatusUpdate(smart.manual_status)}
+                    className="flex-1 min-h-[38px] rounded-xl bg-black/5 dark:bg-white/10 px-3 text-xs outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span className="text-[11px] font-bold opacity-75 flex items-center gap-1 mb-1.5">
+                <Users className="w-3.5 h-3.5 text-verified-teal" />
+                Live Crowd &amp; Counter Wait Time
+              </span>
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                {BUSY_LEVELS.map((bl) => (
+                  <button
+                    key={bl.id}
+                    type="button"
+                    onClick={() => handleSmartStatusUpdate(smart.manual_status, bl.id, bl.wait)}
+                    className={`min-h-[34px] px-2.5 rounded-xl text-[11px] font-semibold shrink-0 cursor-pointer whitespace-nowrap ${
+                      smart.busy_level === bl.id
+                        ? 'nearby-gradient shadow-sm'
+                        : 'bg-black/5 dark:bg-white/10 opacity-80'
+                    }`}
+                  >
+                    {bl.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="flex items-center justify-between pt-2 border-t border-black/10 dark:border-white/10">
           <span className="text-xs font-semibold flex items-center gap-2">
             <Truck className="w-4 h-4 text-verified-teal dark:text-dark-primary" />
@@ -191,6 +394,181 @@ export function ShopLiveManagerScreen() {
             <span className="w-5 h-5 rounded-full bg-white shadow" />
           </button>
         </div>
+      </section>
+
+      {/* Today's Pinned Shop Note & Live Updates */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section className="nearby-card rounded-2xl p-4 flex flex-col gap-3">
+          <h3 className="font-headline text-sm font-bold flex items-center gap-1.5">
+            <StickyNote className="w-4 h-4 text-verified-teal" />
+            <span>Today&apos;s Shop Note</span>
+          </h3>
+          <form onSubmit={handlePublishNote} className="flex flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <select
+                value={noteEmoji}
+                onChange={(e) => setNoteEmoji(e.target.value)}
+                className="min-h-[38px] rounded-xl bg-black/5 dark:bg-white/10 px-2 text-sm outline-none"
+              >
+                <option value="⚡">⚡</option>
+                <option value="📢">📢</option>
+                <option value="☕">☕</option>
+                <option value="🎉">🎉</option>
+              </select>
+              <select
+                value={noteHours}
+                onChange={(e) => setNoteHours(Number(e.target.value))}
+                className="flex-1 min-h-[38px] rounded-xl bg-black/5 dark:bg-white/10 px-2.5 text-xs outline-none"
+              >
+                <option value={12}>Expires in 12h</option>
+                <option value={24}>Expires in 24h</option>
+                <option value={48}>Expires in 48h</option>
+              </select>
+            </div>
+            <input
+              type="text"
+              value={noteText}
+              onChange={(e) => setNoteText(e.target.value)}
+              placeholder="e.g. Fresh BLDC fans just arrived — 15% off today!"
+              className="min-h-[40px] rounded-xl bg-black/5 dark:bg-white/10 px-3 text-xs outline-none"
+            />
+            <button
+              type="submit"
+              className="min-h-[40px] rounded-xl nearby-gradient text-xs font-bold cursor-pointer"
+            >
+              Pin Note to Shop Profile
+            </button>
+          </form>
+
+          {(smart?.notes || []).slice(0, 2).map((n) => (
+            <div
+              key={n.id}
+              className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-between gap-2 text-xs"
+            >
+              <span className="truncate">
+                {n.emoji} {n.text}
+              </span>
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!shop) return;
+                  const res = await PinReelAPI.deleteShopNote(shop.id, n.id);
+                  setSmart((s) => (s ? { ...s, notes: res.notes } : s));
+                }}
+                aria-label="Delete note"
+                className="text-rose-500 cursor-pointer shrink-0"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ))}
+        </section>
+
+        <section className="nearby-card rounded-2xl p-4 flex flex-col gap-3">
+          <h3 className="font-headline text-sm font-bold flex items-center gap-1.5">
+            <Megaphone className="w-4 h-4 text-verified-teal" />
+            <span>Post Live Stock Update</span>
+          </h3>
+          <form onSubmit={handlePostUpdate} className="flex flex-col gap-2">
+            <input
+              type="text"
+              value={updateTitle}
+              onChange={(e) => setUpdateTitle(e.target.value)}
+              placeholder="Update headline"
+              className="min-h-[40px] rounded-xl bg-black/5 dark:bg-white/10 px-3 text-xs outline-none"
+            />
+            <textarea
+              rows={2}
+              value={updateBody}
+              onChange={(e) => setUpdateBody(e.target.value)}
+              placeholder="Details on restocks, combo offers, or wait times..."
+              className="rounded-xl bg-black/5 dark:bg-white/10 p-2.5 text-xs outline-none resize-none"
+            />
+            <button
+              type="submit"
+              className="min-h-[40px] rounded-xl nearby-gradient text-xs font-bold cursor-pointer"
+            >
+              Publish Store Update
+            </button>
+          </form>
+        </section>
+      </div>
+
+      {/* Customer Appointments & Services */}
+      <section className="nearby-card rounded-2xl p-4 flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h3 className="font-headline text-sm font-bold flex items-center gap-1.5">
+            <Calendar className="w-4 h-4 text-verified-teal" />
+            <span>Visit Appointments ({appointments.length})</span>
+          </h3>
+        </div>
+        <div className="flex flex-col gap-2">
+          {appointments.map((apt) => (
+            <div
+              key={apt.id}
+              className="p-3 rounded-xl bg-black/5 dark:bg-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            >
+              <div>
+                <p className="text-xs font-bold">
+                  {apt.customer_name} · {apt.service_name}
+                </p>
+                <p className="text-[11px] opacity-75">
+                  {apt.date_label} at {apt.time_slot} · Status:{' '}
+                  <span className="font-bold uppercase">{apt.status}</span>
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await ensureMerchant();
+                    const res = await PinReelAPI.updateAppointmentStatus(apt.id, 'approved');
+                    setAppointments((prev) => prev.map((a) => (a.id === apt.id ? res.appointment : a)));
+                    showToast('Appointment approved');
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg nearby-gradient text-[11px] font-bold cursor-pointer"
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await ensureMerchant();
+                    const res = await PinReelAPI.updateAppointmentStatus(apt.id, 'completed');
+                    setAppointments((prev) => prev.map((a) => (a.id === apt.id ? res.appointment : a)));
+                    showToast('Marked completed');
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg bg-black/10 dark:bg-white/10 text-[11px] font-bold cursor-pointer"
+                >
+                  Complete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <form onSubmit={handleAddService} className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+          <input
+            type="text"
+            value={srvName}
+            onChange={(e) => setSrvName(e.target.value)}
+            placeholder="Add bookable service (e.g. Repair Check)"
+            className="sm:col-span-2 min-h-[38px] rounded-xl bg-black/5 dark:bg-white/10 px-3 text-xs outline-none"
+          />
+          <input
+            type="number"
+            value={srvPrice}
+            onChange={(e) => setSrvPrice(e.target.value)}
+            placeholder="Fee ₹"
+            className="min-h-[38px] rounded-xl bg-black/5 dark:bg-white/10 px-3 text-xs font-mono outline-none"
+          />
+          <button
+            type="submit"
+            className="min-h-[38px] rounded-xl bg-offer-surface text-on-offer-surface text-xs font-bold cursor-pointer"
+          >
+            + Add Service
+          </button>
+        </form>
       </section>
 
       {/* Pickup & Orders Queue */}

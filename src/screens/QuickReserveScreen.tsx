@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   CheckCircle2,
+  MapPin,
   Minus,
   Navigation,
   Plus,
@@ -26,6 +27,13 @@ export function QuickReserveScreen() {
     session?.profile.address || 'B-42, Lajpat Nagar II, New Delhi',
   );
   const [paymentMethod, setPaymentMethod] = useState<'upi' | 'cod' | 'pay_at_shop'>('pay_at_shop');
+  const [pincode, setPincode] = useState('110024');
+  const [pinStatus, setPinStatus] = useState<{
+    serviceable: boolean;
+    eta: string;
+    message: string;
+  } | null>(null);
+  const [checkingPin, setCheckingPin] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
 
@@ -39,6 +47,28 @@ export function QuickReserveScreen() {
       })
       .catch(() => {});
   }, [targetShopId, navParams.productId]);
+
+  const handleCheckPincode = async () => {
+    if (!shop) return;
+    const cleanPin = pincode.replace(/\D/g, '').slice(0, 6);
+    if (cleanPin.length !== 6) {
+      showToast('Enter a valid 6-digit PIN code');
+      return;
+    }
+    setCheckingPin(true);
+    try {
+      const res = await PinReelAPI.checkDeliveryPincode(shop.id, cleanPin);
+      setPinStatus({
+        serviceable: res.serviceable,
+        eta: res.eta,
+        message: res.message,
+      });
+    } catch (err) {
+      showToast((err as Error).message || 'Could not check PIN code');
+    } finally {
+      setCheckingPin(false);
+    }
+  };
 
   const handleConfirm = async () => {
     if (!shop || !product) return;
@@ -54,7 +84,7 @@ export function QuickReserveScreen() {
         quantity,
         fulfillment_mode: fulfillment,
         payment_method: fulfillment === 'hold' ? 'pay_at_shop' : paymentMethod,
-        delivery_address: fulfillment === 'delivery' ? address : undefined,
+        delivery_address: fulfillment === 'delivery' ? `${address} (${pincode})` : undefined,
       });
       setConfirmedOrder(res.order);
       showToast('Order confirmed! +40 loyalty points earned.');
@@ -66,6 +96,14 @@ export function QuickReserveScreen() {
   };
 
   if (confirmedOrder) {
+    const activeStep =
+      confirmedOrder.status === 'Completed'
+        ? 3
+        : confirmedOrder.status === 'Ready for Pickup' ||
+            confirmedOrder.status === 'Out for Delivery'
+          ? 2
+          : 1;
+
     return (
       <div className="nearby-card rounded-2xl p-6 shadow-xl flex flex-col items-center text-center gap-4">
         <span className="w-16 h-16 rounded-full bg-offer-surface text-verified-teal flex items-center justify-center">
@@ -73,13 +111,50 @@ export function QuickReserveScreen() {
         </span>
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-verified-teal dark:text-dark-primary">
-            {confirmedOrder.fulfillment_mode === 'hold' ? '2-Hour Shop Hold Active' : 'Local Delivery Confirmed'}
+            {confirmedOrder.fulfillment_mode === 'hold'
+              ? '2-Hour Shop Hold Active'
+              : 'Local Delivery Confirmed'}
           </span>
           <h2 className="font-headline text-xl font-bold mt-1">{confirmedOrder.product_title}</h2>
-          <p className="text-xs opacity-75 mt-1">
+          <p className="text-xs opacity-75 mt-1 font-tabular">
             {confirmedOrder.shop_name} · Qty {confirmedOrder.quantity} · ₹
             {Math.round(confirmedOrder.total_paise / 100).toLocaleString('en-IN')}
           </p>
+        </div>
+
+        {/* 3-Step Live Order Tracker */}
+        <div className="w-full bg-black/5 dark:bg-white/10 rounded-xl p-4 flex flex-col gap-3">
+          <div className="flex items-center justify-between text-[11px] font-bold">
+            <span>Live Order Tracker</span>
+            <span className="text-verified-teal dark:text-dark-primary">
+              Step {activeStep} of 3
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { step: 1, label: '1. Confirmed' },
+              {
+                step: 2,
+                label:
+                  confirmedOrder.fulfillment_mode === 'hold' ? '2. Ready' : '2. Out for Delivery',
+              },
+              { step: 3, label: '3. Completed' },
+            ].map((s) => {
+              const reached = activeStep >= s.step;
+              return (
+                <div
+                  key={s.step}
+                  className={`rounded-lg py-2 px-1.5 text-[11px] font-bold transition ${
+                    reached
+                      ? 'nearby-gradient shadow-sm'
+                      : 'bg-black/5 dark:bg-white/5 opacity-60'
+                  }`}
+                >
+                  {s.label}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="w-full bg-black/5 dark:bg-white/10 rounded-xl p-4 flex items-center justify-between">
@@ -96,7 +171,7 @@ export function QuickReserveScreen() {
           <button
             type="button"
             onClick={() => navigate('route', { shopId: confirmedOrder.business_id })}
-            className="nearby-gradient py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+            className="nearby-gradient min-h-[44px] py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Navigation className="w-4 h-4" />
             <span>Navigate to Shop</span>
@@ -104,7 +179,7 @@ export function QuickReserveScreen() {
           <button
             type="button"
             onClick={() => navigate('loyalty')}
-            className="bg-black/5 dark:bg-white/10 py-2.5 rounded-xl text-xs font-bold cursor-pointer"
+            className="bg-black/5 dark:bg-white/10 min-h-[44px] py-2.5 rounded-xl text-xs font-bold cursor-pointer"
           >
             View Loyalty Pass
           </button>
@@ -140,6 +215,48 @@ export function QuickReserveScreen() {
             ₹{unitPrice.toLocaleString('en-IN')}
           </p>
         </div>
+      </section>
+
+      {/* Delivery Availability PIN Checker */}
+      <section className="nearby-card rounded-2xl p-4 flex flex-col gap-2.5">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-verified-teal dark:text-dark-primary" />
+            <span>Check Delivery PIN Code</span>
+          </span>
+          <span className="text-[11px] opacity-70">Local hyperlocal check</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+            value={pincode}
+            onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+            placeholder="6-digit PIN (e.g. 110024)"
+            aria-label="6-digit delivery PIN code"
+            className="flex-1 min-h-[44px] bg-black/5 dark:bg-white/10 rounded-xl px-3 text-xs font-mono font-tabular outline-none"
+          />
+          <button
+            type="button"
+            disabled={checkingPin}
+            onClick={handleCheckPincode}
+            className="nearby-gradient min-h-[44px] px-4 rounded-xl text-xs font-bold cursor-pointer disabled:opacity-50"
+          >
+            {checkingPin ? 'Checking...' : 'Check'}
+          </button>
+        </div>
+        {pinStatus && (
+          <div
+            className={`rounded-xl px-3 py-2 text-xs font-semibold ${
+              pinStatus.serviceable
+                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+            }`}
+          >
+            {pinStatus.message} · ETA: {pinStatus.eta}
+          </div>
+        )}
       </section>
 
       {/* Fulfillment Mode */}
@@ -192,7 +309,7 @@ export function QuickReserveScreen() {
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="Decrease quantity"
-              className="w-9 h-9 rounded-lg bg-black/5 dark:bg-white/10 flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 rounded-lg bg-black/5 dark:bg-white/10 flex items-center justify-center cursor-pointer"
             >
               <Minus className="w-4 h-4" />
             </button>
@@ -203,7 +320,7 @@ export function QuickReserveScreen() {
               type="button"
               onClick={() => setQuantity((q) => Math.min(Math.min(4, product.stock_qty || 4), q + 1))}
               aria-label="Increase quantity"
-              className="w-9 h-9 rounded-lg bg-black/5 dark:bg-white/10 flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 rounded-lg bg-black/5 dark:bg-white/10 flex items-center justify-center cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -220,7 +337,7 @@ export function QuickReserveScreen() {
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             aria-label="Delivery address"
-            className="bg-black/5 dark:bg-white/10 rounded-xl px-3 py-2.5 text-xs outline-none"
+            className="min-h-[44px] bg-black/5 dark:bg-white/10 rounded-xl px-3 py-2.5 text-xs outline-none"
           />
           <div className="grid grid-cols-2 gap-2">
             {[
@@ -231,7 +348,7 @@ export function QuickReserveScreen() {
                 key={pm.id}
                 type="button"
                 onClick={() => setPaymentMethod(pm.id as 'upi' | 'cod')}
-                className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer ${
+                className={`min-h-[44px] py-2.5 rounded-xl text-xs font-bold cursor-pointer ${
                   paymentMethod === pm.id
                     ? 'nearby-gradient shadow-sm'
                     : 'bg-black/5 dark:bg-white/10'
@@ -258,7 +375,7 @@ export function QuickReserveScreen() {
         type="button"
         disabled={submitting}
         onClick={handleConfirm}
-        className="w-full nearby-gradient py-3.5 px-5 rounded-2xl text-sm font-bold flex items-center justify-between shadow-xl cursor-pointer disabled:opacity-50"
+        className="w-full min-h-[48px] nearby-gradient py-3.5 px-5 rounded-2xl text-sm font-bold flex items-center justify-between shadow-xl cursor-pointer disabled:opacity-50"
       >
         <span className="flex items-center gap-2">
           <ShoppingBag className="w-4 h-4" />
